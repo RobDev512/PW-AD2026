@@ -1,0 +1,129 @@
+/* C2 — estilos aislados del apartado Proyecto final. */
+#proyecto-final .pw-pf-enlaces.pw-cp-enlaces {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, calc((100% - 14px) / 2))), 1fr));
+    gap: 14px;
+}
+#proyecto-final .pw-cp-tarjeta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(94, 177, 206, .36);
+    border-radius: 14px;
+    background: rgba(23, 56, 75, .22);
+}
+#proyecto-final .pw-cp-tarjeta > .pw-pf-enlace {
+    flex: 1;
+    border: 0;
+    border-top: 1px solid rgba(94, 177, 206, .25);
+    border-radius: 0;
+    min-width: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+}
+#proyecto-final .pw-cp-tarjeta > .pw-pf-enlace:hover,
+#proyecto-final .pw-cp-tarjeta > .pw-pf-enlace:focus-visible {
+    background: rgba(36, 96, 124, .36);
+    outline-offset: -3px;
+}
+.pw-cp-preview {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    background: #090e15;
+    overflow: hidden;
+    isolation: isolate;
+}
+.pw-cp-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.pw-cp-frame {
+    display: block;
+    width: 1120px;
+    height: 630px;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+.pw-cp-carga {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    text-align: center;
+    color: #9db0bf;
+    font-size: 12px;
+}
+.pw-cp-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #090e15;
+}
+.pw-cp-video-error {
+    position: absolute;
+    inset: 0 0 auto;
+    background: #18222c;
+    padding: 10px;
+    font-size: 12px;
+    color: #e9f4ff;
+    overflow-wrap: anywhere;
+}
+.pw-cp-video-error a { color: #8de5ff; text-decoration: underline; }
+.pw-cp-repo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(9px, 1.5vw, 16px);
+    color: #dbe8f3;
+    background: #0d1117;
+    font-size: 11px;
+    overflow: hidden;
+}
+.pw-cp-repo-cabecera, .pw-cp-repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 9px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.pw-cp-repo-cabecera strong { color: #b9dbff; font-size: 12px; }
+.pw-cp-repo-icono { font-size: 15px; color: #8b949e; }
+.pw-cp-repo-meta code {
+    padding: 2px 7px;
+    background: #202832;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+}
+.pw-cp-repo-meta small { color: #9caebe; font-size: 10px; }
+.pw-cp-repo-arbol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #30363d;
+    border-radius: 7px;
+    overflow: auto;
+    min-height: 0;
+    flex: 1;
+}
+.pw-cp-repo-arbol li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 3px 9px;
+    border-bottom: 1px solid #242b34;
+}
+.pw-cp-repo-arbol li:last-child { border-bottom: 0; }
+.pw-cp-carpeta { color: #77b2df; }
+.pw-cp-archivo { color: #8b949e; }

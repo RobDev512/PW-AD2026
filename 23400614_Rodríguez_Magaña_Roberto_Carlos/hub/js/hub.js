@@ -639,3 +639,18 @@ function escaparHtmlHub(texto) {
 
     return div.innerHTML;
 }
+
+// U5: módulo didáctico aislado, sin modificar los visores de U1–U4.
+// Se instala después de los demás scripts defer y no bloquea el arranque.
+document.addEventListener("DOMContentLoaded", () => {
+    import(new URL("js/laboratorio-u5.mjs", document.baseURI).href)
+        .then(modulo => modulo.instalarLaboratorioHub())
+        .catch(error => console.warn("PW Hub: laboratorio U5 no disponible.", error));
+});
+
+// C2: vistas previas opcionales de CinePass, sin modificar el proyecto externo.
+document.addEventListener("DOMContentLoaded", () => {
+    import(new URL("js/previews-cinepass.mjs", document.baseURI).href)
+        .then(modulo => modulo.instalarPreviewsCinePass())
+        .catch(error => console.warn("PW Hub: previews de CinePass no disponibles.", error));
+});

@@ -23,9 +23,9 @@ Este directorio reúne las actividades, ejercicios y proyectos realizados durant
 | U2 | HTML | ✓ Completada |
 | U3 | CSS | ✓ Completada · 10 actividades |
 | U4 | Programación del lado del cliente | ✓ Completada · actividades publicadas y detección automática de nuevos archivos |
-| U5 | Programación del lado del servidor | ▶ Unidad actual · práctica inicial Node.js/Express |
+| U5 | Programación del lado del servidor | ▶ Unidad actual · dos prácticas Node.js/Express y API REST |
 
-U4 está **completada para efectos del portafolio**: sus actividades de JavaScript ya quedaron registradas. Sus exámenes, como los de U1–U3, se gestionan fuera del repositorio. **U5 ya comenzó** con `U5/proyectoBase`, una práctica inicial de Node.js y Express. El **Proyecto final CinePass** se desarrolla en un [repositorio propio](https://github.com/RobDev512/CinePass) y se muestra en un apartado separado de U1–U5. Conserva su rúbrica de 100 puntos; la API REST completa y el CRUD siguen pendientes.
+U4 está **completada para efectos del portafolio**: sus actividades de JavaScript ya quedaron registradas. Sus exámenes, como los de U1–U3, se gestionan fuera del repositorio. **U5 es la unidad actual** y contiene `U5/proyectoBase` y `U5/ApiPeliculas`, dos prácticas con Node.js, Express, HTTP, JSON y CRUD. El **Proyecto final CinePass** se desarrolla en un [repositorio propio](https://github.com/RobDev512/CinePass) y se muestra en un apartado separado de U1–U5. Conserva su rúbrica de 100 puntos; la API REST completa y el CRUD siguen pendientes.
 
 ---
 
@@ -35,7 +35,7 @@ U4 está **completada para efectos del portafolio**: sus actividades de JavaScri
 
 **Próxima actualización planeada: v1.3.0 - Proyectos inteligentes y GitHub**
 
-v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles para imágenes y Draw.io, materiales móviles, nombres académicos consistentes y árboles plegables de archivos por unidad. El panel de U4 registra sus actividades y sigue detectando archivos nuevos desde GitHub; U5 ya muestra su práctica `proyectoBase` con los archivos Node.js/Express publicados. El visor de U4 permite ejecutar ejercicios JavaScript de consola de forma aislada, sin cambiar el número de versión técnica. La Tarea 1 permite explorar PDF, PNG y PPTX por separado; la diapositiva PowerPoint se reconstruye a partir de sus propios objetos OOXML.
+v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles para imágenes y Draw.io, materiales móviles, nombres académicos consistentes y árboles plegables de archivos por unidad. El panel de U4 registra sus actividades y sigue detectando archivos nuevos desde GitHub; U5 registra `proyectoBase` y `ApiPeliculas` con exploración de sus archivos Node.js/Express y un laboratorio de simulación local. El visor de U4 permite ejecutar ejercicios JavaScript de consola de forma aislada, sin cambiar el número de versión técnica. La Tarea 1 permite explorar PDF, PNG y PPTX por separado; la diapositiva PowerPoint se reconstruye a partir de sus propios objetos OOXML.
 
 ---
 
@@ -48,7 +48,8 @@ v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles p
 ├── U3/
 ├── U4/
 ├── U5/
-│   └── proyectoBase/
+│   ├── proyectoBase/
+│   └── ApiPeliculas/
 ├── hub/
 │   ├── assets/
 │   ├── css/
@@ -82,7 +83,10 @@ La Unidad 4 corresponde a **Programación del lado del cliente**. El catálogo c
 
 ## Unidad 5 — Programación del lado del servidor
 
-La primera práctica es `U5/proyectoBase`: contiene `index.js`, `package.json` y `package-lock.json`. Inicia un servidor Express en el puerto 3000, sin rutas HTTP definidas. Es código de servidor para Node.js, no un ejercicio ejecutable en el laboratorio JavaScript del navegador.
+- **Práctica 1 - Primer servidor con Express (`U5/proyectoBase`):** servidor en el puerto 3000 con rutas `GET /`, `GET /saludo/:nombre` y `GET /sumar/:a/:b`; la suma utiliza `parseInt`.
+- **Práctica 2 - API REST de Películas (`U5/ApiPeliculas`):** rutas GET, POST, PUT y DELETE para consultar y modificar un arreglo de películas en memoria, sin base de datos.
+
+Ambos proyectos contienen `index.js`, `package.json` y `package-lock.json`. PW Hub presenta cada carpeta como una práctica con acceso a sus archivos originales y un laboratorio de **simulación local**. El laboratorio muestra método, URL, parámetros, cuerpo JSON, estado y respuesta simulados, además del historial; para películas permite restaurar los dos registros iniciales. No ejecuta Express ni realiza peticiones HTTP al puerto 3000. Los datos de demostración no modifican el repositorio. Para ejecutar los servidores reales se requiere Node.js y sus dependencias (`npm install` y `npm start` dentro de la carpeta correspondiente).
 
 ## Proyecto final — CinePass
 
@@ -101,6 +105,7 @@ CinePass se desarrolla en una carpeta/repo independiente y se integrará al port
 - progreso académico U1–U5 y apartado independiente de proyecto final con rúbrica de evaluación;
 - catálogo sincronizado con GitHub y creación automática de tarjetas para nuevos trabajos de U1–U5 (requiere conexión);
 - tarjetas, vistas previas y visor completo;
+- vistas previas del sitio y roadmap de CinePass, árbol de referencia de GitHub y video conceptual desde GitHub Releases (requieren conexión para contenido externo);
 - proyectos por carpeta y exploración de recursos;
 - árboles plegables de archivos por unidad;
 - Draw.io con Diagrama, PNG y XML;
@@ -123,7 +128,10 @@ hub/docs/
 ├── README.md
 ├── HISTORIAL.md
 ├── CHANGELOG.md
-└── ROADMAP.md
+├── ROADMAP.md
+└── MANTENIMIENTO-U5.md
 ```
+
+**[Registro de mantenimiento de U5 y vistas previas (C1–C3)](hub/docs/MANTENIMIENTO-U5.md):** documenta las dos prácticas interactivas, las vistas previas del Hub, su validación local y la caché técnica v76. Complementa el historial, el changelog y el roadmap anteriores sin cambiar la versión v1.2.2.
 
 El avance académico y el versionado técnico de PW Hub son independientes: agregar una actividad normal no crea por sí sola una nueva versión del Hub.

@@ -13,7 +13,7 @@
 */
 
 const VERSION_CACHE =
-    "pw-hub-offline-v73";
+    "pw-hub-offline-v76";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -82,8 +82,21 @@ const ARCHIVOS_SHELL = [
     "hub/docs/HISTORIAL.md",
     "hub/docs/README.md",
     "hub/docs/ROADMAP.md",
+    "hub/docs/MANTENIMIENTO-U5.md",
 
     "hub/vistas/trabajo.html",
+    "hub/vistas/laboratorio-u5.html",
+    "hub/css/laboratorio-u5.css",
+    "hub/js/laboratorio-u5.mjs",
+    "hub/js/simulador-express.mjs",
+    "hub/js/previews-cinepass.mjs",
+    "hub/css/previews-cinepass.css",
+    "U5/proyectoBase/index.js",
+    "U5/proyectoBase/package.json",
+    "U5/proyectoBase/package-lock.json",
+    "U5/ApiPeliculas/index.js",
+    "U5/ApiPeliculas/package.json",
+    "U5/ApiPeliculas/package-lock.json",
 
     "hub/assets/branding/favicon-16.png",
     "hub/assets/branding/favicon-32.png",
@@ -133,6 +146,16 @@ self.addEventListener(
             new URL(
                 peticion.url
             );
+
+        // Compatibilidad con enlaces antiguos de U5 y búsqueda global.
+        // Solo se redirigen las seis rutas conocidas dentro del portafolio.
+        if (peticion.mode === "navigate") {
+            const destinoU5 = obtenerDestinoLaboratorioU5(url);
+            if (destinoU5) {
+                evento.respondWith(Promise.resolve(Response.redirect(destinoU5, 302)));
+                return;
+            }
+        }
 
         /*
            La consulta del árbol de GitHub se deja pasar directamente
@@ -357,6 +380,12 @@ async function redPrimeroHub(
             peticion.mode ===
             "navigate"
         ) {
+            const laboratorio = new URL("hub/vistas/laboratorio-u5.html", self.registration.scope);
+            if (new URL(peticion.url).pathname === laboratorio.pathname) {
+                const copiaLaboratorio = await buscarEnCachesHub(laboratorio);
+                if (copiaLaboratorio) return copiaLaboratorio;
+            }
+
             const offline =
                 new URL(
                     "hub/vistas/offline.html",
@@ -549,4 +578,22 @@ function esConsultaArbolGitHubHub(
             "git/trees/"
         )
     );
+}
+
+function obtenerDestinoLaboratorioU5(url) {
+    try {
+        const anterior = new URL("hub/vistas/trabajo.html", self.registration.scope);
+        if (url.origin !== anterior.origin || url.pathname !== anterior.pathname) return null;
+        const valor = url.searchParams.get("archivo");
+        if (!valor) return null;
+        const archivo = new URL(valor, anterior);
+        const base = new URL(self.registration.scope);
+        if (archivo.origin !== base.origin || !archivo.pathname.startsWith(base.pathname)) return null;
+        const relativa = decodeURIComponent(archivo.pathname.slice(base.pathname.length));
+        if (!/^U5\/(proyectoBase|ApiPeliculas)\/(index\.js|package\.json|package-lock\.json)$/.test(relativa)) return null;
+        const destino = new URL("hub/vistas/laboratorio-u5.html", base);
+        destino.search = url.search;
+        destino.searchParams.set("archivo", archivo.href);
+        return destino.href;
+    } catch { return null; }
 }

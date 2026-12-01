@@ -701,25 +701,34 @@
     {
       "numero": 5,
       "titulo": "Programación del lado del servidor",
-      "descripcion": "Inicio de la programación del lado del servidor con Node.js y Express. La práctica proyectoBase crea un servidor HTTP mínimo en el puerto 3000, todavía sin rutas de aplicación.",
+      "descripcion": "Programación del lado del servidor con Node.js y Express: creación de un servidor HTTP, parámetros de rutas, respuestas JSON y API REST con operaciones CRUD sobre un arreglo en memoria.",
       "estado": "actual",
       "temas": [
         "Introducción a Node.js y npm",
         "Creación de servidores con Express",
-        "Dependencias y ejecución local de un servidor"
+        "Dependencias y ejecución local de un servidor",
+        "Métodos HTTP, rutas y parámetros",
+        "Respuestas JSON y códigos de estado HTTP",
+        "API REST y operaciones CRUD en memoria"
       ],
       "trabajos": [
         {
-          "nombre": "Práctica inicial - Proyecto base con Express",
+          "nombre": "Práctica 1 - Primer servidor con Express",
           "ruta": "../U5/proyectoBase/index.js",
           "tipo": "js",
-          "descripcion": "Primer servidor con Node.js y Express: inicializa una aplicación y escucha en el puerto 3000. Aún no implementa rutas ni API REST. Para ejecutarlo se necesita Node.js; el navegador solo puede mostrar su código."
+          "descripcion": "Servidor Node.js/Express en el puerto 3000 con GET /, /saludo/:nombre y /sumar/:a/:b. Utiliza parámetros de ruta, parseInt y respuestas JSON. Incluye una simulación local y el acceso al código original."
+        },
+        {
+          "nombre": "Práctica 2 - API REST de Películas",
+          "ruta": "../U5/ApiPeliculas/index.js",
+          "tipo": "js",
+          "descripcion": "API con Express y respuestas JSON: consulta, alta, modificación y eliminación de películas mediante GET, POST, PUT y DELETE. Los datos se guardan en un arreglo en memoria, sin base de datos ni persistencia. Incluye una simulación local y el acceso al código original."
         }
       ],
       "archivosUnidad": [
         {
           "carpeta": "proyectoBase",
-          "etiqueta": "Práctica inicial de Node.js y Express",
+          "etiqueta": "Práctica 1 - Primer servidor con Express",
           "archivos": [
             {
               "nombre": "index.js",
@@ -736,6 +745,30 @@
             {
               "nombre": "package-lock.json",
               "ruta": "../U5/proyectoBase/package-lock.json",
+              "tipo": "json",
+              "etiqueta": "Bloqueo de dependencias"
+            }
+          ]
+        },
+        {
+          "carpeta": "ApiPeliculas",
+          "etiqueta": "Práctica 2 - API REST de Películas",
+          "archivos": [
+            {
+              "nombre": "index.js",
+              "ruta": "../U5/ApiPeliculas/index.js",
+              "tipo": "js",
+              "etiqueta": "Código del servidor"
+            },
+            {
+              "nombre": "package.json",
+              "ruta": "../U5/ApiPeliculas/package.json",
+              "tipo": "json",
+              "etiqueta": "Dependencias del proyecto"
+            },
+            {
+              "nombre": "package-lock.json",
+              "ruta": "../U5/ApiPeliculas/package-lock.json",
               "tipo": "json",
               "etiqueta": "Bloqueo de dependencias"
             }

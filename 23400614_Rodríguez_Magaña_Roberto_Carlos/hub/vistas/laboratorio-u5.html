@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070d12">
+    <title>Laboratorio U5 - PW Hub</title>
+    <link rel="icon" type="image/png" href="../assets/branding/favicon-32.png">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/laboratorio-u5.css" data-pw-u5-estilos>
+</head>
+<body>
+    <main class="pw-u5-page">
+        <header class="pw-u5-pagehead">
+            <div><span class="pw-u5-eyebrow">PW Hub · Unidad 5 · v1.2.2</span><h1 id="pw-u5-page-title">Laboratorio Express</h1></div>
+            <a href="../#unidad5">Volver al Hub</a>
+        </header>
+        <div id="pw-u5-host"><p>Cargando laboratorio U5…</p></div>
+        <noscript>Activa JavaScript para utilizar la simulación.</noscript>
+    </main>
+    <script type="module">
+        import { iniciarVistaU5 } from '../js/laboratorio-u5.mjs';
+        iniciarVistaU5();
+    </script>
+</body>
+</html>
