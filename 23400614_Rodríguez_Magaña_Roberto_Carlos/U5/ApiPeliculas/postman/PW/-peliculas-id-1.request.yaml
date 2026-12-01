@@ -1,0 +1,26 @@
+$kind: http-request
+name: /peliculas/:id
+url: http://localhost:3000/peliculas/:id
+method: PUT
+pathVariables:
+  id: "3"
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"nombre\": \"El origen de los guardianes\",\r
+
+    \    \"director\": \"Peter Ramsey\",\r
+
+    \    \"duracion\": 97,\r
+
+    \    \"imagen\": \"\",\r
+
+    \    \"año\": 2012,\r
+
+    \    \"calificacion\": 8.0\r
+
+    }\r\n"
+order: 4000

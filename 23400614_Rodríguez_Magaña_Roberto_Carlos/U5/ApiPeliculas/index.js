@@ -1,8 +1,12 @@
 const express = require('express');
+const path = require('path');
 const app = express();
 
 // Middleware para parsear JSON
 app.use(express.json());
+
+// Middleware para servir archivos estáticos
+app.use(express.static(path.join(__dirname, 'public')));
 
 // ID
 let siguienteId = 3;
@@ -13,7 +17,7 @@ let peliculas = [
         nombre: 'Interestelar',
         director: 'Christopher Nolan',
         duracion: 169,
-        imagen: 'https://th.bing.com/th/id/OIP.A_Un1W81X2-IvRPaGidRWwHaKz?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3',
+        imagen: '/img/interestelar.jpg',
         año: 2014,
         calificacion: 8.7
     },
@@ -21,7 +25,7 @@ let peliculas = [
         nombre: 'Inception',
         director: 'Christopher Nolan',
         duracion: 148,
-        imagen: 'https://th.bing.com/th/id/OIP.8v5v5v5v5v5v5v5v5v5v5vHaKz?pid=ImgDetMain',
+        imagen: '/img/inception.jpg',
         año: 2010,
         calificacion: 8.8
     }
@@ -121,7 +125,13 @@ app.delete('/peliculas/:id', (req, res) => {
     });
 });
 
+
 // Iniciar servidor
-app.listen(3000, () => {
+app.listen(3000, (error) => {
+    if (error) {
+        console.error('Error al iniciar el servidor:', error.message);
+        return;
+    }
+
     console.log('Servidor corriendo en http://localhost:3000');
 });
