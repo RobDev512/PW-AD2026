@@ -1,8 +1,8 @@
-// Motor de demostración: basado en main 09cbf3856da35feb4d60a7c172b2969818c46301.
+// Motor de demostración: basado en main 446610226884271254a41e66b1b73d55febbe98e.
 // Sin red, sin Express real y sin persistencia. Motor compartido por el laboratorio U5.
 const iniciales = [
-    { id: 1, nombre: 'Interestelar', director: 'Christopher Nolan', duracion: 169, imagen: 'https://th.bing.com/th/id/OIP.A_Un1W81X2-IvRPaGidRWwHaKz?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3', año: 2014, calificacion: 8.7 },
-    { id: 2, nombre: 'Inception', director: 'Christopher Nolan', duracion: 148, imagen: 'https://th.bing.com/th/id/OIP.8v5v5v5v5v5v5v5v5v5v5vHaKz?pid=ImgDetMain', año: 2010, calificacion: 8.8 }
+    { id: 1, nombre: 'Interestelar', director: 'Christopher Nolan', duracion: 169, imagen: '/img/interestelar.jpg', año: 2014, calificacion: 8.7 },
+    { id: 2, nombre: 'Inception', director: 'Christopher Nolan', duracion: 148, imagen: '/img/inception.jpg', año: 2010, calificacion: 8.8 }
 ];
 const campos = ['nombre', 'director', 'duracion', 'imagen', 'año', 'calificacion'];
 const copia = valor => JSON.parse(JSON.stringify(valor));

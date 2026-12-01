@@ -701,15 +701,16 @@
     {
       "numero": 5,
       "titulo": "Programación del lado del servidor",
-      "descripcion": "Programación del lado del servidor con Node.js y Express: creación de un servidor HTTP, parámetros de rutas, respuestas JSON y API REST con operaciones CRUD sobre un arreglo en memoria.",
+      "descripcion": "Desarrollo de aplicaciones web del lado del servidor mediante Node.js y Express. Implementación y pruebas de APIs REST, operaciones CRUD en memoria, consumo de servicios mediante JavaScript asíncrono, integración de interfaces web con el servidor y despliegue mediante Vercel.",
       "estado": "actual",
       "temas": [
-        "Introducción a Node.js y npm",
-        "Creación de servidores con Express",
-        "Dependencias y ejecución local de un servidor",
-        "Métodos HTTP, rutas y parámetros",
-        "Respuestas JSON y códigos de estado HTTP",
-        "API REST y operaciones CRUD en memoria"
+        "Node.js, npm y nodemon",
+        "Express, middleware y archivos estáticos",
+        "Métodos HTTP, rutas, parámetros y códigos de estado",
+        "API REST, cuerpos y respuestas JSON, CRUD en memoria",
+        "Postman y colecciones de solicitudes YAML",
+        "Consumo de APIs con fetch(), async y await; DOM y eventos",
+        "Despliegue de aplicaciones web y APIs mediante Vercel"
       ],
       "trabajos": [
         {
@@ -722,7 +723,13 @@
           "nombre": "Práctica 2 - API REST de Películas",
           "ruta": "../U5/ApiPeliculas/index.js",
           "tipo": "js",
-          "descripcion": "API con Express y respuestas JSON: consulta, alta, modificación y eliminación de películas mediante GET, POST, PUT y DELETE. Los datos se guardan en un arreglo en memoria, sin base de datos ni persistencia. Incluye una simulación local y el acceso al código original."
+          "descripcion": "API REST con Express: seis rutas HTTP, GET, POST, PUT y DELETE, JSON, archivos estáticos y almacenamiento en memoria sin persistencia. Cinco solicitudes de la colección PW de Postman probadas localmente. Incluye laboratorio simulado y código original; el despliegue real es independiente."
+        },
+        {
+          "nombre": "Filmoteca - Catálogo web de películas",
+          "ruta": "../U5/ApiPeliculas/public/catalogo.html",
+          "tipo": "html",
+          "descripcion": "Tarea de U5 (Filmoteca v1.0.0, identificación provisional). Interfaz HTML, CSS y JavaScript que consume la API REST mediante fetch(), async y await: consulta, registro, edición y eliminación de películas, con mensajes y diseño adaptable. Vista interactiva simulada en el Hub, aislada de la aplicación real en Vercel; las escrituras reales no tienen persistencia garantizada. Práctica independiente del proyecto final."
         }
       ],
       "archivosUnidad": [
@@ -771,6 +778,102 @@
               "ruta": "../U5/ApiPeliculas/package-lock.json",
               "tipo": "json",
               "etiqueta": "Bloqueo de dependencias"
+            },
+            {
+              "carpeta": "postman",
+              "etiqueta": "Pruebas HTTP locales con Postman",
+              "archivos": [
+                {
+                  "carpeta": "PW",
+                  "etiqueta": "Colección PW (YAML)",
+                  "archivos": [
+                    {
+                      "nombre": "-peliculas.request.yaml",
+                      "ruta": "../U5/ApiPeliculas/postman/PW/-peliculas.request.yaml",
+                      "tipo": "yaml",
+                      "etiqueta": "GET /peliculas"
+                    },
+                    {
+                      "nombre": "-peliculas-id.request.yaml",
+                      "ruta": "../U5/ApiPeliculas/postman/PW/-peliculas-id.request.yaml",
+                      "tipo": "yaml",
+                      "etiqueta": "GET /peliculas/:id"
+                    },
+                    {
+                      "nombre": "-peliculas-.request.yaml",
+                      "ruta": "../U5/ApiPeliculas/postman/PW/-peliculas-.request.yaml",
+                      "tipo": "yaml",
+                      "etiqueta": "POST /peliculas"
+                    },
+                    {
+                      "nombre": "-peliculas-id-1.request.yaml",
+                      "ruta": "../U5/ApiPeliculas/postman/PW/-peliculas-id-1.request.yaml",
+                      "tipo": "yaml",
+                      "etiqueta": "PUT /peliculas/:id"
+                    },
+                    {
+                      "nombre": "-peliculas-id-2.request.yaml",
+                      "ruta": "../U5/ApiPeliculas/postman/PW/-peliculas-id-2.request.yaml",
+                      "tipo": "yaml",
+                      "etiqueta": "DELETE /peliculas/:id"
+                    },
+                    {
+                      "carpeta": ".resources",
+                      "etiqueta": "Definición de la colección",
+                      "archivos": [
+                        {
+                          "nombre": "definition.yaml",
+                          "ruta": "../U5/ApiPeliculas/postman/PW/.resources/definition.yaml",
+                          "tipo": "yaml",
+                          "etiqueta": "Definición de colección PW"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "carpeta": "public",
+              "etiqueta": "Filmoteca - Catálogo web de películas",
+              "archivos": [
+                {
+                  "nombre": "catalogo.html",
+                  "ruta": "../U5/ApiPeliculas/public/catalogo.html",
+                  "tipo": "html",
+                  "etiqueta": "Interfaz del catálogo"
+                },
+                {
+                  "nombre": "catalogo.js",
+                  "ruta": "../U5/ApiPeliculas/public/catalogo.js",
+                  "tipo": "js",
+                  "etiqueta": "Consumo de API y operaciones CRUD"
+                },
+                {
+                  "nombre": "estilos.css",
+                  "ruta": "../U5/ApiPeliculas/public/estilos.css",
+                  "tipo": "css",
+                  "etiqueta": "Estilos y diseño responsivo"
+                },
+                {
+                  "carpeta": "img",
+                  "etiqueta": "Portadas (TMDB)",
+                  "archivos": [
+                    {
+                      "nombre": "inception.jpg",
+                      "ruta": "../U5/ApiPeliculas/public/img/inception.jpg",
+                      "tipo": "jpg",
+                      "etiqueta": "Portada de Inception"
+                    },
+                    {
+                      "nombre": "interestelar.jpg",
+                      "ruta": "../U5/ApiPeliculas/public/img/interestelar.jpg",
+                      "tipo": "jpg",
+                      "etiqueta": "Portada de Interestelar"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

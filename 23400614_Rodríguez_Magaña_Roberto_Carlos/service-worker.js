@@ -13,7 +13,7 @@
 */
 
 const VERSION_CACHE =
-    "pw-hub-offline-v76";
+    "pw-hub-offline-v80";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -86,6 +86,8 @@ const ARCHIVOS_SHELL = [
 
     "hub/vistas/trabajo.html",
     "hub/vistas/laboratorio-u5.html",
+    "hub/vistas/filmoteca-simulada.html",
+    "hub/js/filmoteca-simulada.mjs",
     "hub/css/laboratorio-u5.css",
     "hub/js/laboratorio-u5.mjs",
     "hub/js/simulador-express.mjs",
@@ -97,6 +99,17 @@ const ARCHIVOS_SHELL = [
     "U5/ApiPeliculas/index.js",
     "U5/ApiPeliculas/package.json",
     "U5/ApiPeliculas/package-lock.json",
+    "U5/ApiPeliculas/postman/PW/-peliculas.request.yaml",
+    "U5/ApiPeliculas/postman/PW/-peliculas-id.request.yaml",
+    "U5/ApiPeliculas/postman/PW/-peliculas-.request.yaml",
+    "U5/ApiPeliculas/postman/PW/-peliculas-id-1.request.yaml",
+    "U5/ApiPeliculas/postman/PW/-peliculas-id-2.request.yaml",
+    "U5/ApiPeliculas/postman/PW/.resources/definition.yaml",
+    "U5/ApiPeliculas/public/catalogo.html",
+    "U5/ApiPeliculas/public/catalogo.js",
+    "U5/ApiPeliculas/public/estilos.css",
+    "U5/ApiPeliculas/public/img/inception.jpg",
+    "U5/ApiPeliculas/public/img/interestelar.jpg",
 
     "hub/assets/branding/favicon-16.png",
     "hub/assets/branding/favicon-32.png",
@@ -148,7 +161,7 @@ self.addEventListener(
             );
 
         // Compatibilidad con enlaces antiguos de U5 y búsqueda global.
-        // Solo se redirigen las seis rutas conocidas dentro del portafolio.
+        // Solo se redirigen los recursos conocidos de los laboratorios U5.
         if (peticion.mode === "navigate") {
             const destinoU5 = obtenerDestinoLaboratorioU5(url);
             if (destinoU5) {
@@ -240,6 +253,19 @@ self.addEventListener(
 );
 
 
+// Pages puede omitir la carpeta oculta .resources. Se conserva el archivo
+// original consultando solo esta ruta conocida, en el commit académico revisado.
+async function descargarRecursoShellHub(url) {
+    const definicion = new URL("U5/ApiPeliculas/postman/PW/.resources/definition.yaml", self.registration.scope);
+    try {
+        const respuesta = await fetch(url, { cache: "reload" });
+        if (respuesta.ok || url.href !== definicion.href) return respuesta;
+    } catch (error) {
+        if (url.href !== definicion.href) throw error;
+    }
+    return fetch("https://raw.githubusercontent.com/RobDev512/PW-AD2026/446610226884271254a41e66b1b73d55febbe98e/23400614_Rodr%C3%ADguez_Maga%C3%B1a_Roberto_Carlos/U5/ApiPeliculas/postman/PW/.resources/definition.yaml", { mode: "cors", cache: "no-cache" });
+}
+
 async function instalarCacheHub() {
     const cache =
         await caches.open(
@@ -256,13 +282,7 @@ async function instalarCacheHub() {
                     );
 
                 const respuesta =
-                    await fetch(
-                        url,
-                        {
-                            cache:
-                                "reload"
-                        }
-                    );
+                    await descargarRecursoShellHub(url);
 
                 if (
                     respuesta.ok
@@ -384,6 +404,15 @@ async function redPrimeroHub(
             if (new URL(peticion.url).pathname === laboratorio.pathname) {
                 const copiaLaboratorio = await buscarEnCachesHub(laboratorio);
                 if (copiaLaboratorio) return copiaLaboratorio;
+            }
+
+            // El HTML del visor es el mismo para los cinco recursos de
+            // Filmoteca; su query selecciona el archivo al iniciar el documento.
+            // Permite abrir un enlace nuevo sin haberlo visitado previamente.
+            const visorFilmoteca = obtenerVisorFilmotecaOfflineHub(new URL(peticion.url));
+            if (visorFilmoteca) {
+                const copiaVisor = await buscarEnCachesHub(visorFilmoteca);
+                if (copiaVisor) return copiaVisor;
             }
 
             const offline =
@@ -590,10 +619,26 @@ function obtenerDestinoLaboratorioU5(url) {
         const base = new URL(self.registration.scope);
         if (archivo.origin !== base.origin || !archivo.pathname.startsWith(base.pathname)) return null;
         const relativa = decodeURIComponent(archivo.pathname.slice(base.pathname.length));
-        if (!/^U5\/(proyectoBase|ApiPeliculas)\/(index\.js|package\.json|package-lock\.json)$/.test(relativa)) return null;
+        if (!/^U5\/(proyectoBase|ApiPeliculas)\/(index\.js|package\.json|package-lock\.json)$/.test(relativa) && !["U5/ApiPeliculas/postman/PW/-peliculas.request.yaml", "U5/ApiPeliculas/postman/PW/-peliculas-id.request.yaml", "U5/ApiPeliculas/postman/PW/-peliculas-.request.yaml", "U5/ApiPeliculas/postman/PW/-peliculas-id-1.request.yaml", "U5/ApiPeliculas/postman/PW/-peliculas-id-2.request.yaml", "U5/ApiPeliculas/postman/PW/.resources/definition.yaml"].includes(relativa)) return null;
         const destino = new URL("hub/vistas/laboratorio-u5.html", base);
         destino.search = url.search;
         destino.searchParams.set("archivo", archivo.href);
         return destino.href;
+    } catch { return null; }
+}
+
+function obtenerVisorFilmotecaOfflineHub(url) {
+    try {
+        const base = new URL(self.registration.scope);
+        const visor = new URL("hub/vistas/trabajo.html", base);
+        if (url.origin !== visor.origin || url.pathname !== visor.pathname) return null;
+        const valor = url.searchParams.get("archivo");
+        if (!valor) return null;
+        const archivo = new URL(valor, visor);
+        if (archivo.origin !== base.origin || !archivo.pathname.startsWith(base.pathname)) return null;
+        const relativa = decodeURIComponent(archivo.pathname.slice(base.pathname.length));
+        if (!["catalogo.html", "catalogo.js", "estilos.css", "img/inception.jpg", "img/interestelar.jpg"].some(nombre =>
+            relativa === `U5/ApiPeliculas/public/${nombre}`)) return null;
+        return visor;
     } catch { return null; }
 }

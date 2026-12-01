@@ -1,5 +1,20 @@
 # Changelog de PW Hub
 
+## Mantenimiento académico de U5: Filmoteca y Postman (2026-12-01; candidato C4, sin nueva versión)
+
+- Base académica publicada: `4466102`. U5 permanece en curso; se registran tres trabajos y 17 recursos, sin modificar los originales de U5 ni el apartado CinePass.
+- C1 (v77): catálogo, agrupación específica de `ApiPeliculas/public/`, inventario y acceso a Vercel.
+- C2 (v78): Filmoteca interactiva dentro de los visores con los archivos originales y transporte simulado; seis YAML de Postman consultables en el laboratorio REST.
+- C3 (v79): protección frente a snapshots históricos, recuperación del visor offline y respaldo de la definición oculta de Postman. C1 y C2 aprobados por el usuario, C3 aceptado de forma preliminar.
+- C4 (v80): actualización de README, historial, roadmap y registro de mantenimiento, sin cambios funcionales respecto a C3 salvo la renovación de caché.
+- Los resultados de Postman y el CRUD real corresponden a pruebas locales reportadas por el autor. No se verificaron operaciones de escritura en Vercel. La simulación no envía peticiones a la API real.
+- Versión técnica **v1.2.2**. Publicación de C4 pendiente de aprobación. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
+
+## Consolidación anterior de U5 y vistas previas (2026-11-30; publicada sin nueva versión)
+
+- Candidatos C1–C3 del mantenimiento anterior: dos laboratorios Express, vistas previas del apartado Proyecto final y documentación. Caché v76, commit `7b51cab`; GitHub Pages publicó el commit y el usuario confirmó el funcionamiento del sitio.
+
+
 ## Inicio de U5 y proyecto final CinePass (2026-11-21; sin nueva versión)
 
 - La Unidad 5 — Programación del lado del servidor pasa de `pendiente` a `actual`; `unidadActual` se establece en 5. Se registra la práctica `U5/proyectoBase` con servidor mínimo Express, `index.js`, `package.json` y `package-lock.json`.

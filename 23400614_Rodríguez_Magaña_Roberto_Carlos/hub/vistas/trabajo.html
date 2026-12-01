@@ -982,6 +982,7 @@
             const DRAWIO_VIEWER_URL = "https://viewer.diagrams.net/js/viewer-static.min.js";
 
             const FALLBACKS = {
+                "U5/ApiPeliculas/public/": ["catalogo.html", "catalogo.js", "estilos.css", "img/inception.jpg", "img/interestelar.jpg"],
                 "U2/U2 Act 1 - Ejercicio1/": ["Ejercicio1 - U2 Act 1.html", "pan-frances.png"],
                 "U2/U2 Act 2 - Ejercicio2/": ["Ejercicio2 - U2 Act 2.html", "tears-for-fears.jpg"],
                 "U2/U2 Act 5 - Ejercicio5/": ["Ejercicio5 - U2 Act 5.html", "Michael.jpg"],
@@ -1289,7 +1290,12 @@
                 if (categoria) categoria.textContent = recurso.categoria || formatearTipo(recurso.tipo);
 
                 const abrir = document.getElementById("abrir-original");
-                abrir.href = recurso.ruta;
+                const rutaAlumno = recurso.rutaAlumno || extraerRutaAlumno(recurso.ruta);
+                abrir.href = rutaAlumno === "U5/ApiPeliculas/public/catalogo.html"
+                    ? "https://pw-ad-2026.vercel.app/catalogo.html"
+                    : rutaAlumno === "U5/ApiPeliculas/postman/PW/.resources/definition.yaml"
+                        ? `https://github.com/${REPOSITORIO}/blob/${RAMA}/${encodeURIComponent(RAIZ_ALUMNO)}/${rutaAlumno}`
+                        : recurso.ruta;
                 abrir.hidden = false;
 
                 const modos = obtenerModosRecurso(recurso);
@@ -1322,6 +1328,12 @@
             }
 
             function obtenerModosRecurso(recurso) {
+                if (recurso.rutaAlumno === "U5/ApiPeliculas/public/catalogo.html") {
+                    return [{ id: "diseno", etiqueta: "Simulación local" }, { id: "codigo", etiqueta: "Código HTML" }];
+                }
+                if (recurso.rutaAlumno === "U5/ApiPeliculas/public/catalogo.js") {
+                    return [{ id: "codigo", etiqueta: "Código original" }];
+                }
                 if (recurso.tipo === "html") {
                     return [
                         { id: "diseno", etiqueta: "Diseño" },
@@ -1439,6 +1451,15 @@
             }
 
             function renderizarIframe(recurso, superficie) {
+                if (recurso.rutaAlumno === "U5/ApiPeliculas/public/catalogo.html") {
+                    superficie.classList.add("iframe");
+                    const frame = document.createElement("iframe");
+                    frame.src = new URL("filmoteca-simulada.html", document.baseURI).href;
+                    frame.className = "frame";
+                    frame.title = "Filmoteca — simulación local";
+                    superficie.replaceChildren(frame);
+                    return;
+                }
                 superficie.classList.add("iframe");
                 superficie.innerHTML = `<iframe src="${recurso.ruta}" class="frame" title="${escaparHtml(recurso.nombre)}"></iframe>`;
             }
@@ -2800,7 +2821,11 @@
 
             async function cargarFuente(ruta) {
                 if (cacheFuente.has(ruta)) return cacheFuente.get(ruta);
-                const respuesta = await fetch(ruta, { cache: "no-cache" });
+                let respuesta = await fetch(ruta, { cache: "no-cache" });
+                const relativa = extraerRutaAlumno(ruta);
+                if (!respuesta.ok && relativa === "U5/ApiPeliculas/postman/PW/.resources/definition.yaml") {
+                    respuesta = await fetch(`https://raw.githubusercontent.com/${REPOSITORIO}/${RAMA}/${encodeURIComponent(RAIZ_ALUMNO)}/${relativa}`);
+                }
                 if (!respuesta.ok) throw new Error(`No fue posible cargar ${ruta}`);
                 const fuente = await respuesta.text();
                 cacheFuente.set(ruta, fuente);
@@ -2814,6 +2839,10 @@
 
             function detectarProyecto(ruta) {
                 const rutaAlumno = extraerRutaAlumno(ruta);
+                if (rutaAlumno.startsWith("U5/ApiPeliculas/public/")) {
+                    return { unidad: 5, carpeta: "ApiPeliculas/public", raiz: "U5/ApiPeliculas/public/", rutaAlumno,
+                        principal: "U5/ApiPeliculas/public/catalogo.html" };
+                }
                 const coincidencia = rutaAlumno.match(/^U([1234])\/([^/]+)\/(.+)$/i);
                 if (!coincidencia) return null;
                 return {

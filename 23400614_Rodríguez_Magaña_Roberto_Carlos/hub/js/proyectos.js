@@ -32,6 +32,7 @@
 
 
     const FALLBACKS = {
+        "U5/ApiPeliculas/public/": ["catalogo.html", "catalogo.js", "estilos.css", "img/inception.jpg", "img/interestelar.jpg"],
         "U1/catalogo-peliculas/": [
             "README.md",
             "ciencia-ficcion.txt",
@@ -209,7 +210,8 @@
         if (!coincidencia) return null;
 
         const unidad = Number(coincidencia[1]);
-        const carpeta = coincidencia[2];
+        const carpeta = /^U5\/ApiPeliculas\/public\//.test(ruta)
+            ? "ApiPeliculas/public" : coincidencia[2];
         if (!carpeta) return null;
 
         return {
@@ -724,6 +726,15 @@
     }
 
     function renderizarIframe(recurso, superficie) {
+        if (normalizarRutaRelativa(recurso.rutaAlumno || recurso.ruta) === "U5/ApiPeliculas/public/catalogo.html") {
+            superficie.classList.add("pw-proyecto-superficie-iframe");
+            const frame = document.createElement("iframe");
+            frame.src = new URL("vistas/filmoteca-simulada.html", document.baseURI).href;
+            frame.className = "pw-proyecto-frame";
+            frame.title = "Filmoteca — simulación local";
+            superficie.replaceChildren(frame);
+            return;
+        }
         superficie.classList.add("pw-proyecto-superficie-iframe");
         superficie.innerHTML = `
             <iframe
@@ -1741,6 +1752,9 @@
     }
 
     function obtenerModosRecurso(recurso, recursos) {
+        if (recurso.rutaAlumno === "U5/ApiPeliculas/public/catalogo.html") {
+            return [{ id: "diseno", etiqueta: "Simulación local" }, { id: "codigo", etiqueta: "Código HTML" }];
+        }
         if (recurso.tipo === "html") {
             return [
                 { id: "diseno", etiqueta: "Diseño" },
@@ -2202,6 +2216,11 @@
         const partes = rutaNormal.slice(prefijo.length).split("/").filter(Boolean);
         if (!partes.length) return null;
         const inicial = partes[0];
+        // Filmoteca es una tarea independiente dentro del mismo servidor.
+        if (numero === 5 && inicial.toLowerCase() === "apipeliculas" &&
+            partes.length > 2 && partes[1].toLowerCase() === "public") {
+            return "carpeta:5:apipeliculas/public";
+        }
         const patron = new RegExp(
             `^U${numero}[\\s._-]*A(?:CT(?:IVIDAD)?)?[\\s._-]*(\\d{1,3})(?=[\\s._-]|$)`,
             "i"
@@ -2388,6 +2407,8 @@
             img.loading = "lazy";
             img.className = "pw-u4-mini-imagen";
             previa.appendChild(img);
+        } else if (normalizarRutaRelativa(trabajo.ruta) === "U5/ApiPeliculas/public/catalogo.html") {
+            previa.innerHTML = `<div class="pw-u5-mini"><span class="pw-u5-tag">FILMOTECA · SIMULACIÓN / VERCEL</span><strong>Catálogo web de películas</strong><code>Fetch · Express · Vercel</code></div>`;
         } else if (["html", "pdf"].includes(tipo)) {
             const iframe = document.createElement("iframe");
             iframe.src = urlArchivo.href;

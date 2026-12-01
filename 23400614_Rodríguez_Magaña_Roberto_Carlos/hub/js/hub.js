@@ -312,6 +312,10 @@ function generarRutaVisorTrabajoHub(trabajo) {
 }
 
 function crearPreviewMiniHub(trabajo) {
+    if (String(trabajo.ruta || "").replace(/^(?:\.\.\/|\.\/)+/, "") === "U5/ApiPeliculas/public/catalogo.html") {
+        return `<div class="pw-u5-mini"><span class="pw-u5-tag">FILMOTECA · SIMULACIÓN / VERCEL</span><strong>Catálogo web de películas</strong><code>Fetch · Express · Vercel</code></div>`;
+    }
+
     const tipo = String(
         trabajo.tipo || ""
     ).toLowerCase();

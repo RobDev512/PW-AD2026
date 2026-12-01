@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Filmoteca — Simulación local | PW Hub</title>
+    <link rel="stylesheet" href="../../U5/ApiPeliculas/public/estilos.css">
+    <style>
+        .pw-filmoteca-barra { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:10px 14px; background:#151a24; border-bottom:1px solid #414957; font-size:12px; color:#d1d5db; }
+        .pw-filmoteca-barra strong { color:#f2ba65; }
+        .pw-filmoteca-barra a { color:#f2ba65; text-underline-offset:3px; }
+        .pw-filmoteca-barra button { padding:6px 10px; font-size:12px; }
+        .pw-filmoteca-barra small { flex-basis:100%; font-size:11px; color:#aab2c0; }
+        .pw-filmoteca-estado { padding:16px; }
+        #catalogo { grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr)); }
+        .campo { min-width:0; }
+        .informacion { overflow-wrap:anywhere; }
+        @media(max-width:360px) { main { padding:20px 10px; } .panel { padding:15px; } header { padding:20px 10px; } }
+    </style>
+    <script type="module" src="../js/filmoteca-simulada.mjs"></script>
+</head>
+<body>
+    <div class="pw-filmoteca-barra" role="region" aria-label="Simulación de Filmoteca">
+        <strong>SIMULACIÓN LOCAL</strong>
+        <span>Datos temporales e independientes de Vercel.</span>
+        <button type="button" id="pw-filmoteca-reset" class="secundario">Restaurar demo</button>
+        <a href="https://pw-ad-2026.vercel.app/catalogo.html" target="_blank" rel="noopener noreferrer">Abrir en Vercel ↗</a>
+        <a href="https://pw-ad-2026.vercel.app/peliculas" target="_blank" rel="noopener noreferrer">API real ↗</a>
+        <small>Portadas: TMDB. La versión real almacena datos en memoria; no hay persistencia garantizada.</small>
+    </div>
+    <div id="pw-filmoteca-contenido" class="pw-filmoteca-estado" role="status">Cargando Filmoteca…</div>
+</body>
+</html>

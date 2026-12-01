@@ -23,9 +23,9 @@ Este directorio reúne las actividades, ejercicios y proyectos realizados durant
 | U2 | HTML | ✓ Completada |
 | U3 | CSS | ✓ Completada · 10 actividades |
 | U4 | Programación del lado del cliente | ✓ Completada · actividades publicadas y detección automática de nuevos archivos |
-| U5 | Programación del lado del servidor | ▶ Unidad actual · dos prácticas Node.js/Express y API REST |
+| U5 | Programación del lado del servidor | ▶ Unidad actual · Express, API REST, Postman y Filmoteca |
 
-U4 está **completada para efectos del portafolio**: sus actividades de JavaScript ya quedaron registradas. Sus exámenes, como los de U1–U3, se gestionan fuera del repositorio. **U5 es la unidad actual** y contiene `U5/proyectoBase` y `U5/ApiPeliculas`, dos prácticas con Node.js, Express, HTTP, JSON y CRUD. El **Proyecto final CinePass** se desarrolla en un [repositorio propio](https://github.com/RobDev512/CinePass) y se muestra en un apartado separado de U1–U5. Conserva su rúbrica de 100 puntos; la API REST completa y el CRUD siguen pendientes.
+U4 está **completada para efectos del portafolio**: sus actividades de JavaScript ya quedaron registradas. Sus exámenes, como los de U1–U3, se gestionan fuera del repositorio. **U5 es la unidad actual** y reúne dos prácticas de Node.js/Express y la tarea independiente Filmoteca, con Postman, consumo de API y despliegue en Vercel. El **Proyecto final CinePass** se desarrolla en un [repositorio propio](https://github.com/RobDev512/CinePass) y se muestra en un apartado separado de U1–U5. Conserva su rúbrica de 100 puntos; la API REST completa y el CRUD siguen pendientes.
 
 ---
 
@@ -35,7 +35,7 @@ U4 está **completada para efectos del portafolio**: sus actividades de JavaScri
 
 **Próxima actualización planeada: v1.3.0 - Proyectos inteligentes y GitHub**
 
-v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles para imágenes y Draw.io, materiales móviles, nombres académicos consistentes y árboles plegables de archivos por unidad. El panel de U4 registra sus actividades y sigue detectando archivos nuevos desde GitHub; U5 registra `proyectoBase` y `ApiPeliculas` con exploración de sus archivos Node.js/Express y un laboratorio de simulación local. El visor de U4 permite ejecutar ejercicios JavaScript de consola de forma aislada, sin cambiar el número de versión técnica. La Tarea 1 permite explorar PDF, PNG y PPTX por separado; la diapositiva PowerPoint se reconstruye a partir de sus propios objetos OOXML.
+v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles para imágenes y Draw.io, materiales móviles, nombres académicos consistentes y árboles plegables de archivos por unidad. El panel de U4 registra sus actividades y sigue detectando archivos nuevos desde GitHub; U5 registra `proyectoBase`, `ApiPeliculas` (con Postman) y Filmoteca, con exploración de sus archivos originales, laboratorios Express y catálogo simulado; la aplicación real se enlaza a Vercel. El visor de U4 permite ejecutar ejercicios JavaScript de consola de forma aislada, sin cambiar el número de versión técnica. La Tarea 1 permite explorar PDF, PNG y PPTX por separado; la diapositiva PowerPoint se reconstruye a partir de sus propios objetos OOXML.
 
 ---
 
@@ -50,6 +50,8 @@ v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles p
 ├── U5/
 │   ├── proyectoBase/
 │   └── ApiPeliculas/
+│       ├── postman/PW/
+│       └── public/ (Filmoteca)
 ├── hub/
 │   ├── assets/
 │   ├── css/
@@ -84,9 +86,25 @@ La Unidad 4 corresponde a **Programación del lado del cliente**. El catálogo c
 ## Unidad 5 — Programación del lado del servidor
 
 - **Práctica 1 - Primer servidor con Express (`U5/proyectoBase`):** servidor en el puerto 3000 con rutas `GET /`, `GET /saludo/:nombre` y `GET /sumar/:a/:b`; la suma utiliza `parseInt`.
-- **Práctica 2 - API REST de Películas (`U5/ApiPeliculas`):** rutas GET, POST, PUT y DELETE para consultar y modificar un arreglo de películas en memoria, sin base de datos.
+- **Práctica 2 - API REST de Películas (`U5/ApiPeliculas`):** seis rutas HTTP (incluida la bienvenida), CRUD con JSON, `express.static()` y detección de errores de arranque. La colección PW de Postman contiene cinco solicitudes YAML y su definición.
+- **Filmoteca - Catálogo web de películas (`U5/ApiPeliculas/public`):** tarea independiente, identificada provisionalmente como Filmoteca v1.0.0. Integra HTML semántico, CSS Grid/Flexbox, DOM, eventos y `fetch()` con `async`/`await` para consultar, registrar, editar, cancelar y eliminar películas.
 
-Ambos proyectos contienen `index.js`, `package.json` y `package-lock.json`. PW Hub presenta cada carpeta como una práctica con acceso a sus archivos originales y un laboratorio de **simulación local**. El laboratorio muestra método, URL, parámetros, cuerpo JSON, estado y respuesta simulados, además del historial; para películas permite restaurar los dos registros iniciales. No ejecuta Express ni realiza peticiones HTTP al puerto 3000. Los datos de demostración no modifican el repositorio. Para ejecutar los servidores reales se requiere Node.js y sus dependencias (`npm install` y `npm start` dentro de la carpeta correspondiente).
+El Hub conserva los laboratorios Express y ofrece Filmoteca simulada con sus archivos originales y un adaptador local. Los tres trabajos reúnen 17 archivos académicos: 3 de proyectoBase, 9 de la API y Postman, y 5 del frontend Filmoteca. No se duplican los recursos ni se instala Node.js en GitHub Pages. Los cambios de demostración son temporales e independientes del servidor real.
+
+Para ejecutar la práctica real localmente, entrar en `U5/ApiPeliculas`, ejecutar `npm install` y `npm start`, y abrir `http://localhost:3000/catalogo.html`. Las solicitudes originales de Postman apuntan a `localhost:3000`.
+
+**Despliegue real:**
+
+- [Filmoteca en Vercel](https://pw-ad-2026.vercel.app/catalogo.html)
+- [API: GET /peliculas](https://pw-ad-2026.vercel.app/peliculas)
+- [API: GET /peliculas/1](https://pw-ad-2026.vercel.app/peliculas/1)
+- [API: GET /](https://pw-ad-2026.vercel.app/)
+
+La API real almacena las películas en un arreglo en memoria, sin base de datos. En Vercel, las escrituras no tienen persistencia garantizada entre solicitudes o instancias. El autor reportó cinco pruebas locales de Postman y diez comprobaciones manuales de Filmoteca satisfactorias; también comprobó el despliegue y las rutas públicas de lectura. No se afirma que el CRUD de escritura en Vercel haya sido probado.
+
+Portadas de Interestelar e Inception: obtenidas de [The Movie Database (TMDB)](https://www.themoviedb.org/), según el autor; se conservan los archivos locales originales. No se atribuye su autoría al Hub.
+
+Consulta el [registro de mantenimiento de U5](hub/docs/MANTENIMIENTO-U5.md) para ver las rutas, las peticiones, el alcance de las pruebas y las diferencias entre ambos entornos.
 
 ## Proyecto final — CinePass
 
@@ -132,6 +150,6 @@ hub/docs/
 └── MANTENIMIENTO-U5.md
 ```
 
-**[Registro de mantenimiento de U5 y vistas previas (C1–C3)](hub/docs/MANTENIMIENTO-U5.md):** documenta las dos prácticas interactivas, las vistas previas del Hub, su validación local y la caché técnica v76. Complementa el historial, el changelog y el roadmap anteriores sin cambiar la versión v1.2.2.
+**[Registro de mantenimiento de U5 y Filmoteca](hub/docs/MANTENIMIENTO-U5.md):** documenta los candidatos publicados de noviembre (v76) y la incorporación de Postman y Filmoteca (C1–C4 de diciembre, caché candidata v80). Complementa el historial, el changelog y el roadmap sin cambiar la versión v1.2.2.
 
 El avance académico y el versionado técnico de PW Hub son independientes: agregar una actividad normal no crea por sí sola una nueva versión del Hub.

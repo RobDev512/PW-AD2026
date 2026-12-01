@@ -1,11 +1,13 @@
 # PW Hub — Mantenimiento de U5 y vistas previas
 
-**Versión técnica:** v1.2.2 — Estabilidad móvil y organización académica.  
-**Base publicada comprobada:** `09cbf3856da35feb4d60a7c172b2969818c46301`.  
-**Candidato local:** C3 (30 de noviembre de 2026).  
-**Caché del candidato:** `pw-hub-offline-v76`.
+**Versión técnica:** v1.2.2 — Estabilidad móvil y organización académica.
+**Mantenimiento anterior:** publicado en `7b51cab` (30 de noviembre de 2026, fecha local), caché v76.
 
-Este registro complementa el [README técnico](README.md), el [changelog](CHANGELOG.md), el [historial](HISTORIAL.md) y el [roadmap](ROADMAP.md) anteriores. Conserva sus entradas históricas y no constituye una versión técnica nueva. Los cambios aún no se consideran publicados hasta que se confirme el push y se verifique GitHub Pages.
+**Base académica actual:** `446610226884271254a41e66b1b73d55febbe98e`.
+
+**Candidato actual:** Filmoteca C4 (1 de diciembre de 2026), caché `pw-hub-offline-v80`; pendiente de publicación.
+
+Este registro complementa el [README técnico](README.md), el [changelog](CHANGELOG.md), el [historial](HISTORIAL.md) y el [roadmap](ROADMAP.md) anteriores. Conserva sus entradas históricas y no constituye una versión técnica nueva. El mantenimiento anterior está publicado; la nueva integración Filmoteca C4 aún no lo está.
 
 ## C1 — Prácticas interactivas de U5 (26 de noviembre)
 
@@ -55,7 +57,7 @@ Candidato acumulativo aplicado y aprobado localmente por el usuario.
 
 ## Validación y publicación
 
-El registro de PowerShell de C2 confirmó la revisión de sintaxis JavaScript y la carga local de sus módulos; el usuario aprobó C1 y C2. C3 requiere una última comprobación en Edge, con un puerto local nuevo, antes de realizar el commit.
+El registro de PowerShell de C2 confirmó la revisión de sintaxis JavaScript y la carga local de sus módulos; el usuario aprobó C1 y C2. El C3 anterior fue aprobado, publicado en `7b51cab` y desplegado correctamente en GitHub Pages (ejecución 46583776440). El usuario confirmó que el sitio público funcionaba. La siguiente lista corresponde a la validación histórica del mantenimiento anterior:
 
 - Comprobar las dos tarjetas U5, las rutas GET y el CRUD simulado, incluida la restauración de datos.
 - Comprobar los modos de código original y las vistas independientes.
@@ -65,3 +67,66 @@ El registro de PowerShell de C2 confirmó la revisión de sintaxis JavaScript y 
 - Publicar únicamente los archivos expresamente aprobados del Hub; no incluir `.postman/` ni `postman/` en este mantenimiento.
 - Verificar la publicación en GitHub Pages después del push.
 
+---
+
+## Mantenimiento Filmoteca — C1 a C4 (1 de diciembre de 2026)
+
+Base: [commit 4466102](https://github.com/RobDev512/PW-AD2026/commit/446610226884271254a41e66b1b73d55febbe98e), que modifica únicamente los archivos académicos de ApiPeliculas. El mantenimiento del Hub no altera esos originales ni CinePass.
+
+| Candidato | Caché | Alcance | Estado |
+| --- | --- | --- | --- |
+| C1 | v77 | Catálogo, agrupación por ruta y acceso a Vercel | Aprobado localmente |
+| C2 | v78 | Filmoteca simulada, portadas y YAML de Postman | Funcionamiento y apariencia confirmados por el autor |
+| C3 | v79 | Sincronización, novedades y recuperación offline | Aceptación local preliminar |
+| C4 | v80 | Documentación, historial y consolidación | Pendiente de aprobación y publicación |
+
+### Inventario y arquitectura
+
+U5 sigue en curso. Tres tarjetas principales y 17 recursos originales: proyectoBase (3), API y Postman (9), Filmoteca (5). `ApiPeliculas/public/` se agrupa como tarea independiente, sin mover ni duplicar archivos. `laboratorio-u5.mjs` muestra los seis YAML originales en la práctica REST. `.resources/definition.yaml` tiene respaldo desde el commit base cuando GitHub Pages omite esa carpeta oculta.
+
+`filmoteca-simulada.html` carga el CSS y el contenido HTML de Filmoteca; `filmoteca-simulada.mjs` adapta las peticiones de su JavaScript original al motor `simulador-express.mjs`. El adaptador no delega a `fetch` real las rutas CRUD. Cada instancia mantiene su propio arreglo; **Restaurar demo** recarga los registros iniciales. Las rutas locales de portadas se adaptan a los recursos del Hub. Las imágenes externas introducidas por el usuario pueden requerir conexión.
+
+GitHub Pages no ejecuta Express. La simulación y los recursos locales pueden utilizarse offline una vez preparados en caché; Vercel requiere conexión. La aplicación real usa `express.json()`, `express.static()` y un arreglo en memoria; no tiene base de datos ni persistencia garantizada entre instancias o reinicios. La versión provisional Filmoteca v1.0.0 no es una versión de PW Hub ni de CinePass.
+
+### Rutas reales de Express
+
+| Método | Ruta | Respuesta habitual |
+| --- | --- | --- |
+| GET | `/` | 200, bienvenida |
+| GET | `/peliculas` | 200, lista |
+| GET | `/peliculas/:id` | 200 o 404 |
+| POST | `/peliculas` | 201, alta |
+| PUT | `/peliculas/:id` | 200 o 404, actualización |
+| DELETE | `/peliculas/:id` | 200 o 404, eliminación |
+
+### Colección PW — Postman
+
+Las solicitudes originales apuntan a `http://localhost:3000`. La integración Git de Postman conserva YAML, no una colección JSON exportada.
+
+| Archivo relativo a `postman/PW/` | Solicitud | Resultado local reportado |
+| --- | --- | --- |
+| `-peliculas.request.yaml` | GET /peliculas | 200 OK |
+| `-peliculas-id.request.yaml` | GET /peliculas/1 | 200 OK |
+| `-peliculas-.request.yaml` | POST /peliculas | 201 Created |
+| `-peliculas-id-1.request.yaml` | PUT /peliculas/3 | 200 OK |
+| `-peliculas-id-2.request.yaml` | DELETE /peliculas/3 | 200 OK |
+| `.resources/definition.yaml` | Definición de colección | No es una petición |
+
+El POST registra El origen de los guardianes (calificación 7.2); el PUT cambia su calificación a 8.0 y DELETE elimina el ID 3. La secuencia presupone un arreglo inicial y que el POST devuelve ID 3. Los YAML son evidencia de las solicitudes guardadas, no logs de respuesta. Los cinco resultados y las diez comprobaciones de Filmoteca corresponden al reporte del autor, no a una ejecución independiente de estas pruebas por el Hub.
+
+### Despliegue y créditos
+
+- [Filmoteca en Vercel](https://pw-ad-2026.vercel.app/catalogo.html)
+- [API: GET /peliculas](https://pw-ad-2026.vercel.app/peliculas)
+- [API: GET /peliculas/1](https://pw-ad-2026.vercel.app/peliculas/1)
+- [API: GET /](https://pw-ad-2026.vercel.app/)
+
+El autor reportó que comprobó el despliegue y las rutas de lectura. Las pruebas completas de CRUD real fueron locales; no se verificaron escrituras en Vercel durante este mantenimiento. Las simulaciones del Hub no modifican el servidor público.
+
+Las portadas de Interestelar e Inception proceden de [TMDB](https://www.themoviedb.org/) según el autor; los JPG originales se conservan. Las portadas pertenecen a sus respectivos titulares. TMDB no ha avalado este proyecto.
+
+### Validación final de C4
+
+Las comprobaciones automatizadas del transporte y motor de C2 (24) y de integración de C3 (16) se volvieron a ejecutar sobre la consolidación C4, ajustando la expectativa de caché a v80. Se verifican también el historial, catálogo, inventario, archivos originales, sintaxis y ZIP. El autor confirmó la vista de C2 y aceptó preliminarmente C3; esto no equivale a certificar cada escenario offline o responsive. El entorno de pruebas automatizadas no permitió completar la validación gráfica en Chromium. Queda pendiente la revisión final en Edge, incluida la documentación, el historial y el funcionamiento offline, y la posterior publicación y prueba pública de C4.
+
+No se crean commits desde el candidato. Mantener versión técnica v1.2.2, excluir las carpetas de Postman de la raíz del repositorio y preparar únicamente los archivos del Hub aprobados. Conservar los YAML académicos ya publicados en la carpeta personal.

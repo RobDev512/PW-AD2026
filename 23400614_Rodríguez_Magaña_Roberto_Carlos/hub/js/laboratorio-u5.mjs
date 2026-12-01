@@ -10,6 +10,34 @@ const PRACTICAS = {
     ApiPeliculas: { titulo: 'Práctica 2 - API REST de Películas', resumen: 'Operaciones CRUD sobre un arreglo en memoria.' }
 };
 const ARCHIVOS = ['index.js', 'package.json', 'package-lock.json'];
+const POSTMAN = {
+    "postman/PW/-peliculas.request.yaml": {
+        "titulo": "GET /peliculas",
+        "estado": "200 OK"
+    },
+    "postman/PW/-peliculas-id.request.yaml": {
+        "titulo": "GET /peliculas/1",
+        "estado": "200 OK"
+    },
+    "postman/PW/-peliculas-.request.yaml": {
+        "titulo": "POST /peliculas",
+        "estado": "201 Created"
+    },
+    "postman/PW/-peliculas-id-1.request.yaml": {
+        "titulo": "PUT /peliculas/3",
+        "estado": "200 OK"
+    },
+    "postman/PW/-peliculas-id-2.request.yaml": {
+        "titulo": "DELETE /peliculas/3",
+        "estado": "200 OK"
+    },
+    "postman/PW/.resources/definition.yaml": {
+        "titulo": "Definición de la colección PW",
+        "estado": ""
+    }
+};
+const archivosPractica = practica => practica === 'ApiPeliculas' ? [...ARCHIVOS, ...Object.keys(POSTMAN)] : ARCHIVOS;
+const tipoArchivo = archivo => archivo.endsWith('.yaml') ? 'yaml' : archivo === 'index.js' ? 'js' : 'json';
 const ESTADOS = { 200: 'OK', 201: 'Created', 404: 'Not Found' };
 const CAMPOS = [ ['nombre','Nombre'], ['director','Director'], ['duracion','Duración (min)',true], ['imagen','URL de imagen'], ['año','Año',true], ['calificacion','Calificación',true] ];
 const RUTAS = {
@@ -44,8 +72,8 @@ export function obtenerDestinoU5(ruta) {
         const url = new URL(ruta, HUB);
         if (url.origin !== ALUMNO.origin || !url.pathname.startsWith(ALUMNO.pathname)) return null;
         const local = decodeURIComponent(url.pathname.slice(ALUMNO.pathname.length));
-        const m = /^U5\/(proyectoBase|ApiPeliculas)\/(index\.js|package\.json|package-lock\.json)$/.exec(local);
-        if (!m || !identificarPracticaExpress(`U5/${m[1]}/index.js`)) return null;
+        const m = /^U5\/(proyectoBase|ApiPeliculas)\/(.+)$/.exec(local);
+        if (!m || !identificarPracticaExpress(`U5/${m[1]}/index.js`) || !archivosPractica(m[1]).includes(m[2])) return null;
         return { practica: m[1], archivo: m[2] };
     } catch { return null; }
 }
@@ -59,7 +87,7 @@ function destinoDesdeVisor(href) {
 }
 function urlVisor(destino) {
     const url = new URL(VISOR);
-    url.search = new URLSearchParams({archivo: rutaArchivo(destino.practica, destino.archivo).href, tipo: destino.archivo === 'index.js' ? 'js' : 'json', titulo: PRACTICAS[destino.practica].titulo});
+    url.search = new URLSearchParams({archivo: rutaArchivo(destino.practica, destino.archivo).href, tipo: tipoArchivo(destino.archivo), titulo: PRACTICAS[destino.practica].titulo});
     return url.href;
 }
 function cargarEstilos() {
@@ -69,30 +97,31 @@ function cargarEstilos() {
 }
 
 export function montarLaboratorioU5(contenedor, destino, opciones = {}) {
-    if (!destino || !PRACTICAS[destino.practica] || !ARCHIVOS.includes(destino.archivo)) return;
+    if (!destino || !PRACTICAS[destino.practica] || !archivosPractica(destino.practica).includes(destino.archivo)) return;
     const { practica } = destino;
     const motor = crearSimuladorExpress(practica);
     let archivo = destino.archivo, modo = archivo === 'index.js' ? 'demo' : 'codigo', tokenFuente = 0;
     const fuentes = new Map();
     const root = elemento('div', 'pw-u5-workspace');
-    root.innerHTML = `<aside class="pw-u5-files" aria-label="Archivos del proyecto"><div class="pw-u5-eyebrow">Proyecto U5</div><strong class="pw-u5-folder"></strong><p>3 archivos originales</p><nav class="pw-u5-filelist" aria-label="Recursos"></nav></aside>
+    root.innerHTML = `<aside class="pw-u5-files" aria-label="Archivos del proyecto"><div class="pw-u5-eyebrow">Proyecto U5</div><strong class="pw-u5-folder"></strong><p class="pw-u5-inventario"></p><nav class="pw-u5-filelist" aria-label="Recursos"></nav></aside>
     <section class="pw-u5-main"><header class="pw-u5-toolbar"><div><span class="pw-u5-eyebrow">Recurso actual</span><strong class="pw-u5-filename"></strong><code class="pw-u5-filepath"></code></div><div class="pw-u5-modes" role="group" aria-label="Modo de visualización"></div></header><div class="pw-u5-surface"></div></section>`;
     const q = s => root.querySelector(s);
     q('.pw-u5-folder').textContent = practica;
+    q('.pw-u5-inventario').textContent = `${archivosPractica(practica).length} archivos originales`;
     const files = q('.pw-u5-filelist'), modos = q('.pw-u5-modes'), superficie = q('.pw-u5-surface');
     const demo = crearDemo(motor, practica);
     const original = elemento('a','pw-u5-original','Abrir archivo original'); original.target = '_blank'; original.rel = 'noopener';
     root.querySelector('.pw-u5-files').append(original);
-    for (const nombre of ARCHIVOS) {
-        const b = boton(nombre, () => { archivo = nombre; modo = nombre === 'index.js' ? 'demo' : 'codigo'; mostrar(); }, 'pw-u5-file');
-        b.dataset.archivo = nombre; files.append(b);
+    for (const nombre of archivosPractica(practica)) {
+        const b = boton(POSTMAN[nombre]?.titulo || nombre, () => { archivo = nombre; modo = nombre === 'index.js' ? 'demo' : 'codigo'; mostrar(); }, 'pw-u5-file');
+        b.dataset.archivo = nombre; b.title = nombre; files.append(b);
     }
     contenedor.replaceChildren(root);
     function mostrar() {
         tokenFuente++;
         q('.pw-u5-filename').textContent = archivo;
         q('.pw-u5-filepath').textContent = `U5/${practica}/${archivo}`;
-        original.href = rutaArchivo(practica, archivo).href;
+        original.href = archivo === 'postman/PW/.resources/definition.yaml' ? 'https://github.com/RobDev512/PW-AD2026/blob/main/23400614_Rodr%C3%ADguez_Maga%C3%B1a_Roberto_Carlos/U5/ApiPeliculas/'+archivo : rutaArchivo(practica, archivo).href;
         for (const b of files.children) b.setAttribute('aria-pressed', String(b.dataset.archivo === archivo));
         modos.replaceChildren();
         if (archivo === 'index.js') {
@@ -107,10 +136,20 @@ export function montarLaboratorioU5(contenedor, destino, opciones = {}) {
     }
     async function mostrarFuente(token, nombre) {
         const pre = elemento('pre','pw-u5-source','Cargando archivo original…');
-        pre.tabIndex = 0; superficie.replaceChildren(pre);
+        pre.tabIndex = 0;
+        const info = POSTMAN[nombre];
+        if (info) {
+            const tarjeta = elemento('section','pw-u5-card');
+            tarjeta.append(elemento('h3','',`Postman · ${info.titulo}`), elemento('p','pw-u5-caption',info.estado ? `Prueba local reportada: ${info.estado}. El YAML conserva la solicitud, no el registro de ejecución.` : 'Archivo de definición de la colección PW.'));
+            if (info.estado) tarjeta.append(elemento('p','pw-u5-caption','Las peticiones apuntan a localhost:3000. PUT y DELETE con ID 3 requieren crear primero esa película.'));
+            tarjeta.append(pre); superficie.replaceChildren(tarjeta);
+        } else superficie.replaceChildren(pre);
         try {
             if (!fuentes.has(nombre)) {
-                const r = await fetch(rutaArchivo(practica, nombre));
+                let r = await fetch(rutaArchivo(practica, nombre));
+                if (!r.ok && nombre === 'postman/PW/.resources/definition.yaml') {
+                    r = await fetch('https://raw.githubusercontent.com/RobDev512/PW-AD2026/main/23400614_Rodr%C3%ADguez_Maga%C3%B1a_Roberto_Carlos/U5/ApiPeliculas/'+nombre);
+                }
                 if (!r.ok) throw new Error(`HTTP ${r.status}`);
                 fuentes.set(nombre, await r.text());
             }

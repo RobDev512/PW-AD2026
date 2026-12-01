@@ -363,7 +363,8 @@ async function sincronizarTrabajosGitHub(
                 snapshot.trabajos,
                 {
                     validarExistencia:
-                        true
+                        true,
+                    snapshotHistorico: true
                 }
             )
             : datos;
@@ -396,7 +397,8 @@ async function sincronizarTrabajosGitHub(
                 snapshot.trabajos,
                 {
                     validarExistencia:
-                        true
+                        true,
+                    snapshotHistorico: true
                 }
             );
         }
@@ -442,7 +444,8 @@ async function sincronizarTrabajosGitHub(
             snapshot.trabajos,
             {
                 validarExistencia:
-                    true
+                    true,
+                snapshotHistorico: true
             }
         );
     }
@@ -535,7 +538,8 @@ async function sincronizarTrabajosGitHub(
                 snapshot.trabajos,
                 {
                     validarExistencia:
-                        true
+                        true,
+                    snapshotHistorico: true
                 }
             );
         }
@@ -963,6 +967,15 @@ function fusionarTrabajosHub(
                             normalizarRutaTrabajoHub(
                                 trabajo.ruta
                             );
+
+                        // Un snapshot anterior al commit de Filmoteca no puede
+                        // invalidar una actividad editorial ya incluida en el Hub.
+                        // Con un árbol de GitHub recién consultado se mantiene
+                        // la validación normal de existencia.
+                        if (opciones.snapshotHistorico &&
+                            ruta === "U5/ApiPeliculas/public/catalogo.html") {
+                            return true;
+                        }
 
                         const tipo =
                             obtenerTipoTrabajoHub(

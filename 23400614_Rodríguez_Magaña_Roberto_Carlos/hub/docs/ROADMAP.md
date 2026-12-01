@@ -12,6 +12,8 @@ Este roadmap muestra la versión estable actual y la evolución técnica futura 
 
 **Estado académico actualizado (21 de noviembre de 2026):** U1–U4 se muestran como completadas para efectos del portafolio; U5 pasa a ser **unidad actual** por la práctica Node.js/Express de `U5/proyectoBase`. El Proyecto final es **CinePass**, apartado independiente de las unidades, desarrollado por ahora en [un repositorio separado](https://github.com/RobDev512/CinePass). Su prototipo público está en v0.2.0 y conserva la rúbrica de 10 criterios/100 puntos. API REST completa, persistencia y CRUD aún no están terminados; el frontend público no ejecuta Express. Los exámenes se gestionan aparte. Esta actualización académica no cambia la versión de PW Hub (v1.2.2).
 
+**Avance académico (1 de diciembre de 2026):** U5 continúa en curso. La base publicada `4466102` incorpora Filmoteca y Postman; los candidatos locales C1–C4 del Hub registran tres trabajos, 17 recursos, simulaciones independientes de la API real y acceso a Vercel. La consolidación C4 (caché v80) está pendiente de publicación. No cambia la planificación de versiones técnicas posteriores ni se actualiza CinePass. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
+
 El proyecto utiliza un versionado simple inspirado en SemVer:
 
 - `v1.0.0`: base estable inicial;

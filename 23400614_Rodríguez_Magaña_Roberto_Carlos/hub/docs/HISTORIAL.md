@@ -1550,3 +1550,55 @@ El breakpoint de apilado del explorador baja para conservar las dos columnas en 
 Las pruebas de C5 mostraron que el lienzo era más usable, pero el zoom aplicado con `transform: scale()` ampliaba el resultado ya renderizado y podía volver borroso el texto. Además, en una ventana media al 100 % de zoom se combinaban dos reglas responsive incompatibles: la cabecera se forzaba a fila mientras `trabajos.css` asignaba el 100 % de ancho al bloque de acciones, dejando casi sin espacio al título.
 
 C6 crea cada diagrama con `GraphViewer.createViewerForElement()` y conserva la instancia `viewer.graph`. Los botones de zoom llaman a `graph.zoomIn()`/`graph.zoomOut()`, **Ajustar** usa `graph.fit()` y el arrastre se realiza con el paneo/traslación nativos de mxGraph. El contenedor ya no escala el diagrama mediante CSS. La cabecera vuelve a apilarse de forma controlada por debajo de 750 px mientras el cuerpo del explorador conserva dos columnas hasta 520 px. Los identificadores pasan a `v1.2.1-c6` y el Service Worker a `pw-hub-offline-v50`.
+
+---
+
+### Publicación de laboratorios de U5 y vistas previas del Hub
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** U5
+**Fecha:** 2026-11-30
+**Precisión:** Día
+**Fuente:** GitHub, GitHub Actions y validación del autor
+
+Se publicó el mantenimiento anterior C1–C3 en `7b51cab`, con los dos laboratorios de Express y vistas previas del apartado Proyecto final. Caché v76; PW Hub v1.2.2. El usuario confirmó el funcionamiento público. El estado del proyecto final no fue actualizado por este mantenimiento.
+
+---
+
+### Colección PW de Postman y pruebas CRUD
+
+**Tipo:** Actividad
+**Estado:** Completado
+**Unidad:** U5
+**FechaHora:** 2026-12-01T07:30:48Z
+**Precisión:** Exacta (fecha del commit, no de la ejecución de las pruebas)
+**Fuente:** GitHub (`4466102`) y reporte del autor
+
+Se publicaron cinco solicitudes HTTP en YAML y una definición de colección. El autor reportó resultados locales GET general 200, GET por ID 200, POST 201, PUT 200 y DELETE 200. Los YAML documentan las solicitudes, no registran sus ejecuciones. No se cuenta cada solicitud como trabajo independiente del catálogo.
+
+---
+
+### Filmoteca - Catálogo web de películas
+
+**Tipo:** Actividad
+**Estado:** Completado
+**Unidad:** U5
+**FechaHora:** 2026-12-01T07:30:48Z
+**Precisión:** Exacta (fecha del commit)
+**Fuente:** GitHub (`4466102`) y reporte del autor
+
+Se incorporó el frontend de Filmoteca en `U5/ApiPeliculas/public/`, con HTML, CSS, JavaScript y dos portadas. Consume la API real con `fetch()`, `async` y `await`; el autor reportó diez comprobaciones manuales satisfactorias, incluidas operaciones CRUD, comunicación con Postman y responsive. El despliegue en Vercel y las rutas públicas de lectura fueron comprobados por el autor. No se afirma que las escrituras en Vercel hayan sido verificadas. No existe almacenamiento persistente.
+
+---
+
+### Integración local de Filmoteca y Postman en PW Hub
+
+**Tipo:** Mejora
+**Estado:** En validación
+**Unidad:** U5
+**Fecha:** 2026-12-01
+**Precisión:** Día
+**Fuente:** Candidatos Filmoteca C1–C3 y aprobaciones locales del autor
+
+Se incorporaron tres tarjetas académicas de U5, el visor simulado de Filmoteca con sus fuentes originales, los seis YAML de Postman y los ajustes de sincronización y acceso offline. El autor confirmó el funcionamiento visual de C2 y aceptó preliminarmente C3. C4 consolida la documentación; la publicación del Hub aún está pendiente. No se cambia la versión técnica v1.2.2 ni el proyecto final.
