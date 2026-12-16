@@ -1,5 +1,14 @@
 # Changelog de PW Hub
 
+## v1.4.0 - Ciclo de actualización del Hub (2026-12-15)
+
+- C1 (v91): motor de actualizaciones, aviso, búsqueda manual y activación controlada; shell separado por versión.
+- C2 (v92): comparación de versiones, hora de consulta, interfaz responsive y validación del HTML de la versión. El autor confirmó la transición local desde C1.
+- C3 (v93): validación del motor JavaScript, limpieza de instalaciones fallidas, protección de otras pestañas, migración selectiva de recursos académicos y recuperación de conexión. El autor informó que las pruebas locales funcionaron correctamente.
+- C4 (v94): documentación, historial y roadmap; sin cambios en la lógica aprobada de C3, salvo el identificador del candidato y su caché. Aprobado localmente por el autor.
+- Paquete definitivo (v95): identificadores de versión finales y consolidación documental, con comprobación exacta del identificador de versión en el HTML para impedir que una etiqueta de candidato coincida con la versión final. El despliegue y la prueba pública se verifican después del push.
+- No cambia el catálogo académico, la calificación, CinePass, Filmoteca ni las preferencias. La base publicada anterior es `9c8bdcf` (v1.3.0).
+
 ## v1.3.0 - Cierre académico (2026-12-15)
 
 - C1 (v81): consolidación editorial de A4 y dos ejercicios de examen de U4; separación del proyecto final en sincronización e inventario.

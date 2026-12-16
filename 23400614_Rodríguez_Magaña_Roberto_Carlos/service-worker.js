@@ -12,8 +12,9 @@
     No agrega instalación ni manifest de PWA.
 */
 
+const VERSION_HUB = "1.4.0";
 const VERSION_CACHE =
-    "pw-hub-offline-v90";
+    "pw-hub-offline-v95";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -37,6 +38,7 @@ const ARCHIVOS_SHELL = [
     "hub/css/apariencia-avanzada.css?v=19",
     "hub/css/combobox.css",
     "hub/css/offline.css",
+    "hub/css/actualizaciones.css?v=1.4.0",
     "hub/css/parche-franja-visual.css?v=1.2.0",
     "hub/css/busqueda-global.css?v=1.2.0",
     "hub/css/microinteracciones.css?v=1.2.0",
@@ -59,6 +61,8 @@ const ARCHIVOS_SHELL = [
     "hub/js/actividad.js",
     "hub/js/combobox.js",
     "hub/js/offline.js",
+    "hub/js/actualizaciones.js?v=1.4.0",
+    "hub/js/sincronizacion.js?v=1.4.0",
     "hub/js/estadisticas.js",
     "hub/js/historial.js",
     "hub/js/hub.js?v=1.1.1",
@@ -147,7 +151,10 @@ self.addEventListener(
     "install",
     (evento) => {
         evento.waitUntil(
-            instalarCacheHub()
+            instalarCacheHub().catch(async error => {
+                await caches.delete(CACHE_SHELL).catch(() => {});
+                throw error;
+            })
         );
     }
 );
@@ -229,6 +236,14 @@ self.addEventListener(
             return;
         }
 
+        // La interfaz instalada se conserva íntegra hasta aceptar otra versión.
+        // Los recursos académicos y las consultas dinámicas mantienen su estrategia previa.
+        const rutaShell = obtenerRutaShellVersionHub(url);
+        if (rutaShell && !peticion.headers.has("Range")) {
+            evento.respondWith(responderShellVersionHub(peticion, rutaShell));
+            return;
+        }
+
         if (
             peticion.mode ===
                 "navigate" ||
@@ -260,8 +275,15 @@ self.addEventListener(
 self.addEventListener(
     "message",
     (evento) => {
-        const datos =
-            evento.data;
+        const datos = evento.data;
+        if (datos?.tipo === "VERSION_HUB") {
+            evento.ports[0]?.postMessage({ version: VERSION_HUB, cache: VERSION_CACHE });
+            return;
+        }
+        if (datos?.tipo === "ACTIVAR_ACTUALIZACION_HUB") {
+            evento.waitUntil(autorizarActivacionHub(evento));
+            return;
+        }
 
         if (
             !datos ||
@@ -283,6 +305,54 @@ self.addEventListener(
 );
 
 
+// Un cliente solicita activar el worker que está esperando, no el activo.
+// Evitamos cambiar el controlador de otras pestañas del portafolio a sus espaldas.
+async function autorizarActivacionHub(evento) {
+    const puerto = evento.ports[0];
+    const responder = (datos) => puerto?.postMessage(datos);
+    try {
+        const origen = evento.source;
+        const scope = self.registration.scope;
+        if (!origen?.id || !origen.url?.startsWith(scope)) {
+            responder({ ok: false, motivo: "cliente" });
+            return;
+        }
+        // Solo una versión realmente en espera puede aceptar esta petición.
+        // En un evento message al worker waiting, registration.waiting debe existir.
+        if (!self.registration.waiting) {
+            responder({ ok: false, motivo: "estado" });
+            return;
+        }
+        const ventanas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        if (ventanas.some(c => c.id !== origen.id && c.url.startsWith(scope) && c.frameType !== "nested")) {
+            responder({ ok: false, motivo: "pestanas" });
+            return;
+        }
+        await self.skipWaiting();
+        responder({ ok: true });
+    } catch {
+        responder({ ok: false, motivo: "error" });
+    }
+}
+
+// Las rutas del shell se sirven de su caché de versión, nunca de una caché futura.
+function obtenerRutaShellVersionHub(url) {
+    const scope = self.registration.scope;
+    if (!url.href.startsWith(scope)) return null;
+    const exacta = ARCHIVOS_SHELL.find(r => new URL(r, scope).href === url.href && r.startsWith("hub/"));
+    if (exacta) return new URL(exacta, scope);
+    // Los visores y el índice usan parámetros de navegación que no cambian su HTML.
+    const html = ARCHIVOS_SHELL.find(r => r.startsWith("hub/") && (r.endsWith(".html") || r === "hub/") && new URL(r, scope).pathname === url.pathname);
+    return html ? new URL(html, scope) : null;
+}
+
+async function responderShellVersionHub(peticion, ruta) {
+    const cache = await caches.open(CACHE_SHELL);
+    const guardada = await cache.match(ruta);
+    if (guardada) return guardada;
+    return redPrimeroHub(peticion, CACHE_RUNTIME);
+}
+
 // Pages puede omitir la carpeta oculta .resources. Se conserva el archivo
 // original consultando solo esta ruta conocida, en el commit académico revisado.
 async function descargarRecursoShellHub(url) {
@@ -302,7 +372,7 @@ async function instalarCacheHub() {
             CACHE_SHELL
         );
 
-    await Promise.allSettled(
+    const resultados = await Promise.allSettled(
         ARCHIVOS_SHELL.map(
             async (ruta) => {
                 const url =
@@ -314,17 +384,28 @@ async function instalarCacheHub() {
                 const respuesta =
                     await descargarRecursoShellHub(url);
 
-                if (
-                    respuesta.ok
-                ) {
-                    await cache.put(
-                        url,
-                        respuesta
-                    );
+                if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}: ${ruta}`);
+                if (ruta === "hub/" || ruta === "hub/index.html") {
+                    const html = await respuesta.clone().text();
+                    if (!html.includes(`src="js/actualizaciones.js?v=${VERSION_HUB}"`)) {
+                        throw new Error(`Versión de interfaz incoherente: ${ruta}`);
+                    }
                 }
+                if (ruta === `hub/js/actualizaciones.js?v=${VERSION_HUB}`) {
+                    const codigo = await respuesta.clone().text();
+                    if (!codigo.includes(`const VERSION_PAGINA = "${VERSION_HUB}";`)) {
+                        throw new Error(`Motor de actualización incoherente: ${ruta}`);
+                    }
+                }
+                await cache.put(url, respuesta);
             }
         )
     );
+    // Una versión incompleta de la interfaz no debe desplazar a la anterior.
+    const faltantes = ARCHIVOS_SHELL.filter((ruta, i) => ruta.startsWith("hub/") && resultados[i].status === "rejected");
+    if (faltantes.length) {
+        throw new Error(`PW Hub: instalación incompleta: ${faltantes.join(", ")}`);
+    }
 
     try {
         const respuesta =
@@ -348,9 +429,48 @@ async function instalarCacheHub() {
         // Opcional.
     }
 
-    await self.skipWaiting();
+    // Sin skipWaiting automático: una actualización instalada permanece en espera.
+    // En la primera visita el navegador activa el worker de forma natural.
 }
 
+
+function esCacheAnteriorHub(nombre) {
+    const anterior = /^pw-hub-offline-v(\d+)(?:-|$)/.exec(nombre);
+    const actual = /^pw-hub-offline-v(\d+)$/.exec(VERSION_CACHE);
+    return !!(anterior && actual && Number(anterior[1]) < Number(actual[1]));
+}
+
+// Migración limitada a recursos académicos ya guardados. La interfaz nueva
+// siempre conserva sus propias copias; no se importan documentos privados,
+// videos ni respuestas parciales. No se hacen descargas durante la activación.
+function esRecursoAcademicoMigrableHub(peticion) {
+    try {
+        const url = new URL(peticion.url || peticion.href || peticion);
+        const base = new URL(self.registration.scope);
+        if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || url.search || esMaterialPrivadoCinePassHub(url)) return false;
+        const ruta = decodeURIComponent(url.pathname.slice(base.pathname.length));
+        return /^(?:U[1-5]\/|Perfil\.md$|Comandos_Git\.md$|foto\.jpg$)/.test(ruta) &&
+            !/\.(?:mp4|webm|mov|m4a|mp3|wav|avi|mkv)$/i.test(ruta);
+    } catch { return false; }
+}
+
+async function conservarRecursosAcademicosHub(nombres) {
+    const destino = await caches.open(CACHE_RUNTIME);
+    const shell = await caches.open(CACHE_SHELL);
+    const anteriores = nombres.filter(esCacheAnteriorHub)
+        .sort((a,b) => Number(b.match(/v(\d+)/)[1]) - Number(a.match(/v(\d+)/)[1]));
+    for (const nombre of anteriores) {
+        const anterior = await caches.open(nombre);
+        for (const peticion of await anterior.keys()) {
+            if (!esRecursoAcademicoMigrableHub(peticion)) continue;
+            if (await shell.match(peticion) || await destino.match(peticion)) continue;
+            const respuesta = await anterior.match(peticion);
+            if (respuesta?.status === 200 && !respuesta.headers.has("Content-Range")) {
+                await destino.put(peticion, respuesta);
+            }
+        }
+    }
+}
 
 async function activarCacheHub() {
     const cachesActuales =
@@ -363,16 +483,24 @@ async function activarCacheHub() {
     const nombres =
         await caches.keys();
 
-    await Promise.all(
+    let migracionCompleta = true;
+    try {
+        await conservarRecursosAcademicosHub(nombres);
+    } catch (error) {
+        // Un fallo de cuota no impide usar la interfaz nueva. Conservamos las
+        // cachés anteriores para no destruir las copias que no se pudieron migrar.
+        migracionCompleta = false;
+        console.warn("PW Hub: no se pudieron conservar todos los recursos offline", error);
+    }
+    if (migracionCompleta) await Promise.all(
         nombres
             .filter(
                 (nombre) =>
                     nombre.startsWith(
                         "pw-hub-offline-"
                     ) &&
-                    !cachesActuales.has(
-                        nombre
-                    )
+                    !cachesActuales.has(nombre) &&
+                    esCacheAnteriorHub(nombre)
             )
             .map(
                 (nombre) =>
@@ -547,15 +675,13 @@ async function actualizarEnSegundoPlanoHub(
 async function buscarEnCachesHub(
     peticion
 ) {
-    return (
-        await caches.match(
-            peticion,
-            {
-                ignoreSearch:
-                    false
-            }
-        )
-    );
+    // No consultar todas las cachés del origen: una versión en espera también
+    // puede haber preparado su shell, pero aún no debe servir solicitudes.
+    for (const cacheName of [CACHE_SHELL, CACHE_RUNTIME, CACHE_GITHUB]) {
+        const copia = await caches.match(peticion, { cacheName, ignoreSearch: false });
+        if (copia) return copia;
+    }
+    return undefined;
 }
 
 

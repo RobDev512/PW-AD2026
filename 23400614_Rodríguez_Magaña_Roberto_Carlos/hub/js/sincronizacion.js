@@ -1815,20 +1815,17 @@ async function registrarModoOfflineHub() {
     }
 
     try {
-        await navigator
-            .serviceWorker
-            .register(
-                "../service-worker.js",
-                {
-                    scope:
-                        "../"
-                }
-            );
+        const registro = await navigator.serviceWorker.register(
+            "../service-worker.js",
+            { scope: "../", updateViaCache: "none" }
+        );
+        window.PWHubActualizaciones?.observar(registro);
 
         await navigator
             .serviceWorker
             .ready;
     } catch (error) {
+        window.PWHubActualizaciones?.errorRegistro();
         console.warn(
             "PW Hub: el modo offline " +
             "no pudo registrarse.",

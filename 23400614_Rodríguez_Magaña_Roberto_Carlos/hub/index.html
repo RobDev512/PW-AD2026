@@ -42,6 +42,7 @@
         <link rel="stylesheet" href="css/personalizacion.css">
         <link rel="stylesheet" href="css/combobox.css">
         <link rel="stylesheet" href="css/offline.css">
+        <link rel="stylesheet" href="css/actualizaciones.css?v=1.4.0">
         <link rel="stylesheet" href="css/refinamiento-final.css">
         <link rel="stylesheet" href="css/apariencia-avanzada.css?v=19">
         <link rel="stylesheet" href="css/vistas-internas.css?v=1.1.1">
@@ -51,7 +52,8 @@
         <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
         <script src="js/combobox.js" defer></script>
         <script src="js/offline.js" defer></script>
-        <script src="js/sincronizacion.js?v=1.3.0" defer></script>
+        <script src="js/actualizaciones.js?v=1.4.0" defer></script>
+        <script src="js/sincronizacion.js?v=1.4.0" defer></script>
         <script src="js/hub.js?v=1.1.1" defer></script>
         <script src="js/navegacion.js?v=1.3.0" defer></script>
         <script src="js/actividad.js" defer></script>
@@ -894,7 +896,32 @@
                 Instituto Tecnológico de Tepic
             </p>
             <p class="nota-portafolio">Portafolio académico de Programación Web. Este sitio funciona como índice y registro de los trabajos realizados durante el curso.</p>
+            <div class="pw-upd-pie" id="pw-upd-pie">
+                <span>PW Hub <strong id="pw-upd-version">v1.4.0</strong></span>
+                <button type="button" id="pw-upd-buscar" disabled>Buscar actualizaciones</button>
+                <span id="pw-upd-estado" class="pw-upd-estado" role="status" aria-live="polite">Preparando el modo offline…</span>
+                <span id="pw-upd-consulta" class="pw-upd-consulta" hidden></span>
+            </div>
         </footer>
+        <aside class="pw-upd-aviso" id="pw-upd-aviso" aria-labelledby="pw-upd-titulo" hidden>
+            <div class="pw-upd-cabecera">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.4 6M20 5v6h-6"/><path d="M12 8v4l3 2"/></svg>
+                <div class="pw-upd-encabezado">
+                    <span class="pw-upd-etiqueta">PW Hub · Actualizaciones</span>
+                    <strong id="pw-upd-titulo">Actualización disponible</strong>
+                </div>
+            </div>
+            <div class="pw-upd-versiones" id="pw-upd-versiones" hidden>
+                <div><span>En uso</span><strong id="pw-upd-desde"></strong></div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                <div><span>Disponible</span><strong id="pw-upd-hacia"></strong></div>
+            </div>
+            <p id="pw-upd-detalle" role="status" aria-live="polite"></p>
+            <div class="pw-upd-acciones">
+                <button type="button" id="pw-upd-aplicar">Actualizar ahora</button>
+                <button type="button" id="pw-upd-posponer">Más tarde</button>
+            </div>
+        </aside>
 
     <svg
         class="filtros-visuales-pwhub"

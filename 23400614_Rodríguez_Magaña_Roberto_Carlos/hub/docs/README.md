@@ -4,9 +4,9 @@ PW Hub es el portafolio académico de **Programación Web** de Roberto Carlos Ro
 
 ## Estado actual
 
-**Versión de este paquete: v1.3.0 - Cierre académico · caché v90**
+**Versión de este paquete: v1.4.0 - Ciclo de actualización del Hub · caché v95**
 
-Base publicada de referencia: v1.2.2, `03aa7f0`. El estado de publicación de esta actualización se comprueba en GitHub Actions.
+Base publicada de referencia: v1.3.0, `9c8bdcf`, con despliegue exitoso y validación pública del autor. C1–C4 de v1.4.0 fueron aprobados localmente. El paquete definitivo retira las etiquetas de candidato y renueva la caché a v95; su despliegue se comprueba en GitHub Actions y en el sitio público después del push.
 
 La etapa de construcción inicial ya terminó. El proyecto dejó de organizar su evolución futura mediante fases y ahora utiliza un esquema de **actualizaciones versionadas**.
 
@@ -103,6 +103,7 @@ hub/
 │   └── branding/
 ├── css/
 │   ├── actividad.css
+│   ├── actualizaciones.css
 │   ├── apariencia-avanzada.css
 │   ├── combobox.css
 │   ├── estadisticas.css
@@ -128,6 +129,7 @@ hub/
 │   └── ROADMAP.md
 ├── js/
 │   ├── actividad.js
+│   ├── actualizaciones.js
 │   ├── combobox.js
 │   ├── estadisticas.js
 │   ├── historial.js
@@ -246,6 +248,7 @@ v1.1.0  Actualización funcional
 v1.1.1  Corrección puntual de v1.1.0
 v1.2.2  Hotfix móvil sobre v1.2.1
 v1.3.0  Cierre académico e integración definitiva
+v1.4.0  Ciclo de actualización controlada
 v1.9.0  Última actualización menor de la serie v1
 v2.0.0  Siguiente salto mayor
 ```
@@ -299,6 +302,23 @@ hub/vistas/offline.html
 El modo offline sigue siendo un respaldo. PW Hub **no es una PWA instalable** en la serie v1 actual.
 
 La posibilidad de instalación está registrada como actualización futura en el roadmap.
+
+## Ciclo de actualización (v1.4.0)
+
+`hub/js/actualizaciones.js` observa el registro del Service Worker creado por `sincronizacion.js`. El pie muestra la versión de la interfaz y permite buscar actualizaciones. Se comprueba también al volver a la pestaña y recuperar conexión, con limitación de frecuencia. El aviso presenta la versión en uso y la disponible; Más tarde oculta el aviso sin activar la versión. Buscar actualizaciones recupera el aviso pendiente.
+
+El worker instala su shell en una caché de generación propia, verifica las respuestas del shell y la coherencia de versión del HTML y del motor JS. Una instalación incompleta se rechaza y se intenta limpiar su caché parcial. La versión instalada espera a que se cierren los clientes anteriores o a una autorización explícita mediante `ACTIVAR_ACTUALIZACION_HUB`; el mensaje `VERSION_HUB` devuelve la versión y el nombre base de caché. La activación solicitada comprueba otras ventanas de su ámbito y la página se recarga al cambiar al controlador solicitado. Si el controlador cambia sin solicitud de esa página, se ofrece recargar de forma manual. El navegador también puede activar naturalmente un worker cuando deja de haber clientes anteriores.
+
+Al activar, se intenta conservar respuestas completas de recursos académicos compatibles de cachés anteriores, dando prioridad a las nuevas copias. Se excluyen los videos, audios, materiales privados, URLs con parámetros y recursos de otro origen. Si falla la migración, se conservan las cachés anteriores para evitar eliminar las copias no migradas; esto no garantiza que todos los recursos estén disponibles offline. Las cachés de versiones posteriores no se eliminan. Las preferencias de `localStorage` no se reinician.
+
+### Prueba de actualización local
+
+1. Abrir la versión instalada en `http://localhost:8068/hub/` y mantener la pestaña abierta.
+2. Sustituir los archivos del servidor por el siguiente candidato, conservando el mismo origen (esquema, host y puerto).
+3. Buscar actualizaciones, comprobar Más tarde y luego Actualizar ahora. Con otras pestañas del Hub abiertas, comprobar el bloqueo antes de cerrarlas y reintentar.
+4. Confirmar la nueva versión del pie y la caché; probar navegación sin conexión y recuperación de la red. No activar Update on reload ni vaciar Cache Storage durante la prueba.
+
+La primera transición pública desde v1.3.0 puede requerir una recarga normal o cerrar y volver a abrir el Hub, porque la interfaz anterior carece del motor nuevo. No se promete una actualización interactiva retroactiva. Los servicios externos y el video final siguen necesitando conexión.
 
 ---
 

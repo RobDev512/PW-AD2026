@@ -1667,3 +1667,29 @@ Se integran la aplicación funcional, notas de Release, arquitectura, PDF y PPTX
 **Fuente:** Documentación, archivos del candidato C5 y aprobación del autor
 
 El autor aprobó localmente C5, caché v89, con historial, roadmap y registro de cierre. El paquete definitivo utiliza caché v90. La publicación y la validación pública se comprueban por separado. Se mantienen las futuras propuestas técnicas y el código original de las actividades.
+
+---
+
+### Publicación de PW Hub v1.3.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-15
+**Precisión:** Día (hora local del despliegue)
+**Fuente:** GitHub (`9c8bdcf`), Actions 49715162873 y validación del autor
+
+El paquete definitivo del cierre académico se publicó con caché v90. Se confirmaron 37 archivos, el despliegue y el funcionamiento público; `git fsck --full --no-dangling` terminó con código 0. Se mantuvieron fuera del commit el video original y los complementos de CinePass.
+
+---
+
+### Ciclo de actualización controlada de PW Hub
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-15
+**Precisión:** Día de registro y pruebas locales
+**Fuente:** Candidatos v1.4.0 C1–C4 y aprobaciones del autor
+
+Se incorporó el motor de actualización y su aviso, la comparación de versiones y la protección de otras pestañas. Se reforzó la preparación y migración de cachés y el funcionamiento sin conexión. El autor aprobó C1, la transición de C1 a C2 y las pruebas de C3; los registros HTTP muestran la carga de sus recursos. C4 (v94) documentó el ciclo y fue aprobado localmente por el autor. El paquete definitivo usa v95; el despliegue público se comprueba después del push. No se añaden trabajos ni se altera el cierre académico.

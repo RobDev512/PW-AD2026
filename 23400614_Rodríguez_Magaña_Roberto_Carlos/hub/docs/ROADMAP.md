@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: v1.3.0 - Cierre académico**
+**Versión de este paquete: v1.4.0 - Ciclo de actualización del Hub**
 
-Base publicada de referencia: v1.2.2 (`03aa7f0`).
+Base publicada de referencia: v1.3.0 (`9c8bdcf`), desplegada correctamente el 15 de diciembre de 2026 (hora local).
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
@@ -234,7 +234,7 @@ PW Hub queda alineado con el cierre de U3, conserva una experiencia móvil estab
 
 # v1.3.0 - Cierre académico
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -251,7 +251,7 @@ Consolidar el portafolio al término de Programación Web y presentar CinePass e
 
 ## Validación
 
-C1–C5 y la copia web del video fueron aprobados localmente por el autor. El paquete definitivo usa caché v90. El estado de publicación de esta versión corresponde a su distribución en main; la disponibilidad pública debe verificarse por separado en GitHub Actions y en el sitio desplegado.
+C1–C5 y la copia web del video fueron aprobados localmente por el autor. El paquete definitivo usa caché v90. Publicada en `9c8bdcf`, con despliegue exitoso en GitHub Actions (49715162873) y validación pública confirmada por el autor.
 
 ## Notas
 
@@ -273,19 +273,27 @@ El objetivo original era que subir una carpeta de proyecto bastara para detectar
 
 # v1.4.0 - Ciclo de actualización del Hub
 
-**Estado:** Planeada
+**Estado:** Publicada · actual
 
 ## Objetivo
 
 Informar de forma clara cuando exista una versión nueva del propio PW Hub.
 
-## Planeado
+## Implementado
 
-- [ ] detectar un Service Worker actualizado;
-- [ ] mostrar un aviso discreto de actualización disponible;
-- [ ] permitir actualizar de forma controlada;
-- [ ] evitar recargas inesperadas durante el uso del Hub;
-- [ ] mostrar la versión actual cuando resulte útil para diagnóstico.
+- [x] detectar un Service Worker actualizado;
+- [x] mostrar un aviso discreto de actualización disponible;
+- [x] permitir actualizar de forma controlada;
+- [x] evitar recargas inesperadas durante el uso del Hub;
+- [x] mostrar la versión actual cuando resulte útil para diagnóstico.
+
+- [x] comparar la versión en uso y la disponible, registrar la última consulta y permitir posponer el aviso;
+- [x] comprobar la coherencia del HTML y del motor de actualizaciones antes de activar el worker;
+- [x] proteger otras pestañas, conservar recursos académicos compatibles y manejar desconexión y reconexión.
+
+## Validación
+
+C1 (v91), C2 (v92), C3 (v93) y C4 (v94) fueron aprobados localmente por el autor. El paquete definitivo usa v95, con comprobación exacta del identificador de versión en el HTML para impedir que una etiqueta de candidato coincida con la versión final. El estado Publicada corresponde a su distribución en main; el despliegue y la validación pública de v1.4.0 se comprueban por separado. La base anterior verificada es v1.3.0 (`9c8bdcf`). El primer salto desde un navegador con v1.3.0 no dispone del aviso nuevo hasta que cargue la interfaz de v1.4.0; el ciclo controlado se aplica a las versiones que ya cuentan con este motor.
 
 ## Resultado esperado
 

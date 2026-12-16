@@ -34,9 +34,9 @@ El catálogo editorial de U4 incluye cuatro actividades y dos ejercicios de exam
 
 ## Estado de PW Hub
 
-**Versión de este paquete: v1.3.0 - Cierre académico · caché v90**.
+**Versión de este paquete: v1.4.0 - Ciclo de actualización del Hub · caché v95**.
 
-Consolida el portafolio al término de la materia, integra CinePass v1.0.0, sus documentos y video final, y conserva los laboratorios, visores, búsqueda, personalización y modo offline anteriores. La base publicada de referencia es `03aa7f0` (v1.2.2); la publicación de v1.3.0 se verifica mediante GitHub Actions y una prueba del sitio público, no por la existencia de este documento.
+La versión v1.3.0 (`9c8bdcf`) consolidó el cierre académico y CinePass v1.0.0 y fue publicada y validada. v1.4.0 añade el ciclo de actualización controlada sin alterar los contenidos académicos, laboratorios, visores, búsqueda ni preferencias. Los candidatos C1–C4 fueron aprobados localmente por el autor. Este paquete definitivo está preparado para distribuirse en main; el despliegue de v1.4.0 se verifica mediante GitHub Actions y una prueba del sitio público.
 
 Consulta el [registro de cierre académico](hub/docs/CIERRE-ACADEMICO.md) y el [roadmap técnico](hub/docs/ROADMAP.md) para los alcances, decisiones y mejoras futuras.
 
@@ -137,7 +137,8 @@ El Hub incluye arquitectura y notas de publicación renderizadas, PDF y PowerPoi
 - Historial, Roadmap y documentación Markdown;
 - materiales visuales configurables;
 - navegación responsive;
-- respaldo offline mediante Service Worker.
+- respaldo offline mediante Service Worker;
+- ciclo de actualización controlada del Hub (v1.4.0): aviso de nueva versión, búsqueda manual, activación a elección del usuario y conservación de recursos académicos compatibles.
 
 ---
 
