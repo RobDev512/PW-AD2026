@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: v1.5.0 - Presentación y exportación · caché v102**
+**Versión de este paquete: v1.6.0 - Diagnóstico y actividad del repositorio · caché v106**
 
-Base publicada anterior: v1.4.0 (`c80d5bb`), desplegada y validada el 15 de diciembre de 2026 (hora local). El paquete definitivo de v1.5.0 ya cuenta con la aceptación local de Beta.4; el estado de publicación de la versión actual describe la distribución prevista y debe verificarse después del push.
+Base publicada: v1.5.0 (`aef7439`), despliegue GitHub Pages exitoso el 16 de diciembre de 2026. Beta.1 fue aprobada localmente por el autor el 16 de diciembre de 2026. Este paquete definitivo está preparado para publicación; el estado de versión actual del roadmap corresponde a su distribución estable, cuyo despliegue y validación pública se comprueban después del push.
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
@@ -313,7 +313,7 @@ Las mejoras publicadas podrán llegar al navegador sin depender de que el usuari
 
 # v1.5.0 - Presentación y exportación
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -333,7 +333,7 @@ Preparar PW Hub para exposiciones, revisiones académicas e impresión sin crear
 - [x] beta.3 aceptada con observaciones sobre la barra inferior y vistas previas;
 - [x] beta.4: barra inferior anclada, desplazamiento central y vistas previas de evidencias originales;
 - [x] beta.4 aprobada localmente por el autor (16 de diciembre de 2026);
-- [x] paquete definitivo v1.5.0, caché v102, preparado para publicación; el despliegue y la prueba pública se verifican después del push.
+- [x] paquete definitivo v1.5.0, caché v102; commit `aef7439` y despliegue GitHub Pages exitoso el 16 de diciembre de 2026.
 
 ## Implementado
 
@@ -353,7 +353,7 @@ El mismo Hub podrá utilizarse tanto como portafolio interactivo como evidencia 
 
 # v1.6.0 - Diagnóstico y actividad del repositorio
 
-**Estado:** Planeada
+**Estado:** Publicada · actual
 
 ## Objetivo
 
@@ -361,14 +361,20 @@ Añadir herramientas técnicas para comprender la salud del Hub y los cambios au
 
 ## Planeado
 
-- [ ] comprobar rutas de trabajos y detectar referencias 404;
-- [ ] mostrar estado del Service Worker y cachés;
-- [ ] mostrar última sincronización con GitHub;
-- [ ] indicar versión actual del Hub;
-- [ ] crear un bloque separado de actividad automática del repositorio;
-- [ ] registrar apariciones, renombres o retiros detectados por sincronización;
-- [ ] evitar mezclar esos eventos con el historial académico de `HISTORIAL.md`;
-- [ ] reutilizar snapshots locales cuando sea posible.
+- [x] alpha.1: comprobar rutas catalogadas mediante HEAD y distinguir HTTP, red y caché;
+- [x] alpha.1: mostrar estado del Service Worker y cachés;
+- [x] alpha.1: mostrar última sincronización con GitHub;
+- [x] alpha.1: indicar versión actual del Hub;
+- [x] alpha.2: bloque separado de actividad automática del repositorio;
+- [x] alpha.2: comparar árboles completos por ruta y hash, detectar altas, modificaciones, retiros y posibles renombres;
+- [x] alpha.2: mantener los cambios observados localmente, separados de `HISTORIAL.md`;
+- [x] alpha.2: reutilizar la consulta de sincronización, guardar snapshot y hasta diez lotes; conservarlos ante errores.
+- [x] alpha.1: añadir una diapositiva de conclusiones generales al modo presentación (29 escenas con el catálogo actual).
+- [x] alpha.1 aprobada localmente: 94 rutas HTTP 200, conclusiones correctas.
+- [x] alpha.2 aprobada localmente por el autor el 16 de diciembre de 2026.
+- [x] beta.1: consolidar documentación técnica, limitaciones y procedimiento de validación.
+- [x] beta.1 aprobada localmente: interfaz y controlador coinciden, 94 rutas HTTP 200, snapshot de 185 archivos conservado.
+- [x] paquete definitivo v1.6.0, caché v106; despliegue y validación pública por comprobar después del push.
 
 ## Resultado esperado
 

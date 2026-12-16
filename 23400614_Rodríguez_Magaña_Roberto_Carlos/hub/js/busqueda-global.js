@@ -18,6 +18,7 @@
         { titulo: "Estadísticas", detalle: "Datos calculados del portafolio", destino: "estadisticas", secciones: ["estadisticas"] },
         { titulo: "Historial", detalle: "Cronología académica y técnica", destino: "historial", secciones: ["historial"] },
         { titulo: "Roadmap", detalle: "Versiones publicadas y planeadas", destino: "roadmap", secciones: ["roadmap"] },
+        { titulo: "Diagnóstico", detalle: "Estado técnico, Service Worker, caché y rutas de evidencias", destino: "diagnostico", secciones: ["diagnostico"] },
         { titulo: "Documentación", detalle: "README, Historial y Roadmap Markdown", destino: "documentacion", secciones: ["documentacion"] }
     ];
 
@@ -624,6 +625,7 @@
             estadisticas: "#estadisticas",
             historial: "#historial",
             roadmap: "#roadmap",
+            diagnostico: "#diagnostico",
             documentacion: "#documentacion"
         };
 

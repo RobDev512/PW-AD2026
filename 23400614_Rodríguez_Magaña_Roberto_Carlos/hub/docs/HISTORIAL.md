@@ -1733,3 +1733,29 @@ Se rectifica la calificación inicial de 89/100 a 90/100 en el catálogo y la do
 **Fuente:** Alphas 1–2, betas 1–4 y aceptación del autor
 
 El autor aprobó Beta.4 (caché v101) tras probar el roadmap por generaciones, la presentación de 28 diapositivas, las vistas previas de evidencias, los controles flotantes y la exportación PDF con apariencia activa. Se conserva el inventario académico y se corrige la calificación a 90/100 según lo informado por el autor. El paquete definitivo conserva estas funcionalidades y utiliza caché v102; la publicación y validación pública se verifican después del push.
+
+---
+
+### Publicación de PW Hub v1.5.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día (hora local del despliegue)
+**Fuente:** GitHub (`aef7439`), Actions 49908361799 y registro de Git del autor
+
+Se publicó el modo presentación y exportación con caché v102. El despliegue terminó correctamente, con 17 archivos seleccionados y verificación de integridad de Git con código 0.
+
+---
+
+### Validación local de PW Hub v1.6.0
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día de aprobación local
+**Fuente:** Alphas 1–2, Beta.1 y registro de diagnóstico del autor
+
+El autor aprobó el diagnóstico de solo lectura, la actividad observada de GitHub y la diapositiva de conclusiones generales (29 diapositivas). Beta.1 (caché v105) confirmó la coincidencia de interfaz y controlador, 94 rutas HTTP 200, cero errores HTTP y cero rutas sin confirmar. La referencia local de 185 archivos de GitHub se conservó sin cambios observados. El video web estaba disponible por red, sin copia en caché activa. El paquete definitivo usa caché v106; su despliegue y la detección de cambios reales se comprobarán después del push. No se modifican las evidencias originales.

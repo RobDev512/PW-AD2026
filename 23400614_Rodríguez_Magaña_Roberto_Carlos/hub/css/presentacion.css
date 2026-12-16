@@ -213,3 +213,14 @@ body.personalizacion-abierta #pw-presentacion-flotante,body.nav-movil-panel-abie
     @media(max-width:650px) { #pw-presentacion .pw-pres-actividad { grid-template-columns:minmax(0,1fr); min-height:0; } }
 }
 @media print { #pw-presentacion[open] { display:block !important; } #pw-presentacion .pw-pres-contenido { overflow:visible !important; } }
+
+/* Cierre narrativo de la presentación; no se añade al PDF compacto. */
+.pw-pres-conclusion-visual { display:grid; gap:18px; text-align:center; align-content:center; justify-items:center; color:var(--azul-claro); border:1px solid var(--borde); border-radius:16px; padding:clamp(14px,3vw,28px); background:var(--panel-suave); min-width:0; }
+.pw-pres-conclusion-visual svg { width:100%; max-width:300px; height:auto; }
+.pw-pres-conclusion-datos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%; }
+.pw-pres-conclusion-datos .pw-pres-metrica { padding:10px 4px; min-width:0; }
+.pw-pres-conclusion-datos .pw-pres-metrica strong { font-size:clamp(.95rem,2vw,1.5rem); }
+.pw-pres-conclusion-datos .pw-pres-metrica span { font-size:.65rem; overflow-wrap:anywhere; }
+.pw-pres-salto-conclusion { grid-column:1/-1; justify-self:start; }
+@media screen { .pw-pres-entrada .pw-pres-conclusion-visual { animation:pw-pres-elevar .55s .18s ease both; } }
+@media(prefers-reduced-motion:reduce) { .pw-pres-conclusion * { animation:none!important; } }

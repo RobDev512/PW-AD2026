@@ -119,6 +119,9 @@ window.PWHubSync = {
     obtenerFechaActualizacion:
         obtenerFechaActualizacionTrabajoHub,
 
+    consultarArbolActividad:
+        obtenerArbolGitHubHub,
+
     normalizarRuta:
         normalizarRutaTrabajoHub
 };
@@ -557,7 +560,23 @@ async function sincronizarTrabajosGitHub(
 }
 
 
-async function obtenerArbolGitHubHub() {
+let promesaArbolGitHubHub = null;
+
+function obtenerArbolGitHubHub() {
+    if (!promesaArbolGitHubHub) {
+        const inicio = Date.now();
+        promesaArbolGitHubHub = solicitarArbolGitHubHub()
+            .then(arbol => {
+                try { window.PWHubActividadRepo?.registrar(arbol, inicio); }
+                catch (error) { console.warn("PW Hub: actividad local no disponible.", error); }
+                return arbol;
+            })
+            .finally(() => { promesaArbolGitHubHub = null; });
+    }
+    return promesaArbolGitHubHub;
+}
+
+async function solicitarArbolGitHubHub() {
     const controlador =
         new AbortController();
 
@@ -622,6 +641,7 @@ async function obtenerArbolGitHubHub() {
 
                     if (
                         !datos ||
+                        datos.truncated !== false ||
                         !Array.isArray(
                             datos.tree
                         )

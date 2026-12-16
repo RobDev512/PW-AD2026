@@ -15,6 +15,7 @@ const SECCIONES_NAVEGACION = [
     "estadisticas",
     "historial",
     "roadmap",
+    "diagnostico",
     "documentacion"
 ];
 
@@ -345,6 +346,7 @@ const SECCIONES_CONFIG_NAV = {
     estadisticas: "#estadisticas",
     historial: "#historial",
     roadmap: "#roadmap",
+    diagnostico: "#diagnostico",
     documentacion: "#documentacion"
 };
 
@@ -549,6 +551,8 @@ function sincronizarBarraConSecciones() {
         );
 
 
+    const diagnostico = seccionConfiguradaVisible("diagnostico");
+
     const documentacion =
         seccionConfiguradaVisible(
             "documentacion"
@@ -607,6 +611,8 @@ function sincronizarBarraConSecciones() {
     );
 
 
+    cambiarVisibilidadNav('a[href="#diagnostico"]', diagnostico);
+
     cambiarVisibilidadNav(
         'a[href="#documentacion"]',
         documentacion
@@ -637,6 +643,7 @@ function sincronizarBarraConSecciones() {
         estadisticas,
         historial,
         roadmap,
+        diagnostico,
         documentacion
     });
 
@@ -704,7 +711,7 @@ function sincronizarGrupoExplorar(
         estados.trabajos ||
         estados.estadisticas ||
         estados.historial ||
-        estados.roadmap;
+        estados.roadmap || estados.diagnostico;
 
 
     const contenidoMovil =
@@ -1592,7 +1599,8 @@ function marcarNavegacionActiva(
             "trabajos",
             "estadisticas",
             "historial",
-            "roadmap"
+            "roadmap",
+            "diagnostico"
         ].includes(
             idActivo
         )

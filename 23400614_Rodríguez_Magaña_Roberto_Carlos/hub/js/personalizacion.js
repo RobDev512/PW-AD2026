@@ -23,6 +23,7 @@ const CONFIGURACION_PREDETERMINADA = {
         estadisticas: false,
         historial: false,
         roadmap: false,
+        diagnostico: true,
         documentacion: false
     }
 };
@@ -37,6 +38,7 @@ const SELECTORES_SECCIONES = {
     estadisticas: "#estadisticas",
     historial: "#historial",
     roadmap: "#roadmap",
+    diagnostico: "#diagnostico",
     documentacion: "#documentacion"
 };
 
@@ -54,6 +56,7 @@ const SELECTORES_NAVEGACION = {
     estadisticas: ['a[href="#estadisticas"]'],
     historial: ['a[href="#historial"]'],
     roadmap: ['a[href="#roadmap"]'],
+    diagnostico: ['a[href="#diagnostico"]'],
     documentacion: ['a[href="#documentacion"]']
 };
 
@@ -898,6 +901,7 @@ function aplicarPerfilHub(perfil) {
             ...todas,
             historial: false,
             roadmap: false,
+            diagnostico: false,
             documentacion: false
         };
     }
@@ -913,6 +917,7 @@ function aplicarPerfilHub(perfil) {
             estadisticas: false,
             historial: false,
             roadmap: false,
+            diagnostico: false,
             documentacion: false
         };
     }
@@ -1305,6 +1310,7 @@ function detectarPerfilActual() {
         secciones.estadisticas === false &&
         secciones.historial === false &&
         secciones.roadmap === false &&
+        secciones.diagnostico === false &&
         secciones.documentacion === false;
 
     if (esMinimal) {
@@ -1321,6 +1327,7 @@ function detectarPerfilActual() {
         secciones.estadisticas !== false &&
         secciones.historial === false &&
         secciones.roadmap === false &&
+        secciones.diagnostico === false &&
         secciones.documentacion === false;
 
     if (esAcademico) {

@@ -206,6 +206,26 @@
         escenas.push(id); nombres.push(t.nombre);
         return escenas.length - 1;
     }
+    function agregarConclusion(calificacion, unidades, trabajos) {
+        const id = "pw-pres-conclusion";
+        const seccion = nodo("section", null, "pw-pres-actividad pw-pres-conclusion pw-pres-escena-inactiva");
+        seccion.id = id; seccion.inert = true; seccion.setAttribute("aria-labelledby", id + "-titulo");
+        const texto = nodo("div", null, "pw-pres-actividad-texto");
+        const titulo = nodo("h2", "Conclusiones de Programación Web"); titulo.id = id + "-titulo";
+        texto.append(nodo("p", "Cierre del recorrido académico", "pw-pres-kicker"), titulo,
+            nodo("p", "El semestre permitió integrar los fundamentos de la Web con el desarrollo de interfaces, la programación del lado del cliente y la construcción de servicios REST. Git y GitHub dieron continuidad al trabajo y a su documentación.", "pw-pres-actividad-descripcion"),
+            nodo("p", "CinePass y Filmoteca reúnen parte de estos aprendizajes en aplicaciones que conectan la interfaz con la lógica del servidor. PW Hub conserva las evidencias y facilita su consulta, presentación y preservación.", "pw-pres-actividad-descripcion"));
+        const visual = nodo("div", null, "pw-pres-conclusion-visual");
+        visual.innerHTML = '<svg viewBox="0 0 280 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="23" width="68" height="54" rx="10"/><path d="m29 40-10 10 10 10m26-20 10 10-10 10M47 35l-10 30M77 50h21m-6-6 6 6-6 6"/><rect x="100" y="23" width="68" height="54" rx="10"/><path d="M110 36h48m-48 14h48m-48 14h48M169 50h21m-6-6 6 6-6 6"/><rect x="192" y="23" width="80" height="54" rx="10"/><path d="m214 50 13 12 23-25"/></svg>';
+        visual.append(nodo("strong", "Del código al proyecto", "pw-pres-actividad-tipo"));
+        const chips = nodo("div", null, "pw-pres-conclusion-datos");
+        for (const [valor, etiqueta] of [[calificacion,"Calificación"],[String(unidades),"Unidades"],[String(trabajos),"Trabajos"]]) { const el = nodo("div", null, "pw-pres-metrica"); el.append(nodo("strong", valor), nodo("span", etiqueta)); chips.append(el); }
+        visual.append(chips, nodo("p", "Fin de la presentación · PW Hub", "pw-pres-secundario"));
+        seccion.append(texto, visual); $("pw-pres-contenido").insertBefore(seccion, dialogo.querySelector(".pw-pres-nota"));
+        escenas.push(id); nombres.push("Conclusiones");
+        const salto = nodo("button", "Ir a conclusiones", "pw-pres-salto-actividad pw-pres-salto-conclusion"); salto.type = "button";
+        salto.addEventListener("click", () => cambiarEscena(escenas.indexOf(id))); $("pw-pres-lista").append(salto);
+    }
     function renderizar(datos) {
         const unidades = datos.unidades;
         const trabajos = unidades.flatMap(u => u.trabajos || []);
@@ -282,6 +302,7 @@
             }
             bloque.append(ul); lista.append(bloque);
         }
+        agregarConclusion(calificacion, unidades.length, trabajos.length);
     }
     async function abrir(evento) {
         if (dialogo.open) return;

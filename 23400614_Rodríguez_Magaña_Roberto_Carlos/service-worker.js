@@ -12,9 +12,9 @@
     No agrega instalación ni manifest de PWA.
 */
 
-const VERSION_HUB = "1.5.0";
+const VERSION_HUB = "1.6.0";
 const VERSION_CACHE =
-    "pw-hub-offline-v102";
+    "pw-hub-offline-v106";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -38,11 +38,14 @@ const ARCHIVOS_SHELL = [
     "hub/css/apariencia-avanzada.css?v=19",
     "hub/css/combobox.css",
     "hub/css/offline.css",
-    "hub/css/actualizaciones.css?v=1.5.0",
+    "hub/css/actualizaciones.css?v=1.6.0",
     "hub/css/parche-franja-visual.css?v=1.2.0",
     "hub/css/busqueda-global.css?v=1.2.0",
     "hub/css/microinteracciones.css?v=1.2.0",
     "hub/css/estadisticas.css",
+    "hub/css/diagnostico.css?v=1.6.0",
+    "hub/js/diagnostico.js?v=1.6.0",
+    "hub/js/actividad-repo.js?v=1.6.0",
     "hub/css/estilos.css",
     "hub/css/hero-codigo.css?v=18",
     "hub/css/hero-movil-fix.css",
@@ -53,33 +56,36 @@ const ARCHIVOS_SHELL = [
     "hub/css/navegacion.css",
     "hub/css/personalizacion.css",
     "hub/css/refinamiento-final.css",
-    "hub/css/roadmap.css?v=1.5.0",
+    "hub/css/roadmap.css?v=1.6.0",
     "hub/css/trabajos.css",
-    "hub/css/presentacion.css?v=1.5.0",
+    "hub/css/presentacion.css?v=1.6.0",
     "hub/css/proyectos.css?v=1.3.0",
     "hub/css/proyectos.css?v=1.2.2",
 
     "hub/js/actividad.js",
     "hub/js/combobox.js",
     "hub/js/offline.js",
-    "hub/js/actualizaciones.js?v=1.5.0",
-    "hub/js/sincronizacion.js?v=1.5.0",
+    "hub/js/actualizaciones.js?v=1.6.0",
+    "hub/js/sincronizacion.js?v=1.6.0",
     "hub/js/estadisticas.js",
     "hub/js/historial.js",
     "hub/js/hub.js?v=1.1.1",
     "hub/js/navegacion.js?v=1.1.1",
+    "hub/js/navegacion.js?v=1.6.0",
     "hub/js/navegacion.js?v=1.3.0",
     "hub/js/personalizacion.js?v=1.1.1",
-    "hub/js/roadmap.js?v=1.5.0",
+    "hub/js/personalizacion.js?v=1.6.0",
+    "hub/js/roadmap.js?v=1.6.0",
     "hub/js/sincronizacion.js?v=1.1.1",
     "hub/js/sincronizacion.js?v=1.3.0",
     "hub/js/novedades.js?v=1.1.0",
     "hub/js/vistas-internas.js?v=1.1.1",
+    "hub/js/vistas-internas.js?v=1.6.0",
     "hub/js/vistas-internas.js?v=1.3.0",
     "hub/js/busqueda-global.js?v=1.2.0",
-    "hub/js/busqueda-global.js?v=1.5.0",
+    "hub/js/busqueda-global.js?v=1.6.0",
     "hub/js/trabajos.js",
-    "hub/js/presentacion.js?v=1.5.0",
+    "hub/js/presentacion.js?v=1.6.0",
     "hub/js/proyectos.js?v=1.2.1-c6",
     "hub/js/proyectos.js?v=1.3.0",
     "hub/js/proyectos.js?v=1.2.2",

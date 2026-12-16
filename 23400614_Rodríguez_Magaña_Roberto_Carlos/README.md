@@ -34,9 +34,9 @@ El catálogo editorial de U4 incluye cuatro actividades y dos ejercicios de exam
 
 ## Estado de PW Hub
 
-**Versión de este paquete: v1.5.0 - Presentación y exportación · caché v102**.
+**Versión de este paquete: v1.6.0 - Diagnóstico y actividad del repositorio · caché v106**.
 
-La versión v1.3.0 (`9c8bdcf`) consolidó el cierre académico y CinePass v1.0.0. v1.4.0 (`c80d5bb`, caché v95) incorporó el ciclo de actualización controlada; ambas versiones fueron publicadas y validadas. v1.5.0 incorpora el roadmap por generaciones, el modo presentación de 28 diapositivas con evidencias originales, la exportación PDF temática y los accesos refinados. Beta.4 fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo está preparado para distribuirse en main; su publicación y validación pública se comprueban después del push.
+La versión v1.3.0 (`9c8bdcf`) consolidó el cierre académico y CinePass v1.0.0. v1.4.0 (`c80d5bb`, caché v95) incorporó el ciclo de actualización controlada; ambas versiones fueron publicadas y validadas. v1.5.0 incorpora el roadmap por generaciones, el modo presentación de 28 diapositivas con evidencias originales, la exportación PDF temática y los accesos refinados. v1.5.0 (`aef7439`, caché v102) se publicó en GitHub Pages el 16 de diciembre de 2026. v1.6.0 incorpora diagnóstico de solo lectura, actividad observada de GitHub y una diapositiva final de conclusiones (29 diapositivas en total). Alpha.1, Alpha.2 y Beta.1 fueron aprobadas localmente por el autor el 16 de diciembre de 2026. El paquete definitivo está preparado para publicación en main; el despliegue y la validación pública se verifican después del push.
 
 Consulta el [registro de cierre académico](hub/docs/CIERRE-ACADEMICO.md) y el [roadmap técnico](hub/docs/ROADMAP.md) para los alcances, decisiones y mejoras futuras.
 
@@ -139,7 +139,8 @@ El Hub incluye arquitectura y notas de publicación renderizadas, PDF y PowerPoi
 - navegación responsive;
 - respaldo offline mediante Service Worker;
 - ciclo de actualización controlada del Hub (v1.4.0): aviso de nueva versión, búsqueda manual, activación a elección del usuario y conservación de recursos académicos compatibles;
-- presentación de 28 diapositivas con índice, vistas previas originales y controles animados; exportación PDF con la apariencia activa; roadmap por tres generaciones (v1.5.0).
+- presentación de 29 diapositivas con índice, vistas previas originales, conclusiones y controles animados; exportación PDF con la apariencia activa; roadmap por tres generaciones (v1.5.0–v1.6.0).
+- diagnóstico bajo demanda de rutas, controlador y caché; actividad de GitHub basada en snapshots locales, separada del historial editorial (v1.6.0).
 
 ---
 

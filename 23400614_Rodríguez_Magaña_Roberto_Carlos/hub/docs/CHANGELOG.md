@@ -1,6 +1,13 @@
 # Changelog de PW Hub
 
-## v1.5.0 - Presentación y exportación (paquete definitivo, 2026-12-16)
+## v1.6.0 - Diagnóstico y actividad del repositorio (paquete definitivo, 2026-12-16)
+
+- Alpha.1 (v103): panel de diagnóstico de solo lectura, versión y controlador, inventario de cachés, estado de sincronización, comprobación manual de rutas por HEAD y una diapositiva final de conclusiones. Aprobada por el autor: 94 rutas con HTTP 200 y conclusiones correctas.
+- Alpha.2 (v104): etiqueta Mostrar corregida; actividad automática separada del historial editorial, comparación por ruta/hash de árboles completos, posibles renombres unívocos por contenido, snapshot local y hasta diez lotes con cambios. Reutiliza la consulta de sincronización y no registra retiros ante errores. Aprobada localmente por el autor el 16 de diciembre de 2026.
+- Beta.1 (v105): documentación y versionado de validación integral; conserva las funciones de Alpha.2 y sus datos locales. Aprobada localmente por el autor el 16 de diciembre de 2026: 94 rutas con HTTP 200, controlador coincidente y snapshot de 185 archivos.
+- Paquete definitivo (v106): conserva el comportamiento aprobado; consolida identificadores de versión, README, roadmap e historial. Despliegue y validación pública por comprobar después del push. No modifica las evidencias académicas.
+
+## v1.5.0 - Presentación y exportación (2026-12-16)
 
 - Alpha.1 (v96): tres generaciones del roadmap, 24 versiones enumeradas y apertura desde búsqueda. Aprobada por el autor.
 - Alpha.2 (v97): conectores SVG, presentación y exportación mediante impresión. El autor validó la funcionalidad y solicitó refinamientos visuales.
@@ -8,7 +15,7 @@
 - Beta.2 (v99): acceso flotante redondo de presentación, actualización dentro de Configuración, aviso y estado visibles; exportación con fondo y paleta activos, paginación A4. El autor aceptó el diseño y solicitó corregir el encabezado de Configuración y separar cada actividad en su propia diapositiva.
 - Beta.3 (v100): encabezado de Actualizaciones alineado con su icono, índice navegable y 25 diapositivas de actividades adicionales (28 en total); se conserva el PDF temático compacto. Aceptada por el autor con observaciones sobre el desplazamiento y las vistas previas.
 - Beta.4 (v101): navegación inferior anclada, desplazamiento central único, vistas previas originales bajo demanda y actualización de la nota a 90/100 según publicación académica reportada el 16 de diciembre. Aprobada localmente por el autor el 16 de diciembre de 2026.
-- Paquete definitivo (v102): conserva la funcionalidad aprobada en Beta.4; consolida los identificadores de versión, el roadmap, los README y el historial. La publicación y validación pública se verifican después del push.
+- Paquete definitivo (v102): conserva la funcionalidad aprobada en Beta.4; consolida los identificadores de versión, el roadmap, los README y el historial. Publicado en GitHub Pages el 16 de diciembre de 2026, commit `aef7439`.
 - Sin modificaciones de evidencias originales ni CinePass; solo se rectifica el dato de calificación. Base pública anterior v1.4.0 (`c80d5bb`).
 
 ## v1.4.0 - Ciclo de actualización del Hub (2026-12-15)

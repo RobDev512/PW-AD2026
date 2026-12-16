@@ -38,35 +38,38 @@
         <link rel="stylesheet" href="css/trabajos.css">
         <link rel="stylesheet" href="css/proyectos.css?v=1.3.0">
         <link rel="stylesheet" href="css/historial.css">
-        <link rel="stylesheet" href="css/roadmap.css?v=1.5.0">
+        <link rel="stylesheet" href="css/roadmap.css?v=1.6.0">
         <link rel="stylesheet" href="css/personalizacion.css">
         <link rel="stylesheet" href="css/combobox.css">
         <link rel="stylesheet" href="css/offline.css">
-        <link rel="stylesheet" href="css/actualizaciones.css?v=1.5.0">
+        <link rel="stylesheet" href="css/actualizaciones.css?v=1.6.0">
         <link rel="stylesheet" href="css/refinamiento-final.css">
         <link rel="stylesheet" href="css/apariencia-avanzada.css?v=19">
         <link rel="stylesheet" href="css/vistas-internas.css?v=1.1.1">
         <link rel="stylesheet" href="css/busqueda-global.css?v=1.2.0">
         <link rel="stylesheet" href="css/parche-franja-visual.css?v=1.2.0">
         <link rel="stylesheet" href="css/microinteracciones.css?v=1.2.0">
-        <link rel="stylesheet" href="css/presentacion.css?v=1.5.0">
+        <link rel="stylesheet" href="css/presentacion.css?v=1.6.0">
+        <link rel="stylesheet" href="css/diagnostico.css?v=1.6.0">
         <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
         <script src="js/combobox.js" defer></script>
         <script src="js/offline.js" defer></script>
-        <script src="js/actualizaciones.js?v=1.5.0" defer></script>
-        <script src="js/sincronizacion.js?v=1.5.0" defer></script>
+        <script src="js/actualizaciones.js?v=1.6.0" defer></script>
+        <script src="js/actividad-repo.js?v=1.6.0" defer></script>
+        <script src="js/sincronizacion.js?v=1.6.0" defer></script>
         <script src="js/hub.js?v=1.1.1" defer></script>
-        <script src="js/navegacion.js?v=1.3.0" defer></script>
+        <script src="js/navegacion.js?v=1.6.0" defer></script>
         <script src="js/actividad.js" defer></script>
         <script src="js/estadisticas.js" defer></script>
         <script src="js/trabajos.js" defer></script>
         <script src="js/proyectos.js?v=1.3.0" defer></script>
         <script src="js/historial.js" defer></script>
-        <script src="js/roadmap.js?v=1.5.0" defer></script>
-        <script src="js/personalizacion.js?v=1.1.1" defer></script>
-        <script src="js/vistas-internas.js?v=1.3.0" defer></script>
-        <script src="js/busqueda-global.js?v=1.5.0" defer></script>
-        <script src="js/presentacion.js?v=1.5.0" defer></script>
+        <script src="js/roadmap.js?v=1.6.0" defer></script>
+        <script src="js/personalizacion.js?v=1.6.0" defer></script>
+        <script src="js/vistas-internas.js?v=1.6.0" defer></script>
+        <script src="js/busqueda-global.js?v=1.6.0" defer></script>
+        <script src="js/presentacion.js?v=1.6.0" defer></script>
+        <script src="js/diagnostico.js?v=1.6.0" defer></script>
     </head>
     <body id="inicio">
         <header class="encabezado-principal encabezado-con-hero">
@@ -257,6 +260,7 @@
                         <a href="#estadisticas"><span>ES</span>Estadísticas</a>
                         <a href="#historial"><span>HI</span>Historial</a>
                         <a href="#roadmap"><span>RM</span>Roadmap</a>
+                        <a href="#diagnostico"><span>DG</span>Diagnóstico</a>
 
                         <div
                             class="nav-separador nav-solo-movil"
@@ -652,6 +656,34 @@
                 </div>
                 <div class="roadmap-timeline" id="roadmap-timeline" hidden></div>
             </section>
+            <section class="seccion-diagnostico" id="diagnostico" aria-labelledby="diag-titulo">
+                <div class="titulo-seccion"><p class="subtitulo-seccion">Centro de control · Solo lectura</p><h2 id="diag-titulo">Diagnóstico del Hub</h2><p>Comprueba la salud técnica del portafolio sin modificar sus evidencias ni preferencias.</p></div>
+                <div class="diag-metricas">
+                    <article><span>Versión de interfaz</span><strong id="diag-version">—</strong><small id="diag-worker-version">Controlador: sin consultar</small></article>
+                    <article><span>Service Worker</span><strong id="diag-worker">—</strong><small id="diag-cache-version">Caché activa: —</small></article>
+                    <article><span>Sincronización GitHub</span><strong id="diag-sync">—</strong><small id="diag-sync-fecha">Sin fecha registrada</small></article>
+                    <article><span>Recursos en caché</span><strong id="diag-cache-total">—</strong><small id="diag-cache-nota">De la versión activa, si está disponible</small></article>
+                </div>
+                <div class="diag-panel">
+                    <div class="diag-cabecera"><div><p class="subtitulo-seccion">Verificación bajo demanda</p><h3>Rutas de evidencias</h3><p>Consultas HEAD al servidor, sin descargar el contenido de los archivos. Se comprueba también si hay una copia en la caché activa.</p></div><div class="diag-acciones"><button type="button" id="diag-ejecutar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 12 5-5M12 3v2M3 12h2m14 0h2m-9 7v2"/></svg> Ejecutar comprobación</button><button type="button" id="diag-cancelar" disabled>Cancelar</button></div></div>
+                    <p id="diag-estado" role="status" aria-live="polite">Aún no se han comprobado las rutas.</p><progress id="diag-progreso" max="1" value="0" aria-label="Progreso de diagnóstico"></progress>
+                    <div class="diag-conteos"><span><b id="diag-ok">0</b> Disponibles</span><span><b id="diag-error">0</b> Errores HTTP</span><span><b id="diag-incierto">0</b> Sin confirmar</span></div>
+                    <div class="diag-filtro"><label for="diag-filtro">Mostrar</label><select id="diag-filtro" aria-label="Filtrar rutas de evidencias"><option value="todos">Todas las rutas</option><option value="error">Errores HTTP</option><option value="incierto">Sin confirmar</option><option value="ok">Disponibles</option></select></div>
+                    <div id="diag-rutas" class="diag-rutas"><p class="diag-secundario">Ejecuta la comprobación para ver los resultados.</p></div>
+                </div>
+                <div class="diag-panel" id="diag-repo">
+                    <div class="diag-cabecera"><div><p class="subtitulo-seccion">GitHub · Actividad automática</p><h3>Actividad del repositorio</h3><p>Compara árboles completos de la carpeta de este portafolio. Los cambios observados se guardan localmente, separados del historial académico.</p></div><div class="diag-acciones"><button type="button" id="diag-repo-consultar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg> Consultar GitHub</button></div></div>
+                    <div class="diag-repo-metricas"><article><span>Archivos publicados</span><strong id="diag-repo-total">—</strong></article><article><span>Árbol (SHA)</span><strong id="diag-repo-sha">—</strong></article><article><span>Última observación</span><strong id="diag-repo-fecha">—</strong></article></div>
+                    <p id="diag-repo-estado" class="diag-secundario" role="status" aria-live="polite">Esperando un árbol completo de GitHub.</p>
+                    <p id="diag-repo-comparacion" class="diag-secundario">Todavía no se han detectado cambios entre snapshots.</p>
+                    <div class="diag-conteos"><span><b id="diag-repo-alta">0</b> Añadidos</span><span><b id="diag-repo-cambio">0</b> Modificados</span><span><b id="diag-repo-baja">0</b> Retirados</span><span><b id="diag-repo-renombre">0</b> Posibles renombres</span></div>
+                    <div class="diag-filtro"><label for="diag-repo-filtro">Mostrar</label><select id="diag-repo-filtro" aria-label="Filtrar cambios del repositorio"><option value="todos">Todos los cambios</option><option value="alta">Añadidos</option><option value="cambio">Modificados</option><option value="baja">Retirados</option><option value="renombre">Posibles renombres</option></select></div>
+                    <div id="diag-repo-lista" class="diag-rutas"></div>
+                    <details class="diag-repo-historial"><summary>Últimos lotes con cambios (hasta 10)</summary><ul id="diag-repo-historial"></ul></details>
+                    <p class="diag-secundario diag-repo-nota">Solo archivos versionados de esta carpeta. Las fechas indican cuándo se observaron los cambios, no cuándo se hicieron. Un renombre es una inferencia por contenido idéntico; las modificaciones locales no aparecen hasta publicarse.</p>
+                </div>
+                <details class="diag-panel"><summary>Inventario de cachés del Hub</summary><p class="diag-secundario">Se cuentan entradas de la carpeta de este portafolio. Una entrada almacenada no garantiza que una actividad completa funcione offline.</p><ul id="diag-caches"></ul></details>
+            </section>
             <section class="seccion-documentacion" id="documentacion">
                 <div class="titulo-seccion">
                     <p class="subtitulo-seccion">Documentación</p>
@@ -721,7 +753,7 @@
                         <div><h3 id="pw-upd-config-titulo">Actualizaciones del Hub</h3><p>Consulta e instala nuevas versiones cuando lo decidas.</p></div>
                     </div>
                     <div class="pw-upd-config-fila">
-                        <div><strong>v1.5.0</strong><p id="pw-upd-config-estado" role="status" aria-live="polite">Preparando el modo offline…</p><small id="pw-upd-config-consulta" hidden></small></div>
+                        <div><strong>v1.6.0</strong><p id="pw-upd-config-estado" role="status" aria-live="polite">Preparando el modo offline…</p><small id="pw-upd-config-consulta" hidden></small></div>
                         <button type="button" class="pw-herramienta" id="pw-upd-buscar" disabled aria-controls="pw-upd-aviso" aria-label="Buscar actualizaciones" title="Buscar actualizaciones"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></button>
                     </div>
                 </section>
@@ -786,6 +818,11 @@
                         <label class="personalizacion-toggle">
                             <span>Roadmap</span>
                             <input type="checkbox" data-seccion-visible="roadmap" checked>
+                            <i aria-hidden="true"></i>
+                        </label>
+                        <label class="personalizacion-toggle">
+                            <span>Diagnóstico</span>
+                            <input type="checkbox" data-seccion-visible="diagnostico" checked>
                             <i aria-hidden="true"></i>
                         </label>
                         <label class="personalizacion-toggle">
@@ -911,7 +948,7 @@
             </p>
             <p class="nota-portafolio">Portafolio académico de Programación Web. Este sitio funciona como índice y registro de los trabajos realizados durante el curso.</p>
             <div class="pw-upd-pie" id="pw-upd-pie">
-                <span>PW Hub <strong id="pw-upd-version">v1.5.0</strong></span>
+                <span>PW Hub <strong id="pw-upd-version">v1.6.0</strong></span>
                 <span id="pw-upd-estado" class="pw-upd-estado" role="status" aria-live="polite">Preparando el modo offline…</span>
                 <span id="pw-upd-consulta" class="pw-upd-consulta" hidden></span>
             </div>
