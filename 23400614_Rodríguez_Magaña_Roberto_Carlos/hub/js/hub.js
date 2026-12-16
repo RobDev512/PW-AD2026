@@ -76,6 +76,24 @@ function renderizarProgresoHub(datos) {
     });
 }
 
+// El resultado de la materia es independiente del avance y de la rúbrica de PF.
+function obtenerCierreAcademicoHub(datos) {
+    const cierre = datos?.cierreAcademico;
+    const unidades = datos?.unidades || [];
+    const completas = unidades.length > 0 &&
+        unidades.every(unidad => unidad.estado === "completada");
+    if (cierre?.estado !== "aprobada" || !completas) return null;
+
+    const { valor, maximo } = cierre.calificacionFinal || {};
+    const calificacion = Number.isFinite(valor) && Number.isFinite(maximo) &&
+        maximo > 0 && valor >= 0 && valor <= maximo ? `${valor}/${maximo}` : null;
+    const fecha = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(cierre.fecha || "");
+    const periodo = fecha ? new Intl.DateTimeFormat("es-MX", {
+        month: "long", year: "numeric", timeZone: "UTC"
+    }).format(new Date(`${fecha[0]}-01T00:00:00Z`)) : "";
+    return { calificacion, periodo };
+}
+
 function renderizarResumenHub(datos) {
     const totalTrabajos = datos.unidades.reduce(
         (total, unidad) =>
@@ -102,17 +120,28 @@ function renderizarResumenHub(datos) {
         totalTrabajos
     );
 
-    asignarTextoHub(
-        "total-unidades",
-        unidadesConTrabajos
-    );
+    const cierre = obtenerCierreAcademicoHub(datos);
+    const completadas = datos.unidades.filter(unidad => unidad.estado === "completada").length;
+    const total = datos.unidades.length;
+    const avance = total ? Math.round(completadas / total * 100) : 0;
 
-    asignarTextoHub(
-        "unidad-actual-resumen",
-        actual
-            ? `U${actual.numero}`
-            : "-"
-    );
+    asignarTextoHub("total-unidades", cierre ? `${completadas}/${total}` : unidadesConTrabajos);
+    asignarTextoHub("total-unidades-etiqueta", cierre
+        ? `Unidades completadas · ${avance} %`
+        : "Unidades con trabajos");
+    asignarTextoHub("resultado-academico-resumen", cierre
+        ? cierre.calificacion || "—"
+        : actual ? `U${actual.numero}` : "—");
+    asignarTextoHub("resultado-academico-etiqueta", cierre
+        ? "Calificación final de la materia"
+        : "Unidad actual");
+    asignarTextoHub("hero-estado-academico", cierre ? ' "Aprobada"' : ' "Portafolio"');
+    asignarTextoHub("progreso-descripcion", cierre
+        ? `${completadas} de ${total} unidades completadas · ${avance} % de avance académico.`
+        : "Consulta las unidades, actividades y tecnologías registradas durante el curso.");
+    asignarTextoHub("resumen-academico-descripcion", cierre
+        ? `Materia finalizada y aprobada${cierre.periodo ? ` · ${cierre.periodo}` : ""}. Calificación declarada por el autor del portafolio.`
+        : "Información general obtenida a partir de los datos registrados en el Hub.");
 }
 
 function renderizarUnidadesHub(datos) {
@@ -535,7 +564,7 @@ function cerrarDocumentoHub() {
         );
 
         contenido.innerHTML =
-            '<p class="mensaje-visor">Selecciona README, Historial o Roadmap para visualizarlo aquí.</p>';
+            '<p class="mensaje-visor">Selecciona un documento del portafolio para visualizarlo aquí.</p>';
     }
 
     if (cerrar) {

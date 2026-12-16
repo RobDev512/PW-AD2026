@@ -1,6 +1,15 @@
 {
   "materia": "Programación Web",
-  "unidadActual": 5,
+  "cierreAcademico": {
+    "estado": "aprobada",
+    "fecha": "2026-12",
+    "calificacionFinal": {
+      "valor": 89,
+      "maximo": 100
+    },
+    "fuente": "Resultado de la materia declarado por el autor del portafolio."
+  },
+  "unidadActual": null,
   "unidades": [
     {
       "numero": 1,
@@ -646,6 +655,24 @@
           "ruta": "../U4/U4. A3. Ejercicios.js",
           "tipo": "js",
           "descripcion": "Actividad de la Unidad 4 con dos ejercicios de JavaScript realizados en clase."
+        },
+        {
+          "nombre": "Actividad 4 - Registro de calificaciones",
+          "ruta": "../U4/U4. A4. Ejercicio.js",
+          "tipo": "js",
+          "descripcion": "Registro de estudiantes mediante prompt(), validación de tres calificaciones, cálculo de promedios y conteo de aprobados y reprobados."
+        },
+        {
+          "nombre": "Examen U4 - Ejercicio 1: Pirámide",
+          "ruta": "../U4/U4 Examen Ej1.js",
+          "tipo": "js",
+          "descripcion": "Evidencia del examen de U4: generación de una pirámide de asteriscos mediante ciclos for."
+        },
+        {
+          "nombre": "Examen U4 - Ejercicio 2: Cajero automático",
+          "ruta": "../U4/U4 Examen Ej2.js",
+          "tipo": "js",
+          "descripcion": "Evidencia del examen de U4: simulación de consultas, depósitos y retiros mediante condicionales, switch y ciclos."
         }
       ],
       "archivosUnidad": [
@@ -686,6 +713,24 @@
           "etiqueta": "Actividad 3"
         },
         {
+          "nombre": "U4. A4. Ejercicio.js",
+          "ruta": "../U4/U4. A4. Ejercicio.js",
+          "tipo": "js",
+          "etiqueta": "Actividad 4"
+        },
+        {
+          "nombre": "U4 Examen Ej1.js",
+          "ruta": "../U4/U4 Examen Ej1.js",
+          "tipo": "js",
+          "etiqueta": "Examen · Ejercicio 1"
+        },
+        {
+          "nombre": "U4 Examen Ej2.js",
+          "ruta": "../U4/U4 Examen Ej2.js",
+          "tipo": "js",
+          "etiqueta": "Examen · Ejercicio 2"
+        },
+        {
           "nombre": "U4. Ejemplos.js",
           "ruta": "../U4/U4. Ejemplos.js",
           "tipo": "js",
@@ -702,7 +747,7 @@
       "numero": 5,
       "titulo": "Programación del lado del servidor",
       "descripcion": "Desarrollo de aplicaciones web del lado del servidor mediante Node.js y Express. Implementación y pruebas de APIs REST, operaciones CRUD en memoria, consumo de servicios mediante JavaScript asíncrono, integración de interfaces web con el servidor y despliegue mediante Vercel.",
-      "estado": "actual",
+      "estado": "completada",
       "temas": [
         "Node.js, npm y nodemon",
         "Express, middleware y archivos estáticos",
@@ -883,9 +928,9 @@
   ],
   "proyectoFinal": {
     "titulo": "CinePass",
-    "estado": "desarrollo",
-    "descripcion": "CinePass es una aplicación web de cine en desarrollo. Permite explorar una cartelera y está orientada a incorporar funciones, selección de asientos, reservaciones y boletos digitales.",
-    "nota": "La vista previa de GitHub Pages es solo el frontend estático: no ejecuta Express ni demuestra reservaciones funcionales. La demostración conceptual muestra el objetivo del proyecto, no su implementación terminada.",
+    "estado": "completado",
+    "descripcion": "Aplicación web académica para consultar la cartelera, elegir funciones y asientos, gestionar reservaciones y consultar boletos digitales. Proyecto terminado, entregado y presentado en diciembre de 2026.",
+    "nota": "Vercel aloja la aplicación conectada al servidor. La vista previa requiere conexión y es de solo lectura; abre la aplicación para iniciar sesión y realizar operaciones autorizadas.",
     "rubrica": {
       "nombre": "Rúbrica de Evaluación – Proyecto Final de Programación Web",
       "puntajeMaximo": 100,
@@ -942,32 +987,66 @@
         }
       ]
     },
-    "version": "v0.2.0",
-    "etapa": "Primera proyección",
-    "avances": "Inicio y Cartelera V2, seis películas ficticias, búsqueda por título, filtro por género, diseño adaptable y servidor Express con la ruta de prueba /api/salud.",
-    "pendientes": "Detalle de películas, funciones, selección de asientos, reservas, boletos digitales, administración, base de datos, API REST completa y CRUD.",
-    "ubicacion": "Por ahora, CinePass se desarrolla en su propio repositorio de GitHub. Se integrará a la estructura académica del portafolio más adelante, sin duplicarlo todavía.",
+    "version": "v1.0.0",
+    "etapa": "Estreno oficial",
+    "avances": "Siete pantallas previstas (Inicio, Cartelera, Detalle, Asientos, Confirmación, Mis boletos y Administración) más Cuenta. Catálogo, salas, funciones, disponibilidad, cuentas y reservaciones conectados a Express.",
+    "ubicacion": "El código fuente y su historial permanecen en el repositorio independiente de CinePass; las presentaciones y el video de entrega se consultan desde este portafolio.",
     "enlaces": [
       {
-        "nombre": "Vista previa pública",
-        "url": "https://robdev512.github.io/CinePass/",
-        "detalle": "Frontend estático"
+        "nombre": "Aplicación funcional en Vercel",
+        "url": "https://cinepass-zeta.vercel.app/",
+        "detalle": "Vista previa de la aplicación real · Express y persistencia privada · abrir Vercel"
+      },
+      {
+        "nombre": "Release v1.0.0 — Estreno oficial",
+        "url": "https://github.com/RobDev512/CinePass/releases/tag/v1.0.0",
+        "detalle": "Publicación del 13 de diciembre de 2026 · consultar en PW Hub",
+        "vistaInterna": "release"
       },
       {
         "nombre": "Código en GitHub",
         "url": "https://github.com/RobDev512/CinePass",
-        "detalle": "Repositorio del equipo"
+        "detalle": "Repositorio independiente del equipo"
       },
       {
-        "nombre": "Roadmap del proyecto",
-        "url": "https://robdev512.github.io/CinePass/roadmap.html",
-        "detalle": "Etapas y pendientes"
-      },
-      {
-        "nombre": "Demo conceptual",
-        "url": "https://robdev512.github.io/CinePass/demo.html",
-        "detalle": "Diseño esperado"
+        "nombre": "Arquitectura y temario",
+        "url": "https://github.com/RobDev512/CinePass/blob/v1.0.0/docs/ARQUITECTURA.md",
+        "detalle": "Arquitectura, temario y límites de la versión final · consultar en PW Hub",
+        "vistaInterna": "arquitectura"
       }
-    ]
+    ],
+    "equipo": "Equipo 5 — Los HTTPepes",
+    "tecnologias": [
+      "HTML semántico",
+      "CSS responsivo",
+      "JavaScript, DOM y fetch()",
+      "Node.js y Express",
+      "API REST y JSON",
+      "Postman",
+      "Git y GitHub",
+      "Vercel Blob privado"
+    ],
+    "limites": "Demostración académica con pagos simulados. En local usa memoria; en Vercel, persistencia mediante JSON en Blob privado, no un motor SQL o NoSQL. La administración requiere autorización; las funciones caducadas deben reprogramarse.",
+    "documentos": [
+      {
+        "nombre": "Presentación final (PDF)",
+        "ruta": "../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf",
+        "tipo": "pdf",
+        "detalle": "6 diapositivas · evidencia de la exposición"
+      },
+      {
+        "nombre": "Presentación editable (PowerPoint)",
+        "ruta": "../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx",
+        "tipo": "pptx",
+        "detalle": "6 diapositivas · vista fiel de la exportación oficial y descarga del archivo editable con notas"
+      }
+    ],
+    "videoFinal": {
+      "estado": "entregado",
+      "nombre": "Video funcional final",
+      "rutaLocal": "../U5/CinePass/Entrega final/02 - Video/5_CinePass.mp4",
+      "rutaWeb": "../U5/CinePass/Entrega final/02 - Video/5_CinePass-web.mp4",
+      "detalle": "Demostración funcional entregada al profesor como evidencia final de CinePass. El reproductor utiliza el original en localhost y la copia optimizada en la publicación web."
+    }
   }
 }

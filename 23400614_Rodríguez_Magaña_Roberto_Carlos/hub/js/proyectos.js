@@ -11,7 +11,7 @@
 (() => {
     "use strict";
 
-    const VERSION = "1.2.2";
+    const VERSION = "1.3.0";
     const REPOSITORIO = "RobDev512/PW-AD2026";
     const RAMA = "main";
     const RAIZ_ALUMNO = "23400614_Rodríguez_Magaña_Roberto_Carlos";
@@ -1865,6 +1865,43 @@
      * unidad.trabajos. Se presenta fuera de las secciones U1–U5.
      * La rúbrica proviene de datosHub.proyectoFinal, no de un trabajo ficticio.
      */
+    function estadoProyectoFinalHub(proyecto) {
+        if (proyecto?.estado === "completado") return { clave: "completado", texto: "Terminado y presentado" };
+        if (proyecto?.estado === "desarrollo") return { clave: "desarrollo", texto: "En desarrollo" };
+        return { clave: "planeacion", texto: "En planeación" };
+    }
+
+    // Lista cerrada: únicamente las dos presentaciones autorizadas, sin explorar archivos locales.
+    function documentosCinePassHub(proyecto) {
+        const permitidos = new Map([
+            ["../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf", "pdf"],
+            ["../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx", "pptx"]
+        ]);
+        const documentos = Array.isArray(proyecto?.documentos) ? proyecto.documentos : [];
+        const vistos = new Set();
+        return documentos.filter(item => {
+            if (!item || !permitidos.has(item.ruta) || permitidos.get(item.ruta) !== item.tipo || vistos.has(item.ruta)) return false;
+            vistos.add(item.ruta);
+            return true;
+        }).map(item => {
+            const archivo = new URL(item.ruta, document.baseURI);
+            const visor = new URL("vistas/trabajo.html", document.baseURI);
+            visor.search = new URLSearchParams({archivo: archivo.href, tipo: item.tipo, titulo: item.nombre});
+            return {...item, archivo: archivo.href, visor: visor.href};
+        });
+    }
+
+    // El original se conserva intacto; Pages sirve una copia web de tamaño compatible con Git.
+    function videoFinalCinePassHub(proyecto, base = document.baseURI) {
+        const video = proyecto?.videoFinal;
+        const local = "../U5/CinePass/Entrega final/02 - Video/5_CinePass.mp4";
+        const web = "../U5/CinePass/Entrega final/02 - Video/5_CinePass-web.mp4";
+        if (video?.estado !== "entregado" || video.rutaLocal !== local || video.rutaWeb !== web) return null;
+        const origen = new URL(base);
+        const esLocal = ["localhost", "127.0.0.1", "[::1]"].includes(origen.hostname);
+        return {...video, archivo: new URL(esLocal ? local : web, origen).href};
+    }
+
     function decorarProyectoFinal() {
         if (document.getElementById("proyecto-final")) return;
         const referencia = document.getElementById("unidad5") ||
@@ -1879,16 +1916,52 @@
         const criterios = Array.isArray(rubrica.criterios) ? rubrica.criterios : [];
         const puntaje = criterios.reduce((suma, c) => suma + (Number(c.puntos) || 0), 0);
         const escapar = (valor) => escaparHtml(String(valor ?? ""));
-        const enDesarrollo = proyecto.estado === "desarrollo";
-        const etiquetaEstado = enDesarrollo ? "EN DESARROLLO" : "EN PLANEACIÓN";
+        const estado = estadoProyectoFinalHub(proyecto);
+        const completado = estado.clave === "completado";
+        const documentos = documentosCinePassHub(proyecto);
+        const portadaCinePass = new URL("assets/cinepass/diapositiva-1.png", document.baseURI).href;
+        const videoFinal = videoFinalCinePassHub(proyecto);
+        const reproductor = videoFinal ? `<section class="pw-pf-video-destacado" aria-labelledby="pw-pf-video-titulo">
+            <div class="pw-pf-video-cabecera">
+                <div><span class="pw-pf-sobretitulo">EVIDENCIA DE ENTREGA</span><h3 id="pw-pf-video-titulo">${escapar(videoFinal.nombre)}</h3></div>
+                <span class="pw-pf-video-insignia">ENTREGA FINAL</span>
+            </div>
+            <video class="pw-pf-video-reproductor" controls preload="none" playsinline poster="${escapar(portadaCinePass)}" src="${escapar(videoFinal.archivo)}" aria-label="Video funcional final de CinePass">
+                Tu navegador no admite video HTML5. Usa el enlace para abrir el archivo.
+            </video>
+            <div class="pw-pf-video-pie"><p>Demostración funcional entregada al profesor. En la web, la reproducción requiere conexión; el video no se descarga automáticamente.</p><a href="${escapar(videoFinal.archivo)}" target="_blank" rel="noopener noreferrer">Abrir video ↗</a></div>
+            <p class="pw-pf-video-error" role="status" hidden>No se pudo reproducir el video. Comprueba la conexión y que el archivo correspondiente esté disponible.</p>
+        </section>` : "";
+        const evidencias = documentos.map(item => `<article class="pw-pf-documento">
+                <a class="pw-pf-documento-preview" href="${escapar(item.visor)}" aria-label="Visualizar ${escapar(item.nombre)}">
+                    <img src="${escapar(portadaCinePass)}" alt="Portada de la presentación CinePass v1.0.0" loading="lazy" decoding="async" width="1440" height="810">
+                    <span>${escapar(item.tipo.toUpperCase())} · 6 diapositivas</span>
+                </a>
+                <strong>${escapar(item.nombre)}</strong><small>${escapar(item.detalle)}</small>
+                <div class="pw-pf-documento-acciones">
+                    <a href="${escapar(item.visor)}">Visualizar ${escapar(item.tipo.toUpperCase())}</a>
+                    <a href="${escapar(item.archivo)}" download>Descargar</a>
+                </div>
+            </article>`).join("");
+        const tecnologias = Array.isArray(proyecto.tecnologias) ? proyecto.tecnologias : [];
         const version = [proyecto.version, proyecto.etapa].filter(Boolean).join(" · ");
         const enlaces = (Array.isArray(proyecto.enlaces) ? proyecto.enlaces : [])
             .filter((item) => /^https:\/\/[^\s"'<>]+$/i.test(String(item?.url || "")))
-            .map((item) => `<a class="pw-pf-enlace" href="${escapar(item.url)}" target="_blank" rel="noopener noreferrer">
-                <strong>${escapar(item.nombre)}</strong>
-                ${item.detalle ? `<small>${escapar(item.detalle)}</small>` : ""}
-                <span aria-hidden="true">↗</span>
-            </a>`).join("");
+            .map((item) => {
+                const internas = {
+                    release: "vistas/cinepass-release.html",
+                    arquitectura: "vistas/cinepass-arquitectura.html"
+                };
+                const rutaInterna = Object.hasOwn(internas, item.vistaInterna) ? internas[item.vistaInterna] : null;
+                const documento = rutaInterna ? new URL(rutaInterna, document.baseURI) : null;
+                const visor = documento ? new URL("vistas/trabajo.html", document.baseURI) : null;
+                if (visor) visor.search = new URLSearchParams({archivo: documento.href, tipo: "html", titulo: item.nombre});
+                return `<a class="pw-pf-enlace" href="${escapar(visor ? visor.href : item.url)}" ${documento ? `data-pw-cp-documento="${escapar(documento.href)}"` : 'target="_blank" rel="noopener noreferrer"'}>
+                    <strong>${escapar(item.nombre)}</strong>
+                    ${item.detalle ? `<small>${escapar(item.detalle)}</small>` : ""}
+                    <span aria-hidden="true">${documento ? "→" : "↗"}</span>
+                </a>`;
+            }).join("");
         const seccion = document.createElement("section");
         seccion.id = "proyecto-final";
         seccion.className = "pw-proyecto-final";
@@ -1900,23 +1973,31 @@
                     <h2 id="pw-proyecto-final-titulo">${escapar(proyecto.titulo)}</h2>
                     ${version ? `<p class="pw-pf-etapa">${escapar(version)} · Proyecto final de Programación Web</p>` : ""}
                 </div>
-                <span class="pw-pf-estado" data-estado="${enDesarrollo ? "desarrollo" : "planeacion"}">${etiquetaEstado}</span>
+                <span class="pw-pf-estado" data-estado="${estado.clave}">${escapar(estado.texto.toUpperCase())}</span>
             </div>
+            ${proyecto.equipo ? `<p class="pw-pf-equipo">${escapar(proyecto.equipo)}</p>` : ""}
             <p class="pw-pf-descripcion">${escapar(proyecto.descripcion)}</p>
             <div class="pw-pf-notas">
                 <div><strong>Ya disponible</strong><p>${escapar(proyecto.avances)}</p></div>
-                <div><strong>Pendiente de implementar</strong><p>${escapar(proyecto.pendientes)}</p></div>
+                <div><strong>${completado ? "Alcance y límites" : "Pendiente de implementar"}</strong><p>${escapar(completado ? proyecto.limites : proyecto.pendientes)}</p></div>
             </div>
+            ${tecnologias.length ? `<ul class="pw-pf-tecnologias" aria-label="Tecnologías utilizadas">${tecnologias.map(t => `<li>${escapar(t)}</li>`).join("")}</ul>` : ""}
+            ${reproductor}
             ${enlaces ? `<div class="pw-pf-enlaces" aria-label="Enlaces del proyecto">${enlaces}</div>` : ""}
             <p class="pw-pf-aclaracion">${escapar(proyecto.nota)}</p>
             ${proyecto.ubicacion ? `<p class="pw-pf-ubicacion">${escapar(proyecto.ubicacion)}</p>` : ""}
+            ${evidencias ? `<section class="pw-pf-evidencias" aria-labelledby="pw-pf-evidencias-titulo">
+                <h3 id="pw-pf-evidencias-titulo">Evidencias de entrega</h3>
+                <p>Presentaciones originales de la exposición. Las capturas de v0.9.0 se conservan tal como fueron entregadas.</p>
+                <div class="pw-pf-documentos">${evidencias}</div>
+            </section>` : ""}
             <details class="pw-pf-rubrica">
                 <summary>
                     <span class="pw-pf-rubrica-titulo">Rúbrica de evaluación <small>${criterios.length} criterios · selecciona para consultar</small></span>
                     <span class="pw-pf-puntaje">${puntaje} / ${escapar(rubrica.puntajeMaximo)} pts</span>
                     <span class="pw-pf-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
                 </summary>
-                <p class="pw-pf-rubrica-contexto">Se muestran los puntajes máximos y las condiciones del nivel «Excelente» de la rúbrica compartida. No significa que el proyecto ya esté realizado.</p>
+                <p class="pw-pf-rubrica-contexto">Se muestran los puntajes máximos y las condiciones del nivel «Excelente» de la rúbrica compartida. No representan una calificación obtenida por el proyecto; el 89/100 corresponde a la materia completa.</p>
                 <div class="pw-pf-criterios">
                     ${criterios.map((criterio, indice) => `
                         <details class="pw-pf-criterio">
@@ -1925,6 +2006,12 @@
                         </details>`).join("")}
                 </div>
             </details>`;
+        const video = seccion.querySelector(".pw-pf-video-reproductor");
+        if (video) {
+            const aviso = seccion.querySelector(".pw-pf-video-error");
+            video.addEventListener("error", () => { if (aviso) aviso.hidden = false; });
+            video.addEventListener("playing", () => { if (aviso) aviso.hidden = true; });
+        }
         referencia.insertAdjacentElement("afterend", seccion);
     }
 
@@ -2009,8 +2096,13 @@
         enlace.addEventListener('click', (evento) => {
             evento.preventDefault();
             evento.stopImmediatePropagation();
-            // Entra al mismo panel Curso que ya maneja la opcion Unidad 5.
+            // Usa un destino propio dentro del mismo panel Curso.
             enlace.dispatchEvent(new Event('pw-pf-navegar'));
+            if (window.PWHubVistasInternas?.activo) {
+                window.PWHubVistasInternas.navegar('proyecto-final');
+                if (typeof window.cerrarTodosLosMenus === 'function') window.cerrarTodosLosMenus();
+                return;
+            }
             u5.click();
             const ir = () => document.getElementById('proyecto-final')?.scrollIntoView({
                 behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -2051,8 +2143,10 @@
             if (!enlace.isConnected || !proyecto.isConnected) return;
             const rect = proyecto.getBoundingClientRect();
             const limite = Math.max(110, Math.min(260, window.innerHeight * .38));
-            const activo = performance.now() < hastaClick ||
-                (rect.top <= limite && rect.bottom > 90);
+            const destino = window.PWHubVistasInternas?.obtenerActual?.();
+            const activo = destino === 'proyecto-final' ||
+                (destino === 'unidad5' || !destino) && (performance.now() < hastaClick ||
+                (rect.top <= limite && rect.bottom > 90));
 
             duplicado.classList.toggle('pw-pf-menu-activo', activo);
             if (enlace !== duplicado) enlace.classList.toggle('pw-pf-menu-activo', activo);
@@ -2081,6 +2175,7 @@
         window.addEventListener('scroll', programarSeleccion, { passive: true });
         window.addEventListener('resize', programarSeleccion, { passive: true });
         window.addEventListener('hashchange', programarSeleccion);
+        window.addEventListener('pw-hub:vista', programarSeleccion);
         enlace.addEventListener('pw-pf-navegar', () => {
             hastaClick = performance.now() + 900;
             programarSeleccion();
@@ -2105,7 +2200,7 @@
         const proyecto = typeof datosHub !== 'undefined' ? datosHub?.proyectoFinal : null;
         const escapar = (valor) => escaparHtml(String(valor ?? ''));
         const nombreProyecto = proyecto?.titulo || 'Proyecto final de Programación Web';
-        const estadoProyecto = proyecto?.estado === 'desarrollo' ? 'En desarrollo' : 'En planeación';
+        const estadoProyecto = estadoProyectoFinalHub(proyecto);
 
         const titulo = [...document.querySelectorAll('h1,h2,h3,h4')]
             .find(el => /avance en programaci[oó]n web/i.test(el.textContent.trim()));
@@ -2133,7 +2228,7 @@
                 <strong>${escapar(nombreProyecto)} · Proyecto final</strong>
                 <small>Proyecto de Programación Web · apartado separado del avance por unidades</small>
             </span>
-            <span class="pw-pf-progreso-estado">${escapar(estadoProyecto)}</span>
+            <span class="pw-pf-progreso-estado" data-estado="${estadoProyecto.clave}">${escapar(estadoProyecto.texto)}</span>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
         acceso.addEventListener('click', (evento) => {
             evento.preventDefault();
@@ -2273,6 +2368,7 @@
             const fragmentos = elemento.path.slice(prefijo.length).split("/");
             if (fragmentos.some((segmento) => segmentoEmpiezaOculto(segmento))) return false;
             const ruta = `U${numero}/${fragmentos.join("/")}`;
+            if (/^U5\/CinePass\//i.test(ruta)) return false;
             return !excluidas.has(ruta.toLowerCase()) &&
                 !["readme.md", "license", "license.md"].includes(fragmentos.join("/").toLowerCase());
         }).map((el) => `U${numero}/${el.path.slice(prefijo.length)}`);
@@ -2796,6 +2892,7 @@
             .filter(
                 (ruta) =>
                     ruta &&
+                    !(Number(numeroUnidad) === 5 && /^CinePass\//i.test(ruta)) &&
                     !ruta.split("/").some((segmento) => segmento.startsWith("."))
             );
 

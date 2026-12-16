@@ -4,7 +4,9 @@ PW Hub es el portafolio académico de **Programación Web** de Roberto Carlos Ro
 
 ## Estado actual
 
-**Versión publicada actual: v1.2.2 - Estabilidad móvil y organización académica**
+**Versión de este paquete: v1.3.0 - Cierre académico · caché v90**
+
+Base publicada de referencia: v1.2.2, `03aa7f0`. El estado de publicación de esta actualización se comprueba en GitHub Actions.
 
 La etapa de construcción inicial ya terminó. El proyecto dejó de organizar su evolución futura mediante fases y ahora utiliza un esquema de **actualizaciones versionadas**.
 
@@ -39,24 +41,13 @@ Ya no funciona como registro de fases históricas.
 
 # Estado académico
 
-Actualmente:
+La materia está **finalizada y aprobada** (diciembre de 2026). U1–U5 completadas, `unidadActual: null`, 25 trabajos editoriales y 89 archivos de unidad. El avance académico de 100 % se calcula a partir de las cinco unidades; la calificación 89/100 es un dato independiente declarado por el autor. U4 registra A1–A4 y dos ejercicios de examen; `U4. Ejemplos.js` permanece como complemento. U5 conserva Express, API REST, Postman y Filmoteca.
 
-- U1: completada;
-- U2: completada;
-- U3: completada;
-- U4: completada en el portafolio — Programación del lado del cliente (JavaScript);
-- U5: **actual** — Programación del lado del servidor; `proyectoBase`, `ApiPeliculas` con Postman y Filmoteca (consumo de API y Vercel).
-- Proyecto final: **CinePass**, en desarrollo (v0.2.0), apartado independiente de U1–U5 con enlaces al repositorio externo, vista previa y rúbrica de 100 puntos.
-
-El estado académico y el versionado de PW Hub son independientes.
-
-**Situación académica (21 de noviembre de 2026):** U4 permanece completada para efectos del portafolio. U5 comenzó con un servidor básico Express en `U5/proyectoBase`, por lo que pasa a ser la unidad actual. El proyecto final **CinePass no es U5**: se desarrolla en [otro repositorio](https://github.com/RobDev512/CinePass) y ocupa una sección separada. Está publicado como prototipo v0.2.0 (Inicio y Cartelera V2), pero no tiene todavía reservas reales, persistencia ni CRUD completo. La rúbrica compartida mantiene 10 criterios y 100 puntos, incluidos API REST y CRUD. Los exámenes se gestionan fuera del portafolio.
-
-**U5 y CinePass:** los servidores originales de U5 corren con Node.js. El Hub ofrece laboratorios Express simulados y Filmoteca simulada; la versión funcional conectada a Express se despliega en Vercel. CinePass tiene [vista previa estática](https://robdev512.github.io/CinePass/), [código](https://github.com/RobDev512/CinePass) y [roadmap](https://robdev512.github.io/CinePass/roadmap.html). Permanece fuera de la carpeta académica hasta su futura integración.
+**CinePass v1.0.0 — Estreno oficial:** terminado, entregado y presentado. Se integra en `#proyecto-final`, separado de U5. El código permanece en su repositorio original. Las evidencias se consultan desde el Hub; la rúbrica mantiene 10 criterios y 100 puntos máximos, sin atribuir una nota individual al proyecto. La sincronización y el inventario académico excluyen el subárbol `U5/CinePass/`, incluso si contiene archivos versionados. El [registro de cierre](CIERRE-ACADEMICO.md) detalla arquitectura, documentos, video y validación.
 
 **Mantenimiento académico (1 de diciembre de 2026):** tres trabajos editoriales y 17 recursos originales de U5, incluidos cinco YAML de solicitudes y `.resources/definition.yaml`. Filmoteca usa el HTML, CSS, JavaScript y portadas de la práctica original dentro de `vistas/filmoteca-simulada.html`; `js/filmoteca-simulada.mjs` adapta `fetch()` al motor `js/simulador-express.mjs`, sin fallback a la API real. El laboratorio conserva un arreglo separado de cada instancia de Filmoteca. La vista externa de Vercel requiere red; los datos reales no son persistentes. El catálogo y los visores distinguen la raíz `ApiPeliculas/public/` de la práctica REST. La sincronización histórica conserva la tarjeta editorial y el Service Worker ofrece recuperación offline del visor después de preparar la caché. Para la definición oculta de Postman existe un respaldo desde el commit `4466102`.
 
-El detalle de las cinco solicitudes, las pruebas locales reportadas, las comprobaciones automatizadas y los candidatos C1–C4 se encuentra en [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md). Caché candidata de consolidación: v80; versión técnica: v1.2.2. La publicación de este mantenimiento todavía requiere aprobación, commit y validación de GitHub Pages.
+El detalle de las cinco solicitudes, las pruebas locales reportadas, las comprobaciones automatizadas y los candidatos C1–C4 se encuentra en [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md). Consolidación publicada en `03aa7f0`, caché v80, versión v1.2.2; el autor confirmó el sitio público.
 
 **Inicio de U4 (contexto histórico, sin nueva versión):** inicialmente el profesor indicó U4 como Programación del lado del cliente y U5 como Programación del lado del servidor. El catálogo registra A1 (PDF, PNG y PowerPoint en su carpeta; PDF y diapositivas PPTX tienen vistas independientes), A2 (tres ejercicios JavaScript), A3 (dos ejercicios JavaScript) y `U4. Ejemplos.js` como material complementario de clase, no como actividad independiente. El visor completo añade ejecución aislada para JavaScript de U4 con consola, entradas para `prompt()` y controles Ejecutar/Detener; no requiere cambios de versión de PW Hub. La Tarea 1 dispone de visor PPTX con lectura directa OOXML de sus 69 elementos y vistas PDF/PNG independientes; si el PPTX no es compatible, no se disfraza automáticamente con un PDF. U4 continúa descubriendo nuevos archivos de GitHub.
 
@@ -241,7 +232,7 @@ Los estados reconocidos son:
 - Planeada;
 - Visión futura.
 
-El roadmap conserva `v1.0.0` como base histórica y las versiones `v1.1.0`, `v1.1.1`, `v1.2.0` y `v1.2.1` como publicaciones anteriores. `v1.2.2` es la versión publicada actual. Desde `v1.3.0` continúan las actualizaciones menores planeadas.
+El roadmap conserva las versiones v1.0.0–v1.2.2 como antecedentes. v1.3.0 se dedica al cierre académico; las propuestas originalmente asignadas a Proyectos inteligentes y GitHub se conservan como mejoras futuras sin versión comprometida. v1.4.0–v2.0.0 mantienen sus objetivos anteriores.
 
 ---
 
@@ -254,6 +245,7 @@ v1.0.0  Base estable
 v1.1.0  Actualización funcional
 v1.1.1  Corrección puntual de v1.1.0
 v1.2.2  Hotfix móvil sobre v1.2.1
+v1.3.0  Cierre académico e integración definitiva
 v1.9.0  Última actualización menor de la serie v1
 v2.0.0  Siguiente salto mayor
 ```
@@ -465,3 +457,11 @@ El laboratorio JavaScript ofrece código editable temporal, consola, respuestas 
 ### Actividad 3 de U4 (mantenimiento académico C10)
 
 `U4. A3. Ejercicios.js` se añade como tercera actividad principal de Programación del lado del cliente. Contiene dos ejercicios; los temas concretos quedan pendientes de revisión del código. Se mantiene PW Hub v1.2.2 y el visor de JavaScript existente.
+
+## v1.3.0 — Cierre académico
+
+El [documento de cierre](CIERRE-ACADEMICO.md) registra los candidatos C0–C5 y los resultados de la entrega. `unidades.json` incorpora `cierreAcademico`, estados finales y el catálogo de CinePass. `proyectos.js` representa el proyecto terminado, video y documentos; `busqueda-global.js` indexa sus evidencias sin incrementar las estadísticas. `vistas-internas.js` reconoce `#proyecto-final`; `trabajo.html` devuelve al proyecto y diferencia la documentación Markdown renderizada de las prácticas HTML. Arquitectura y Release son copias HTML de consulta con enlaces a su fuente. El PowerPoint de CinePass se representa con seis imágenes derivadas del PDF entregado, sin alterar el visor OOXML de U4.
+
+El Service Worker v90 precarga las presentaciones, imágenes y documentación. Las solicitudes de rango de PDF pueden resolverse desde caché. Los MP4 de CinePass no se incluyen en Cache Storage: localhost sirve el original y Pages la copia optimizada. El `.gitignore` personal excluye Material conceptual; que los demás archivos estén permitidos no autoriza su incorporación al commit. Se seleccionan expresamente PDF, PPTX y MP4 optimizado, no el MP4 original ni los complementos. Los recursos de terceros y las voces del equipo requieren el consentimiento y los derechos correspondientes antes de publicarse.
+
+La aplicación funcional, GitHub y Vercel requieren conexión. El Hub no ejecuta Express en Pages. No se certifica la disponibilidad permanente de servicios externos.

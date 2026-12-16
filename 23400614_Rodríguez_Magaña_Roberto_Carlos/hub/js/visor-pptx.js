@@ -214,6 +214,61 @@ async function obtenerMotorPptx() {
     return motorPromesa;
 }
 
+/* CinePass: la presentación entregada contiene formas que el motor OOXML no
+   interpreta correctamente. Se usan las seis láminas renderizadas del PDF
+   oficial de la misma entrega, conservando el PPTX original para edición. */
+function esPresentacionCinePass(ruta) {
+    try {
+        const esperado = new URL("../../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx", import.meta.url);
+        const actual = new URL(ruta, document.baseURI);
+        return actual.origin === esperado.origin && decodeURIComponent(actual.pathname) === decodeURIComponent(esperado.pathname);
+    } catch { return false; }
+}
+
+function montarPresentacionCinePass({ruta, contenedor, vigente}) {
+    const visor = document.createElement("div");
+    visor.className = "pw-pptx-visor";
+    visor.tabIndex = 0;
+    visor.setAttribute("aria-label", "Presentación de CinePass");
+    visor.innerHTML = `
+        <div class="pw-pptx-barra" role="toolbar" aria-label="Controles de la presentación">
+            <span class="pw-pptx-contador" aria-live="polite"></span>
+            <button type="button" data-prev>◀ Anterior</button>
+            <button type="button" data-next>Siguiente ▶</button>
+            <button type="button" data-full aria-label="Pantalla completa">⛶</button>
+            <a data-descarga download>Descargar PPTX</a>
+        </div>
+        <div class="pw-pptx-lienzo pw-pptx-respaldo"><img alt="" width="1440" height="810"></div>
+        <div class="pw-pptx-nota">Vista fiel de las seis diapositivas, renderizadas desde el PDF oficial de la entrega. El PPTX original conserva sus objetos editables y notas.</div>`;
+    const temas = ["Portada", "Problemática", "Objetivo del proyecto", "Justificación", "Solución propuesta", "Demostración en vivo"];
+    const img = visor.querySelector("img"), contador = visor.querySelector(".pw-pptx-contador");
+    const prev = visor.querySelector("[data-prev]"), next = visor.querySelector("[data-next]");
+    visor.querySelector("[data-descarga]").href = ruta;
+    let indice = 0, destruido = false;
+    function mostrar(n) {
+        if (destruido || !vigente() || !visor.isConnected) return;
+        indice = Math.max(0, Math.min(temas.length - 1, n));
+        img.src = new URL(`../assets/cinepass/diapositiva-${indice + 1}.png`, import.meta.url).href;
+        img.alt = `Diapositiva ${indice + 1}: ${temas[indice]}`;
+        contador.textContent = `Diapositiva ${indice + 1} de ${temas.length}`;
+        prev.disabled = indice === 0;
+        next.disabled = indice === temas.length - 1;
+    }
+    prev.addEventListener("click", () => mostrar(indice - 1));
+    next.addEventListener("click", () => mostrar(indice + 1));
+    visor.querySelector("[data-full]").addEventListener("click", async () => {
+        try { if (document.fullscreenElement === visor) await document.exitFullscreen(); else await visor.requestFullscreen(); } catch { /* El visor sigue disponible sin pantalla completa. */ }
+    });
+    visor.addEventListener("keydown", evento => {
+        if (evento.key === "ArrowLeft" || evento.key === "ArrowRight") {
+            evento.preventDefault(); mostrar(indice + (evento.key === "ArrowLeft" ? -1 : 1));
+        }
+    });
+    contenedor.pwPptxCleanup = () => { destruido = true; };
+    contenedor.replaceChildren(visor);
+    mostrar(0);
+}
+
 /**
  * @param {{ruta:string,nombre:string,contenedor:HTMLElement,vigente?:()=>boolean}} opciones
  * @returns {Promise<void>}
@@ -221,6 +276,10 @@ async function obtenerMotorPptx() {
 export async function montarVisorPptx({ruta, nombre, contenedor, vigente = () => true}) {
     asegurarEstilosPptx();
     if (typeof contenedor.pwPptxCleanup === "function") contenedor.pwPptxCleanup();
+    if (esPresentacionCinePass(ruta)) {
+        montarPresentacionCinePass({ruta, contenedor, vigente});
+        return;
+    }
     let destruido = false, renderer = null, diapositiva = 0, secuencia = 0;
     let bytesPptx = null;
     let rendererOOXML = null;

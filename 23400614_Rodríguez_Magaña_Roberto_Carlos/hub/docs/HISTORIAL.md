@@ -1602,3 +1602,68 @@ Se incorporó el frontend de Filmoteca en `U5/ApiPeliculas/public/`, con HTML, C
 **Fuente:** Candidatos Filmoteca C1–C3 y aprobaciones locales del autor
 
 Se incorporaron tres tarjetas académicas de U5, el visor simulado de Filmoteca con sus fuentes originales, los seis YAML de Postman y los ajustes de sincronización y acceso offline. El autor confirmó el funcionamiento visual de C2 y aceptó preliminarmente C3. C4 consolida la documentación; la publicación del Hub aún está pendiente. No se cambia la versión técnica v1.2.2 ni el proyecto final.
+
+---
+
+### Publicación del mantenimiento Filmoteca y Postman
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** U5
+**Fecha:** 2026-12-01
+**Precisión:** Día (fecha del commit)
+**Fuente:** GitHub (`03aa7f0`), Actions 46770942875 y validación del autor
+
+La consolidación Filmoteca C4 fue publicada con caché v80 y versión v1.2.2. El autor confirmó el funcionamiento público. Este evento completa el registro anterior de validación local.
+
+---
+
+### CinePass v1.0.0 — Estreno oficial
+
+**Tipo:** Proyecto
+**Estado:** Completado
+**Unidad:** Proyecto final
+**FechaHora:** 2026-12-13T11:19:46Z
+**Precisión:** Exacta (publicación de la Release)
+**Fuente:** GitHub, CinePass v1.0.0, PR #12 (`beed51c`)
+
+El proyecto final del Equipo 5 quedó integrado en main y cuenta con Release oficial. Incluye siete pantallas originales más Cuenta, API REST, reservaciones, boletos, CRUD administrativo y almacenamiento JSON privado en Vercel Blob. Se trata de una demostración académica con pagos simulados.
+
+---
+
+### Cierre de Programación Web
+
+**Tipo:** Académico
+**Estado:** Completado
+**Unidad:** General
+**Fecha:** 2026-12-15
+**Precisión:** Día de registro (no fecha exacta de calificación)
+**Fuente:** Resultado declarado por el autor y catálogo académico
+
+Materia aprobada con 89/100. Las cinco unidades están completadas. Se consolidan la Actividad 4 de JavaScript y los dos ejercicios de examen de U4, previamente publicados. El inventario editorial alcanza 25 trabajos y 89 archivos de unidad. La calificación de la materia no se atribuye a CinePass.
+
+---
+
+### Integración definitiva de CinePass en PW Hub
+
+**Tipo:** Mejora
+**Estado:** Completado
+**Unidad:** Proyecto final
+**Fecha:** 2026-12-15
+**Precisión:** Día de registro y validación local
+**Fuente:** Candidatos C3–C4.1 y aprobaciones del autor
+
+Se integran la aplicación funcional, notas de Release, arquitectura, PDF y PPTX, así como el video final con reproductor destacado. El proyecto dispone de navegación propia y búsqueda de evidencias. Se retiran de su presentación actual el roadmap del proyecto, demo estática y video conceptual. La copia web del video conserva 1080p, 30 fps y 808.6 s; pesa 91.20 MiB y fue aprobada visualmente en local. La publicación pública se verifica después del despliegue.
+
+---
+
+### Consolidación de PW Hub v1.3.0
+
+**Tipo:** Mejora
+**Estado:** Completado
+**Unidad:** General
+**Fecha:** 2026-12-15
+**Precisión:** Día de aprobación local del candidato C5
+**Fuente:** Documentación, archivos del candidato C5 y aprobación del autor
+
+El autor aprobó localmente C5, caché v89, con historial, roadmap y registro de cierre. El paquete definitivo utiliza caché v90. La publicación y la validación pública se comprueban por separado. Se mantienen las futuras propuestas técnicas y el código original de las actividades.

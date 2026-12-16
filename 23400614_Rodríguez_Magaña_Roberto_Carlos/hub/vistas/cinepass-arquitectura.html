@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CinePass — Arquitectura</title><link rel="stylesheet" href="../css/cinepass-documentos.css"></head>
+<body><main><p class="cp-doc-kicker">DOCUMENTACIÓN TÉCNICA · V1.0.0</p><h1>CinePass v1.0.0 — Arquitectura y temario</h1>
+<p>Proyecto integrador de Programación Web, AEB-1055 · Equipo 5, Los HTTPepes.</p>
+<h2>Estructura</h2>
+<pre><code class="language-text">public/                 HTML, CSS, JavaScript, imágenes y versión
+  js/                   DOM, fetch, cuentas, catálogo y reservaciones
+  css/extras/           mejoras visuales opcionales
+src/server.js           entrada de Express y archivos estáticos
+src/rutas/              contratos HTTP, roles y validaciones
+src/datos/              modelos, reglas de negocio y datos iniciales
+src/almacenamiento/     estado, transacciones y adaptador de Blob
+postman/                colección de 26 peticiones
+tests/                 pruebas de Node.js (16 casos)
+docs/                   manuales, guía original y cierre
+</code></pre>
+<p>El navegador solicita datos JSON mediante <code>fetch</code>. Express valida permisos, entradas y relaciones, ejecuta las operaciones del modelo y devuelve códigos HTTP. En modo local, los modelos conservan sus datos en memoria. En Vercel, el adaptador lee el estado privado sin caché, ejecuta la operación y confirma escrituras con ETag; ante conflictos explícitos reintenta con un estado nuevo. La respuesta de éxito se entrega después de guardar. Las reservas confirmadas determinan la ocupación; no se almacena una segunda tabla de asientos. La cookie firmada identifica la cuenta, y las rutas de datos verifican su existencia y propiedad. La separación de Preview y Production se hace por ruta de archivo, no constituye aislamiento de credenciales del almacén.</p>
+<h2>Correspondencia con el programa oficial</h2>
+<p>Fuente: TecNM, <em>Programación Web</em>, clave AEB-1055, mayo de 2016, apartados 4 y 6, pp. 3–4 del programa facilitado en la materia. La siguiente tabla documenta aplicaciones del temario, no afirma que todos sus subtemas se implementen.</p>
+<table>
+<thead>
+<tr>
+<th>Tema del programa</th>
+<th>Aplicación en CinePass</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Introducción a las aplicaciones web</td>
+<td>Arquitectura cliente-servidor, tecnologías y planificación por módulos</td>
+<td>README, guía inicial, roadmap, Express</td>
+</tr>
+<tr>
+<td>2. HTML, XML y CSS</td>
+<td>Documentos HTML, formularios, tablas, imágenes, selectores, modelo de caja y diseño adaptable</td>
+<td><code>public/*.html</code>, <code>public/css/</code></td>
+</tr>
+<tr>
+<td>3. Programación del lado del cliente</td>
+<td>JavaScript, estructuras de control, objetos, eventos, DOM y peticiones asíncronas</td>
+<td><code>public/js/</code></td>
+</tr>
+<tr>
+<td>4. Programación del lado del servidor</td>
+<td>Express, tratamiento de formularios, estructuras de control, objetos y acceso a datos</td>
+<td><code>src/rutas/</code>, <code>src/datos/</code>, <code>src/almacenamiento/</code></td>
+</tr>
+<tr>
+<td>5. Cómputo en la nube y servicios</td>
+<td>Vercel, almacenamiento privado, servicios REST, JSON, control de roles y separación de entornos</td>
+<td><code>vercel.json</code>, <code>postman/</code>, <code>docs/ALMACENAMIENTO.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>No se exige que un proyecto demuestre por sí solo cada subtema: no se utiliza XML como formato de intercambio ni un framework de cliente; se usa JavaScript sin framework. No se incorpora un motor SQL ni NoSQL. El diseño modular separa responsabilidades, sin afirmar que se implementa un patrón formal específico. La calificación depende de las evidencias y de la rúbrica del profesor.</p>
+<h2>Límites y seguridad</h2>
+<p>Aplicación de demostración, sin pagos reales, recuperación de contraseña ni validación de correo. Usa cuentas ficticias. No publicar archivos JSON de usuarios, claves, cookies ni capturas con credenciales. El almacenamiento compartido tiene límites de cuota y 2 MiB por archivo. La revocación de sesiones copiadas y los límites de frecuencia no se sincronizan globalmente. Las funciones iniciales caducan: deben programarse nuevas fechas en Administración. Véase <code>ALMACENAMIENTO.md</code> y <code>RESERVACIONES_API.md</code> en el repositorio de CinePass.</p>
+<footer><p>Copia de consulta integrada en PW Hub, correspondiente a CinePass v1.0.0. Fuente: repositorio oficial del equipo.</p><a href="https://github.com/RobDev512/CinePass/blob/beed51c19a1ea4019ba9d71e75b16c41776a954d/docs/ARQUITECTURA.md" target="_blank" rel="noopener noreferrer">Consultar fuente original (opcional) ↗</a></footer></main></body></html>

@@ -317,7 +317,7 @@ export function instalarLaboratorioHub() {
     actualizarEnlaces(); let pendiente = false;
     new MutationObserver(() => { if (pendiente) return; pendiente = true; queueMicrotask(() => { pendiente = false; actualizarEnlaces(); }); }).observe(document.body,{childList:true,subtree:true});
     if (visor) new MutationObserver(() => { if (visor.hidden && visor.classList.contains('pw-u5-modal')) visor.classList.remove('pw-u5-modal','pw-proyecto-modal-activo'); }).observe(visor,{attributes:true,attributeFilter:['hidden']});
-    window.PWHubU5 = { abrir, version: '1.2.2' };
+    window.PWHubU5 = { abrir, version: '1.3.0' };
 }
 
 export function iniciarVistaU5() {

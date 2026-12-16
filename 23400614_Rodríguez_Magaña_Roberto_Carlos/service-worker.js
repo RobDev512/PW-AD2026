@@ -13,7 +13,7 @@
 */
 
 const VERSION_CACHE =
-    "pw-hub-offline-v80";
+    "pw-hub-offline-v90";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -53,7 +53,7 @@ const ARCHIVOS_SHELL = [
     "hub/css/refinamiento-final.css",
     "hub/css/roadmap.css",
     "hub/css/trabajos.css",
-    "hub/css/proyectos.css?v=1.2.1-c6",
+    "hub/css/proyectos.css?v=1.3.0",
     "hub/css/proyectos.css?v=1.2.2",
 
     "hub/js/actividad.js",
@@ -63,14 +63,19 @@ const ARCHIVOS_SHELL = [
     "hub/js/historial.js",
     "hub/js/hub.js?v=1.1.1",
     "hub/js/navegacion.js?v=1.1.1",
+    "hub/js/navegacion.js?v=1.3.0",
     "hub/js/personalizacion.js?v=1.1.1",
     "hub/js/roadmap.js",
     "hub/js/sincronizacion.js?v=1.1.1",
+    "hub/js/sincronizacion.js?v=1.3.0",
     "hub/js/novedades.js?v=1.1.0",
     "hub/js/vistas-internas.js?v=1.1.1",
+    "hub/js/vistas-internas.js?v=1.3.0",
     "hub/js/busqueda-global.js?v=1.2.0",
+    "hub/js/busqueda-global.js?v=1.3.0",
     "hub/js/trabajos.js",
     "hub/js/proyectos.js?v=1.2.1-c6",
+    "hub/js/proyectos.js?v=1.3.0",
     "hub/js/proyectos.js?v=1.2.2",
     "hub/js/visor-pptx.js",
     "hub/js/visor-pptx-ooxml.js",
@@ -83,6 +88,7 @@ const ARCHIVOS_SHELL = [
     "hub/docs/README.md",
     "hub/docs/ROADMAP.md",
     "hub/docs/MANTENIMIENTO-U5.md",
+    "hub/docs/CIERRE-ACADEMICO.md",
 
     "hub/vistas/trabajo.html",
     "hub/vistas/laboratorio-u5.html",
@@ -93,6 +99,18 @@ const ARCHIVOS_SHELL = [
     "hub/js/simulador-express.mjs",
     "hub/js/previews-cinepass.mjs",
     "hub/css/previews-cinepass.css",
+    "hub/css/cinepass-documentos.css",
+    "hub/vistas/cinepass-arquitectura.html",
+    "hub/vistas/cinepass-release.html",
+    "hub/assets/cinepass/diapositiva-1.png",
+    "hub/assets/cinepass/diapositiva-2.png",
+    "hub/assets/cinepass/diapositiva-3.png",
+    "hub/assets/cinepass/diapositiva-4.png",
+    "hub/assets/cinepass/diapositiva-5.png",
+    "hub/assets/cinepass/diapositiva-6.png",
+    "U4/U4. A4. Ejercicio.js",
+    "U4/U4 Examen Ej1.js",
+    "U4/U4 Examen Ej2.js",
     "U5/proyectoBase/index.js",
     "U5/proyectoBase/package.json",
     "U5/proyectoBase/package-lock.json",
@@ -110,6 +128,9 @@ const ARCHIVOS_SHELL = [
     "U5/ApiPeliculas/public/estilos.css",
     "U5/ApiPeliculas/public/img/inception.jpg",
     "U5/ApiPeliculas/public/img/interestelar.jpg",
+
+    "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf",
+    "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx",
 
     "hub/assets/branding/favicon-16.png",
     "hub/assets/branding/favicon-32.png",
@@ -191,6 +212,15 @@ self.addEventListener(
         const esMarked =
             peticion.url ===
             URL_MARKED;
+
+        if (esMaterialPrivadoCinePassHub(url)) return;
+
+        // El visor PDF puede solicitar segmentos. Cache Storage no acepta 206;
+        // derivamos la respuesta de la copia completa, sin cachear fragmentos.
+        if (dentroDelPortafolio && /\.pdf$/i.test(url.pathname) && peticion.headers.has("Range")) {
+            evento.respondWith(responderRangoPdfHub(peticion));
+            return;
+        }
 
         if (
             !dentroDelPortafolio &&
@@ -406,12 +436,11 @@ async function redPrimeroHub(
                 if (copiaLaboratorio) return copiaLaboratorio;
             }
 
-            // El HTML del visor es el mismo para los cinco recursos de
-            // Filmoteca; su query selecciona el archivo al iniciar el documento.
-            // Permite abrir un enlace nuevo sin haberlo visitado previamente.
-            const visorFilmoteca = obtenerVisorFilmotecaOfflineHub(new URL(peticion.url));
-            if (visorFilmoteca) {
-                const copiaVisor = await buscarEnCachesHub(visorFilmoteca);
+            // El visor genérico puede abrir por primera vez los recursos conocidos
+            // de Filmoteca, CinePass y los ejercicios JavaScript de U4 sin red.
+            const visorOffline = obtenerVisorAcademicoOfflineHub(new URL(peticion.url));
+            if (visorOffline) {
+                const copiaVisor = await buscarEnCachesHub(visorOffline);
                 if (copiaVisor) return copiaVisor;
             }
 
@@ -572,6 +601,8 @@ async function cachearArchivosPortafolioHub(
                             self.registration.scope
                         );
 
+                    const base = new URL(self.registration.scope);
+                    if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || esMaterialPrivadoCinePassHub(url)) return;
                     const respuesta =
                         await fetch(
                             url,
@@ -627,7 +658,7 @@ function obtenerDestinoLaboratorioU5(url) {
     } catch { return null; }
 }
 
-function obtenerVisorFilmotecaOfflineHub(url) {
+function obtenerVisorAcademicoOfflineHub(url) {
     try {
         const base = new URL(self.registration.scope);
         const visor = new URL("hub/vistas/trabajo.html", base);
@@ -637,8 +668,47 @@ function obtenerVisorFilmotecaOfflineHub(url) {
         const archivo = new URL(valor, visor);
         if (archivo.origin !== base.origin || !archivo.pathname.startsWith(base.pathname)) return null;
         const relativa = decodeURIComponent(archivo.pathname.slice(base.pathname.length));
-        if (!["catalogo.html", "catalogo.js", "estilos.css", "img/inception.jpg", "img/interestelar.jpg"].some(nombre =>
-            relativa === `U5/ApiPeliculas/public/${nombre}`)) return null;
+        const filmoteca = ["catalogo.html", "catalogo.js", "estilos.css", "img/inception.jpg", "img/interestelar.jpg"].some(nombre =>
+            relativa === `U5/ApiPeliculas/public/${nombre}`);
+        const evidenciaCinePass = ["U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf", "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx"].includes(relativa);
+        const documentoCinePass = ["hub/vistas/cinepass-arquitectura.html", "hub/vistas/cinepass-release.html"].includes(relativa);
+        const ejercicioU4 = ["U4/U4. A2. Ejercicios.js", "U4/U4. A3. Ejercicios.js", "U4/U4. A4. Ejercicio.js", "U4/U4 Examen Ej1.js", "U4/U4 Examen Ej2.js"].includes(relativa);
+        if (!filmoteca && !evidenciaCinePass && !documentoCinePass && !ejercicioU4) return null;
         return visor;
     } catch { return null; }
+}
+
+// Solo PDF y PPTX de CinePass entran en Cache Storage; videos y complementos se sirven por red.
+// Esta regla limita el almacenamiento automático, no controla el acceso ni las exclusiones de Git.
+function esMaterialPrivadoCinePassHub(url) {
+    try {
+        const base = new URL(self.registration.scope);
+        if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return false;
+        const relativa = decodeURIComponent(url.pathname.slice(base.pathname.length));
+        return /^U5\/CinePass(?:\/|$)/i.test(relativa) && ![
+            "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf",
+            "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx"
+        ].includes(relativa);
+    } catch { return true; }
+}
+
+async function responderRangoPdfHub(peticion) {
+    const rango = /^bytes=(\d*)-(\d*)$/i.exec(peticion.headers.get("Range") || "");
+    const completa = await buscarEnCachesHub(peticion.url);
+    if (!rango || (!rango[1] && !rango[2]) || !completa || completa.status !== 200) return fetch(peticion);
+    const condicion = peticion.headers.get("If-Range");
+    if (condicion && condicion !== completa.headers.get("ETag") && condicion !== completa.headers.get("Last-Modified")) return completa;
+    const datos = await completa.arrayBuffer();
+    const total = datos.byteLength;
+    const inicio = rango[1] ? Number(rango[1]) : Math.max(0, total - Number(rango[2]));
+    const fin = rango[1] && rango[2] ? Math.min(total - 1, Number(rango[2])) : total - 1;
+    if (!Number.isSafeInteger(inicio) || !Number.isSafeInteger(fin) || inicio >= total || inicio > fin) {
+        return new Response(null, {status: 416, headers: {"Content-Range": `bytes */${total}`, "Accept-Ranges": "bytes"}});
+    }
+    const headers = new Headers(completa.headers);
+    headers.delete("Content-Encoding");
+    headers.set("Content-Range", `bytes ${inicio}-${fin}/${total}`);
+    headers.set("Content-Length", String(fin - inicio + 1));
+    headers.set("Accept-Ranges", "bytes");
+    return new Response(datos.slice(inicio, fin + 1), {status: 206, headers});
 }

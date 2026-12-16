@@ -9,6 +9,7 @@ const SECCIONES_NAVEGACION = [
     "unidad3",
     "unidad4",
     "unidad5",
+    "proyecto-final",
     "actividad",
     "trabajos",
     "estadisticas",
@@ -1568,7 +1569,7 @@ function marcarNavegacionActiva(
     if (
         idActivo ===
             "progreso" ||
-        /^unidad[1-5]$/.test(
+        /^(?:unidad[1-5]|proyecto-final)$/.test(
             idActivo
         )
     ) {

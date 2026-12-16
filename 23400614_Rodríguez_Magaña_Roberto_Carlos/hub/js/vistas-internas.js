@@ -28,6 +28,7 @@
         "unidad3",
         "unidad4",
         "unidad5",
+        "proyecto-final",
         "actividad",
         "trabajos",
         "estadisticas",
@@ -274,7 +275,7 @@
             new MutationObserver(
                 () => {
                     if (
-                        /^unidad[1-5]$/.test(
+                        /^(?:unidad[1-5]|proyecto-final)$/.test(
                             destinoActual
                         )
                     ) {
@@ -570,7 +571,7 @@
 
         if (
             destino === "progreso" ||
-            /^unidad[1-5]$/.test(
+            /^(?:unidad[1-5]|proyecto-final)$/.test(
                 destino
             )
         ) {
@@ -661,7 +662,7 @@
         }
 
         if (
-            /^unidad[1-5]$/.test(
+            /^(?:unidad[1-5]|proyecto-final)$/.test(
                 destino
             )
         ) {
@@ -728,6 +729,7 @@
     ) {
         requestAnimationFrame(
             () => {
+                if (destinoActual !== destino) return;
                 if (destino === "inicio") {
                     window.scrollTo({
                         top: 0,
@@ -743,7 +745,7 @@
                         destino
                     ) ||
                     (
-                        /^unidad[1-5]$/.test(
+                        /^(?:unidad[1-5]|proyecto-final)$/.test(
                             destino
                         )
                             ? document.querySelector(
@@ -812,7 +814,7 @@
 
         if (
             destino === "progreso" ||
-            /^unidad[1-5]$/.test(
+            /^(?:unidad[1-5]|proyecto-final)$/.test(
                 destino
             )
         ) {
@@ -858,6 +860,8 @@
                 "Unidad 4 - PW Hub",
             unidad5:
                 "Unidad 5 - PW Hub",
+            "proyecto-final":
+                "CinePass - PW Hub",
             actividad:
                 "Actividad reciente - PW Hub",
             trabajos:

@@ -689,10 +689,9 @@ function detectarTrabajosGitHubHub(
             const rutaUnidad =
                 coincidencia[2];
 
-            if (
-                !esTrabajoVisibleHub(
-                    rutaUnidad
-                )
+            // CinePass tiene una sección propia; sus evidencias no son prácticas de U5.
+            if (/^U5\/CinePass\//i.test(ruta) ||
+                !esTrabajoVisibleHub(rutaUnidad)
             ) {
                 return;
             }
@@ -905,6 +904,9 @@ function fusionarTrabajosHub(
 
     detectados.forEach(
         (trabajo) => {
+            // También protege la fusión de snapshots históricos.
+            const ruta = normalizarRutaTrabajoHub(trabajo?.ruta);
+            if (!ruta || /^U5\/CinePass\//i.test(ruta)) return;
             if (
                 !porUnidad.has(
                     trabajo.unidad
@@ -918,7 +920,7 @@ function fusionarTrabajosHub(
 
             porUnidad
                 .get(trabajo.unidad)
-                .push(trabajo);
+                .push({...trabajo, ruta});
         }
     );
 
@@ -956,6 +958,7 @@ function fusionarTrabajosHub(
             const manualesValidos =
                 manuales.filter(
                     (trabajo) => {
+                        if (/^U5\/CinePass\//i.test(normalizarRutaTrabajoHub(trabajo.ruta))) return false;
                         if (
                             !opciones
                                 .validarExistencia
@@ -968,14 +971,10 @@ function fusionarTrabajosHub(
                                 trabajo.ruta
                             );
 
-                        // Un snapshot anterior al commit de Filmoteca no puede
-                        // invalidar una actividad editorial ya incluida en el Hub.
-                        // Con un árbol de GitHub recién consultado se mantiene
-                        // la validación normal de existencia.
-                        if (opciones.snapshotHistorico &&
-                            ruta === "U5/ApiPeliculas/public/catalogo.html") {
-                            return true;
-                        }
+                        // Un snapshot anterior al catálogo editorial actual no debe
+                        // ocultar sus actividades. Solo un árbol recién consultado
+                        // es autoritativo para validar su existencia.
+                        if (opciones.snapshotHistorico) return true;
 
                         const tipo =
                             obtenerTipoTrabajoHub(
@@ -1025,10 +1024,11 @@ function fusionarTrabajosHub(
                     ) || []
                 )
                     .filter(
-                        (trabajo) =>
-                            !rutasManuales.has(
-                                trabajo.ruta
-                            )
+                        (trabajo) => {
+                            if (rutasManuales.has(trabajo.ruta)) return false;
+                            rutasManuales.add(trabajo.ruta);
+                            return true;
+                        }
                     )
                     .map(
                         (trabajo) => ({
@@ -1163,6 +1163,9 @@ function detectarArchivosParaCacheHub(
                     elemento.path.slice(
                         prefijo.length
                     );
+
+                // Las evidencias finales se cachearán explícitamente desde Proyecto final.
+                if (/^U5\/CinePass\//i.test(ruta)) return false;
 
                 const dentroUnidad =
                     /^U[1-5]\//i.test(
@@ -1347,7 +1350,7 @@ function leerNuevosPendientesHub() {
 
         return new Set(
             Array.isArray(rutas)
-                ? rutas
+                ? rutas.filter(ruta => !/^U5\/CinePass\//i.test(normalizarRutaTrabajoHub(ruta)))
                 : []
         );
     } catch {
@@ -1384,7 +1387,7 @@ function actualizarNovedadesTrabajosHub(
                             trabajo.ruta
                         )
                 )
-                .filter(Boolean)
+                .filter(ruta => ruta && !/^U5\/CinePass\//i.test(ruta))
         );
 
     const conocidos =
@@ -1868,7 +1871,7 @@ function prepararCacheOfflineHub(
                         "CACHEAR_PORTAFOLIO",
 
                     rutas:
-                        rutas
+                        rutas.filter(ruta => !/^U5\/CinePass\//i.test(normalizarRutaTrabajoHub(ruta)))
                 });
             }
         )

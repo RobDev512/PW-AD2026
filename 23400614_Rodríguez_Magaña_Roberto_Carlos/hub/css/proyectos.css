@@ -2069,3 +2069,41 @@ body.visor-trabajo-abierto
 }
 
 
+
+/* Cierre académico C3: estado final y documentos, aislados de los trabajos U1–U5. */
+.pw-pf-estado[data-estado="completado"], .pw-pf-progreso-estado[data-estado="completado"] {
+    color: #a1efc4; border-color: #479e77; background: rgba(36, 120, 78, .20);
+    white-space: normal; text-align: center;
+}
+.pw-pf-equipo { color: #a6c4d5; font-size: 13px; margin: 0 0 12px; }
+.pw-pf-tecnologias { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 18px 0; }
+.pw-pf-tecnologias li { border: 1px solid rgba(94,177,206,.36); border-radius: 99px; padding: 5px 10px; font-size: 12px; color: #c5e4ef; }
+.pw-pf-evidencias { margin: 20px 0; }
+.pw-pf-evidencias h3 { margin: 0 0 8px; font-size: 17px; }
+.pw-pf-evidencias > p { color: #b5c7d3; font-size: 13px; line-height: 1.6; }
+.pw-pf-documentos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.pw-pf-documento { display: grid; gap: 8px; min-width: 0; padding: 16px; border: 1px solid rgba(94,177,206,.36); border-radius: 12px; background: rgba(23,56,75,.22); }
+.pw-pf-documento strong { font-size: 14px; }
+.pw-pf-documento small { color: #b5c7d3; font-size: 12px; }
+.pw-pf-documento-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pw-pf-documento-acciones a { padding: 8px 12px; border: 1px solid #4c91ac; border-radius: 8px; color: #dff6ff; font-size: 12px; text-decoration: none; }
+.pw-pf-documento-acciones a:hover, .pw-pf-documento-acciones a:focus-visible { border-color: #6ad4ee; background: rgba(36,96,124,.36); }
+/* Video de entrega: ocupa todo el ancho antes de los accesos al proyecto. */
+.pw-pf-video-destacado { min-width:0; margin: 18px 0; padding: clamp(10px, 2vw, 18px); border: 1px solid rgba(94,177,206,.36); border-radius: 14px; background: rgba(23,56,75,.22); }
+.pw-pf-video-cabecera { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+.pw-pf-video-cabecera h3 { margin:4px 0 0; font-size:clamp(16px,2vw,21px); }
+.pw-pf-video-insignia { font-size:10px; font-weight:700; letter-spacing:.06em; color:#a1efc4; border:1px solid #479e77; border-radius:99px; padding:5px 10px; }
+.pw-pf-video-reproductor { display:block; width:100%; max-width:100%; aspect-ratio:16/9; object-fit:contain; border:1px solid rgba(94,177,206,.28); border-radius:10px; background:#080f18; }
+.pw-pf-video-pie { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.pw-pf-video-pie p { flex:1 1 250px; margin:0; color:#b5c7d3; font-size:12px; line-height:1.6; }
+.pw-pf-video-pie a { color:#dff6ff; font-size:12px; padding:8px 12px; border:1px solid #4c91ac; border-radius:8px; text-decoration:none; }
+.pw-pf-video-pie a:hover,.pw-pf-video-pie a:focus-visible { border-color:#6ad4ee; background:rgba(36,96,124,.36); }
+.pw-pf-video-error { margin:10px 0 0; color:#ffc6a3; font-size:12px; }
+.pw-pf-video-error[hidden] { display:none; }
+@media(max-width: 560px) { .pw-pf-documentos { grid-template-columns: 1fr; } }
+
+/* Miniaturas fieles de la entrega final. */
+.pw-pf-documento-preview { position:relative; display:block; overflow:hidden; border:1px solid rgba(94,177,206,.28); border-radius:9px; aspect-ratio:16/9; background:#0b1420; }
+.pw-pf-documento-preview img { display:block; width:100%; height:100%; object-fit:contain; }
+.pw-pf-documento-preview span { position:absolute; bottom:7px; right:7px; background:#081521e8; color:#e3f3f7; border:1px solid #365d72; border-radius:5px; font-size:11px; padding:4px 7px; }
+.pw-pf-documento-preview:hover,.pw-pf-documento-preview:focus-visible { border-color:#6ad4ee; outline-offset:3px; }

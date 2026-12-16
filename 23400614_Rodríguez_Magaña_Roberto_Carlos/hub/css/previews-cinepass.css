@@ -127,3 +127,9 @@
 .pw-cp-repo-arbol li:last-child { border-bottom: 0; }
 .pw-cp-carpeta { color: #77b2df; }
 .pw-cp-archivo { color: #8b949e; }
+
+/* C3.1: documentos renderizados y vista previa real con etiqueta persistente. */
+.pw-cp-doc-frame { display:block; width:100%; height:100%; border:0; pointer-events:none; background:#0e1923; }
+.pw-cp-preview-label { position:absolute; z-index:1; inset:auto 0 0; background:rgba(7,17,26,.94); color:#bce5ee; font-size:11px; padding:6px 10px; text-align:center; pointer-events:none; }
+.pw-cp-preview-hit { position:absolute; inset:0; z-index:2; display:block; cursor:pointer; }
+.pw-cp-preview-hit:hover,.pw-cp-preview-hit:focus-visible { box-shadow:inset 0 0 0 2px #6ad4ee; }

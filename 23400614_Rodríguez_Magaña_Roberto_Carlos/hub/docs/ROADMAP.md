@@ -2,7 +2,9 @@
 
 ## Estado general
 
-**Versión publicada actual: v1.2.2 - Estabilidad móvil y organización académica**
+**Versión de este paquete: v1.3.0 - Cierre académico**
+
+Base publicada de referencia: v1.2.2 (`03aa7f0`).
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
@@ -12,7 +14,9 @@ Este roadmap muestra la versión estable actual y la evolución técnica futura 
 
 **Estado académico actualizado (21 de noviembre de 2026):** U1–U4 se muestran como completadas para efectos del portafolio; U5 pasa a ser **unidad actual** por la práctica Node.js/Express de `U5/proyectoBase`. El Proyecto final es **CinePass**, apartado independiente de las unidades, desarrollado por ahora en [un repositorio separado](https://github.com/RobDev512/CinePass). Su prototipo público está en v0.2.0 y conserva la rúbrica de 10 criterios/100 puntos. API REST completa, persistencia y CRUD aún no están terminados; el frontend público no ejecuta Express. Los exámenes se gestionan aparte. Esta actualización académica no cambia la versión de PW Hub (v1.2.2).
 
-**Avance académico (1 de diciembre de 2026):** U5 continúa en curso. La base publicada `4466102` incorpora Filmoteca y Postman; los candidatos locales C1–C4 del Hub registran tres trabajos, 17 recursos, simulaciones independientes de la API real y acceso a Vercel. La consolidación C4 (caché v80) está pendiente de publicación. No cambia la planificación de versiones técnicas posteriores ni se actualiza CinePass. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
+**Avance académico (1 de diciembre de 2026):** U5 continúa en curso. La base publicada `4466102` incorpora Filmoteca y Postman; los candidatos locales C1–C4 del Hub registran tres trabajos, 17 recursos, simulaciones independientes de la API real y acceso a Vercel. La consolidación C4 (caché v80) fue publicada en `03aa7f0` y validada por el autor. No cambia la planificación de versiones técnicas posteriores ni se actualiza CinePass. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
+
+**Cierre académico (15 de diciembre de 2026):** cinco unidades completadas, 89/100 declarado por el autor y CinePass v1.0.0 terminado. v1.3.0 constituye la versión de cierre; el desarrollo técnico futuro permanece opcional.
 
 El proyecto utiliza un versionado simple inspirado en SemVer:
 
@@ -187,13 +191,13 @@ C9 cerró la validación funcional. Se comprobó el explorador con el proyecto U
 
 ## Límite del parche
 
-Este visor no sustituye la evolución planeada de v1.3.0. La siguiente versión menor conserva el objetivo de detectar proyectos de forma más inteligente, reconocer puntos de entrada y metadatos y conectarlos de manera más profunda con GitHub.
+En el momento de v1.2.1 se planeaba dedicar v1.3.0 a proyectos inteligentes y GitHub. El cierre académico reasignó esa versión; las propuestas originales se conservan en sus notas como mejoras futuras.
 
 ---
 
 # v1.2.2 - Estabilidad móvil y organización académica
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -228,15 +232,30 @@ PW Hub queda alineado con el cierre de U3, conserva una experiencia móvil estab
 
 ---
 
-# v1.3.0 - Proyectos inteligentes y GitHub
+# v1.3.0 - Cierre académico
 
-**Estado:** Planeada
+**Estado:** Publicada · actual
 
 ## Objetivo
 
-Hacer que la sincronización entienda mejor proyectos formados por varios archivos y conectarlos directamente con su fuente en GitHub.
+Consolidar el portafolio al término de Programación Web y presentar CinePass en su versión definitiva sin perder las funcionalidades ni la historia del Hub.
 
-## Planeado
+## Implementado
+
+- [x] cinco unidades completadas, calificación independiente de la rúbrica y progreso al 100 %;
+- [x] catálogo editorial de 25 trabajos y 89 archivos de unidad;
+- [x] CinePass v1.0.0, navegación independiente, búsqueda y evidencias de entrega;
+- [x] documentos de arquitectura y Release, vistas fieles PDF/PPTX y reproductor del video final;
+- [x] separación de evidencias del inventario académico, caché documental y rangos PDF;
+- [x] documentación de cierre, changelog e historial.
+
+## Validación
+
+C1–C5 y la copia web del video fueron aprobados localmente por el autor. El paquete definitivo usa caché v90. El estado de publicación de esta versión corresponde a su distribución en main; la disponibilidad pública debe verificarse por separado en GitHub Actions y en el sitio desplegado.
+
+## Notas
+
+Las propuestas originalmente asignadas a «Proyectos inteligentes y GitHub» quedan como mejoras futuras sin versión comprometida. Se conservan íntegramente, sin afirmar que ya fueron implementadas:
 
 - [ ] añadir la acción `Ver en GitHub` a los trabajos compatibles;
 - [ ] generar enlaces a archivos o carpetas reales del repositorio;
@@ -248,9 +267,7 @@ Hacer que la sincronización entienda mejor proyectos formados por varios archiv
 - [ ] aceptar nombre, descripción, tecnologías y destacado desde esos metadatos;
 - [ ] conservar `unidades.json` como catálogo base y fallback.
 
-## Resultado esperado
-
-Subir una carpeta de proyecto podrá bastar para que PW Hub la detecte, la agrupe y la presente correctamente sin mantenimiento repetitivo.
+El objetivo original era que subir una carpeta de proyecto bastara para detectarla, agruparla y presentarla con menor mantenimiento. Las versiones v1.4.0–v2.0.0 no cambian de objetivo.
 
 ---
 

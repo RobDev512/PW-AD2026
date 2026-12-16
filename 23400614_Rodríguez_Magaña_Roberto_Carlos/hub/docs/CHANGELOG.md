@@ -1,5 +1,16 @@
 # Changelog de PW Hub
 
+## v1.3.0 - Cierre académico (2026-12-15)
+
+- C1 (v81): consolidación editorial de A4 y dos ejercicios de examen de U4; separación del proyecto final en sincronización e inventario.
+- C2 (v82): cinco unidades completadas, 100 % y calificación de la materia 89/100.
+- C3 (v83–v86): CinePass v1.0.0, accesos definitivos, documentos renderizados con fuentes originales, presentaciones y visor fiel de la exportación PDF para CinePass. Se retiran las tarjetas provisionales sin borrar sus antecedentes.
+- C4 (v87): búsqueda, navegación independiente, sincronización, rangos PDF y caché offline de las evidencias documentales.
+- C4.1 (v88): video final destacado, rutas local y web, exclusión de videos de Cache Storage; el `.gitignore` excluye únicamente Material conceptual dentro de CinePass.
+- Copia web generada y aprobada localmente: 95,626,007 bytes, 808.6 s, 1080p/30 fps, H.264/AAC. Se conserva el original.
+- C5 (v89): documentación, historial, roadmap y versionado; aprobado localmente por el autor. Paquete definitivo (v90): estado de distribución y registro de aprobación local. Véase [CIERRE-ACADEMICO.md](CIERRE-ACADEMICO.md). La prueba pública es posterior al commit y despliegue.
+
+
 ## Mantenimiento académico de U5: Filmoteca y Postman (2026-12-01; candidato C4, sin nueva versión)
 
 - Base académica publicada: `4466102`. U5 permanece en curso; se registran tres trabajos y 17 recursos, sin modificar los originales de U5 ni el apartado CinePass.
@@ -8,7 +19,7 @@
 - C3 (v79): protección frente a snapshots históricos, recuperación del visor offline y respaldo de la definición oculta de Postman. C1 y C2 aprobados por el usuario, C3 aceptado de forma preliminar.
 - C4 (v80): actualización de README, historial, roadmap y registro de mantenimiento, sin cambios funcionales respecto a C3 salvo la renovación de caché.
 - Los resultados de Postman y el CRUD real corresponden a pruebas locales reportadas por el autor. No se verificaron operaciones de escritura en Vercel. La simulación no envía peticiones a la API real.
-- Versión técnica **v1.2.2**. Publicación de C4 pendiente de aprobación. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
+- Versión técnica **v1.2.2**. C4 fue posteriormente aprobado y publicado en `03aa7f0`, con validación pública del autor. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
 
 ## Consolidación anterior de U5 y vistas previas (2026-11-30; publicada sin nueva versión)
 

@@ -17,25 +17,28 @@ Este directorio reúne las actividades, ejercicios y proyectos realizados durant
 
 ## Estado de la materia
 
-| Unidad | Tema actual del curso | Estado |
-| --- | --- | --- |
-| U1 | Fundamentos Web, Git y GitHub | ✓ Completada |
-| U2 | HTML | ✓ Completada |
-| U3 | CSS | ✓ Completada · 10 actividades |
-| U4 | Programación del lado del cliente | ✓ Completada · actividades publicadas y detección automática de nuevos archivos |
-| U5 | Programación del lado del servidor | ▶ Unidad actual · Express, API REST, Postman y Filmoteca |
+**Materia finalizada y aprobada · diciembre de 2026 · 89/100**. Calificación final declarada por el autor, no calificación de CinePass ni certificación institucional.
 
-U4 está **completada para efectos del portafolio**: sus actividades de JavaScript ya quedaron registradas. Sus exámenes, como los de U1–U3, se gestionan fuera del repositorio. **U5 es la unidad actual** y reúne dos prácticas de Node.js/Express y la tarea independiente Filmoteca, con Postman, consumo de API y despliegue en Vercel. El **Proyecto final CinePass** se desarrolla en un [repositorio propio](https://github.com/RobDev512/CinePass) y se muestra en un apartado separado de U1–U5. Conserva su rúbrica de 100 puntos; la API REST completa y el CRUD siguen pendientes.
+| Unidad | Tema | Trabajos | Archivos | Estado |
+| --- | --- | ---: | ---: | --- |
+| U1 | Fundamentos Web, Git y GitHub | 3 | 7 | Completada |
+| U2 | HTML | 3 | 7 | Completada |
+| U3 | CSS | 10 | 49 | Completada |
+| U4 | Programación del lado del cliente | 6 | 9 | Completada |
+| U5 | Programación del lado del servidor | 3 | 17 | Completada |
+| **Total** | | **25** | **89** | **5/5 · 100 %** |
+
+El catálogo editorial de U4 incluye cuatro actividades y dos ejercicios de examen ya publicados. Las evidencias del proyecto final y los recursos personales fuera de U1–U5 no se suman al inventario de 89 archivos. No existe una unidad actual.
 
 ---
 
 ## Estado de PW Hub
 
-**Versión publicada actual: v1.2.2 - Estabilidad móvil y organización académica**
+**Versión de este paquete: v1.3.0 - Cierre académico · caché v90**.
 
-**Próxima actualización planeada: v1.3.0 - Proyectos inteligentes y GitHub**
+Consolida el portafolio al término de la materia, integra CinePass v1.0.0, sus documentos y video final, y conserva los laboratorios, visores, búsqueda, personalización y modo offline anteriores. La base publicada de referencia es `03aa7f0` (v1.2.2); la publicación de v1.3.0 se verifica mediante GitHub Actions y una prueba del sitio público, no por la existencia de este documento.
 
-v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles para imágenes y Draw.io, materiales móviles, nombres académicos consistentes y árboles plegables de archivos por unidad. El panel de U4 registra sus actividades y sigue detectando archivos nuevos desde GitHub; U5 registra `proyectoBase`, `ApiPeliculas` (con Postman) y Filmoteca, con exploración de sus archivos originales, laboratorios Express y catálogo simulado; la aplicación real se enlaza a Vercel. El visor de U4 permite ejecutar ejercicios JavaScript de consola de forma aislada, sin cambiar el número de versión técnica. La Tarea 1 permite explorar PDF, PNG y PPTX por separado; la diapositiva PowerPoint se reconstruye a partir de sus propios objetos OOXML.
+Consulta el [registro de cierre académico](hub/docs/CIERRE-ACADEMICO.md) y el [roadmap técnico](hub/docs/ROADMAP.md) para los alcances, decisiones y mejoras futuras.
 
 ---
 
@@ -49,9 +52,10 @@ v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles p
 ├── U4/
 ├── U5/
 │   ├── proyectoBase/
-│   └── ApiPeliculas/
-│       ├── postman/PW/
-│       └── public/ (Filmoteca)
+│   ├── ApiPeliculas/
+│   │   ├── postman/PW/
+│   │   └── public/ (Filmoteca)
+│   └── CinePass/Entrega final/ (evidencias seleccionadas)
 ├── hub/
 │   ├── assets/
 │   ├── css/
@@ -67,7 +71,7 @@ v1.2.2 consolida el responsive móvil del visor de proyectos, gestos táctiles p
 └── README.md
 ```
 
-U4 contiene `U4/U4. A1. Tarea 1/` con un PDF principal, una lámina PNG y un PowerPoint editable, además de `U4. A2. Ejercicios.js`, `U4. A3. Ejercicios.js` (dos ejercicios) y `U4. Ejemplos.js`. El proyecto final **CinePass** tiene una sección propia en el Hub con rúbrica de 10 criterios (100 puntos). Su código permanece por ahora fuera de este repositorio, en [RobDev512/CinePass](https://github.com/RobDev512/CinePass), y su [vista previa pública](https://robdev512.github.io/CinePass/) muestra solo el frontend estático.
+U4 contiene su Tarea 1 en tres formatos, los ejercicios A2–A4, el material complementario `U4. Ejemplos.js` y dos ejercicios de examen. CinePass conserva su propio repositorio de código y una sección independiente del Hub, con rúbrica de 10 criterios (100 puntos máximos).
 
 ---
 
@@ -79,7 +83,7 @@ U3 terminó con diez actividades. PW Hub conserva nombres editoriales consistent
 
 ## Unidad 4 — Programación del lado del cliente
 
-La Unidad 4 corresponde a **Programación del lado del cliente**. El catálogo conserva las actividades registradas (A1, A2 y A3) y distingue el archivo complementario `U4. Ejemplos.js`. Una entrega nueva como `U4. A4. Ejercicio.js` aparece automáticamente como **Actividad 4 - Ejercicio de JavaScript** cuando está publicada en GitHub, sin editar manualmente `unidades.json`. Los recursos internos de una misma actividad se agrupan para evitar tarjetas duplicadas. Los `.js` se pueden consultar en modo código original o abrir en el laboratorio JS para **editar una copia temporal, ejecutarla, consultar la consola, proporcionar entradas de `prompt()` y restaurar el original**. Los cambios de prueba no modifican los archivos del repositorio.
+La Unidad 4 corresponde a **Programación del lado del cliente**. Se consolidan A1–A4 y los dos ejercicios de examen ya publicados. `U4. Ejemplos.js` sigue siendo material complementario, no un trabajo independiente. El laboratorio JS permite consultar código, editar una copia temporal, ejecutar, consultar consola, proporcionar entradas de `prompt()` y restaurar el original sin modificar el repositorio.
 
 ---
 
@@ -108,13 +112,13 @@ Consulta el [registro de mantenimiento de U5](hub/docs/MANTENIMIENTO-U5.md) para
 
 ## Proyecto final — CinePass
 
-**En desarrollo · v0.2.0 — Primera proyección.** Ya tiene Inicio y Cartelera V2 con búsqueda/filtros y un servidor Express de prueba (`/api/salud`). Faltan los módulos de reservas, asientos y boletos, persistencia de datos, API REST completa y CRUD.
+**Terminado, entregado y presentado · v1.0.0 — Estreno oficial (13 de diciembre de 2026).** Equipo 5 — Los HTTPepes. Siete pantallas previstas más Cuenta; Node.js, Express, API REST, cuentas, reservaciones, boletos, CRUD administrativo y persistencia privada mediante JSON en Vercel Blob. En local utiliza memoria; no utiliza un motor SQL/NoSQL y los pagos son simulados.
 
-- [Repositorio de CinePass](https://github.com/RobDev512/CinePass)
-- [Vista previa estática](https://robdev512.github.io/CinePass/)
-- [Roadmap de CinePass](https://robdev512.github.io/CinePass/roadmap.html)
+- [Apartado CinePass en el Hub](https://robdev512.github.io/PW-AD2026/23400614_Rodr%C3%ADguez_Maga%C3%B1a_Roberto_Carlos/hub/#proyecto-final)
+- [Aplicación funcional en Vercel](https://cinepass-zeta.vercel.app/)
+- [Repositorio independiente](https://github.com/RobDev512/CinePass) · [Release v1.0.0](https://github.com/RobDev512/CinePass/releases/tag/v1.0.0)
 
-CinePass se desarrolla en una carpeta/repo independiente y se integrará al portafolio más adelante. No se mueve ni se duplica en esta actualización.
+El Hub incluye arquitectura y notas de publicación renderizadas, PDF y PowerPoint originales, y un reproductor del video funcional final. La vista PPTX de CinePass reproduce las seis páginas de su PDF oficial; el archivo editable permanece disponible para descarga. El original del video permanece en local; la web usa `5_CinePass-web.mp4` (91.20 MiB, 1920 × 1080, 30 fps, H.264/AAC, 808.6 s). No se precarga en Cache Storage. Los recursos conceptuales se conservan como antecedentes, no como tarjetas de la entrega definitiva.
 
 ---
 
@@ -123,7 +127,7 @@ CinePass se desarrolla en una carpeta/repo independiente y se integrará al port
 - progreso académico U1–U5 y apartado independiente de proyecto final con rúbrica de evaluación;
 - catálogo sincronizado con GitHub y creación automática de tarjetas para nuevos trabajos de U1–U5 (requiere conexión);
 - tarjetas, vistas previas y visor completo;
-- vistas previas del sitio y roadmap de CinePass, árbol de referencia de GitHub y video conceptual desde GitHub Releases (requieren conexión para contenido externo);
+- CinePass con navegación independiente, aplicación funcional, arquitectura y Release renderizadas, presentaciones y video final;
 - proyectos por carpeta y exploración de recursos;
 - árboles plegables de archivos por unidad;
 - Draw.io con Diagrama, PNG y XML;
@@ -147,9 +151,12 @@ hub/docs/
 ├── HISTORIAL.md
 ├── CHANGELOG.md
 ├── ROADMAP.md
-└── MANTENIMIENTO-U5.md
+├── MANTENIMIENTO-U5.md
+└── CIERRE-ACADEMICO.md
 ```
 
-**[Registro de mantenimiento de U5 y Filmoteca](hub/docs/MANTENIMIENTO-U5.md):** documenta los candidatos publicados de noviembre (v76) y la incorporación de Postman y Filmoteca (C1–C4 de diciembre, caché candidata v80). Complementa el historial, el changelog y el roadmap sin cambiar la versión v1.2.2.
+**[Registro de mantenimiento de U5 y Filmoteca](hub/docs/MANTENIMIENTO-U5.md):** documenta los mantenimientos publicados en `7b51cab` y `03aa7f0` (v76 y v80).
+
+**[Cierre académico](hub/docs/CIERRE-ACADEMICO.md):** resultado del semestre, evidencia final, arquitectura, integración, límites y verificación de v1.3.0.
 
 El avance académico y el versionado técnico de PW Hub son independientes: agregar una actividad normal no crea por sí sola una nueva versión del Hub.

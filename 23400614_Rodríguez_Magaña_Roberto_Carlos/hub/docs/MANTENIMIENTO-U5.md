@@ -5,9 +5,9 @@
 
 **Base académica actual:** `446610226884271254a41e66b1b73d55febbe98e`.
 
-**Candidato actual:** Filmoteca C4 (1 de diciembre de 2026), caché `pw-hub-offline-v80`; pendiente de publicación.
+**Consolidación Filmoteca C4:** publicada en `03aa7f0` el 1 de diciembre de 2026, caché `pw-hub-offline-v80`. Registro histórico de v1.2.2.
 
-Este registro complementa el [README técnico](README.md), el [changelog](CHANGELOG.md), el [historial](HISTORIAL.md) y el [roadmap](ROADMAP.md) anteriores. Conserva sus entradas históricas y no constituye una versión técnica nueva. El mantenimiento anterior está publicado; la nueva integración Filmoteca C4 aún no lo está.
+Este registro complementa el [README técnico](README.md), el [changelog](CHANGELOG.md), el [historial](HISTORIAL.md) y el [roadmap](ROADMAP.md) anteriores. Conserva sus entradas históricas y no constituye una versión técnica nueva. Ambos mantenimientos fueron publicados. Las secciones siguientes conservan el contexto de las pruebas de cada candidato.
 
 ## C1 — Prácticas interactivas de U5 (26 de noviembre)
 
@@ -78,7 +78,7 @@ Base: [commit 4466102](https://github.com/RobDev512/PW-AD2026/commit/44661022688
 | C1 | v77 | Catálogo, agrupación por ruta y acceso a Vercel | Aprobado localmente |
 | C2 | v78 | Filmoteca simulada, portadas y YAML de Postman | Funcionamiento y apariencia confirmados por el autor |
 | C3 | v79 | Sincronización, novedades y recuperación offline | Aceptación local preliminar |
-| C4 | v80 | Documentación, historial y consolidación | Pendiente de aprobación y publicación |
+| C4 | v80 | Documentación, historial y consolidación | Publicada en `03aa7f0` |
 
 ### Inventario y arquitectura
 
@@ -130,3 +130,7 @@ Las portadas de Interestelar e Inception proceden de [TMDB](https://www.themovie
 Las comprobaciones automatizadas del transporte y motor de C2 (24) y de integración de C3 (16) se volvieron a ejecutar sobre la consolidación C4, ajustando la expectativa de caché a v80. Se verifican también el historial, catálogo, inventario, archivos originales, sintaxis y ZIP. El autor confirmó la vista de C2 y aceptó preliminarmente C3; esto no equivale a certificar cada escenario offline o responsive. El entorno de pruebas automatizadas no permitió completar la validación gráfica en Chromium. Queda pendiente la revisión final en Edge, incluida la documentación, el historial y el funcionamiento offline, y la posterior publicación y prueba pública de C4.
 
 No se crean commits desde el candidato. Mantener versión técnica v1.2.2, excluir las carpetas de Postman de la raíz del repositorio y preparar únicamente los archivos del Hub aprobados. Conservar los YAML académicos ya publicados en la carpeta personal.
+
+## Resultado posterior y cierre de la materia
+
+Filmoteca C4 fue aprobado, publicado en `03aa7f0` y desplegado correctamente (GitHub Actions 46770942875); el autor confirmó el sitio público. El registro anterior de pruebas pendientes describe la situación antes de la publicación. En diciembre se cerró U5 y CinePass pasó a v1.0.0. El mantenimiento de cierre v1.3.0 conserva las prácticas originales de U5 y sus simulaciones; véase [CIERRE-ACADEMICO.md](CIERRE-ACADEMICO.md).

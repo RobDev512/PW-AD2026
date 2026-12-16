@@ -154,7 +154,7 @@
                         type="search"
                         autocomplete="off"
                         spellcheck="false"
-                        placeholder="Buscar secciones, unidades, trabajos, historial, roadmap..."
+                        placeholder="Buscar unidades, trabajos, CinePass, historial..."
                         aria-label="Buscar en PW Hub"
                     >
                     <button type="button" class="pw-paleta-cerrar" id="pw-paleta-cerrar">Esc</button>
@@ -368,10 +368,14 @@
             });
 
             try {
-                if (typeof window.obtenerDatosHubSincronizados === "function") {
-                    const datos = await window.obtenerDatosHubSincronizados();
-                    agregarUnidadesYTrabajos(nuevoIndice, datos);
-                }
+                const datos = typeof window.obtenerDatosHubSincronizados === "function"
+                    ? await window.obtenerDatosHubSincronizados()
+                    : await fetch("data/unidades.json").then(respuesta => {
+                        if (!respuesta.ok) throw new Error("Catálogo no disponible");
+                        return respuesta.json();
+                    });
+                agregarUnidadesYTrabajos(nuevoIndice, datos);
+                agregarProyectoFinal(nuevoIndice, datos?.proyectoFinal);
             } catch (error) {
                 console.warn("PW Hub: búsqueda global usará el DOM para trabajos.", error);
                 agregarUnidadesYTrabajosDesdeDOM(nuevoIndice);
@@ -420,6 +424,56 @@
                 }));
             });
         });
+    }
+
+    // CinePass es un proyecto transversal: se indexa aparte, sin aumentar
+    // el número de trabajos de U5 ni reintroducir recursos provisionales.
+    function agregarProyectoFinal(destino, proyecto) {
+        if (!proyecto?.titulo) return;
+        const contexto = `${proyecto.titulo} ${proyecto.version || ""} ${proyecto.etapa || ""}`;
+        const agregar = (tipo, titulo, detalle, palabras, accion) => destino.push(crearResultado({
+            tipo, titulo, detalle, buscar: `${contexto} ${palabras || ""}`,
+            secciones: ["unidades"], accion
+        }));
+        agregar("Proyecto", `${proyecto.titulo} · Proyecto final`,
+            [proyecto.version, proyecto.etapa, proyecto.estado === "completado" ? "Terminado y presentado" : ""].filter(Boolean).join(" · "),
+            `${proyecto.descripcion || ""} ${(proyecto.tecnologias || []).join(" ")} ${proyecto.equipo || ""}`,
+            () => navegar("proyecto-final"));
+        if (proyecto.videoFinal?.estado === "entregado" && proyecto.videoFinal.rutaLocal === "../U5/CinePass/Entrega final/02 - Video/5_CinePass.mp4" && proyecto.videoFinal.rutaWeb === "../U5/CinePass/Entrega final/02 - Video/5_CinePass-web.mp4") {
+            agregar("Evidencia", "Video funcional final", "CinePass · Demostración entregada al profesor",
+                "MP4 video demostración audiovisual entrega final", () => navegar("proyecto-final"));
+        }
+        const internas = new Map([
+            ["arquitectura", "vistas/cinepass-arquitectura.html"],
+            ["release", "vistas/cinepass-release.html"]
+        ]);
+        const externos = new Set(["https://cinepass-zeta.vercel.app/", "https://github.com/RobDev512/CinePass"]);
+        const vistos = new Set();
+        for (const item of proyecto.enlaces || []) {
+            if (!item?.nombre) continue;
+            const ruta = internas.get(item.vistaInterna);
+            const clave = ruta || item.url;
+            if (vistos.has(clave)) continue;
+            if (ruta) {
+                agregar("Documento", item.nombre, `CinePass · ${item.detalle || "Vista renderizada"}`,
+                    `${item.detalle || ""} ${item.vistaInterna === "arquitectura" ? "Markdown temario API REST Express Vercel Blob" : "publicación versión changelog"}`,
+                    () => abrirTrabajo({nombre: item.nombre, ruta, tipo: "html"}, 5));
+            } else if (externos.has(item.url)) {
+                agregar("Proyecto", item.nombre, `CinePass · ${item.detalle || "Recurso externo"}`,
+                    item.detalle, () => window.open(item.url, "_blank", "noopener,noreferrer"));
+            } else continue;
+            vistos.add(clave);
+        }
+        const permitidos = new Map([
+            ["../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf", "pdf"],
+            ["../U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx", "pptx"]
+        ]);
+        for (const item of proyecto.documentos || []) {
+            if (!item?.nombre || permitidos.get(item.ruta) !== item.tipo || !permitidos.has(item.ruta) || vistos.has(item.ruta)) continue;
+            vistos.add(item.ruta);
+            agregar("Evidencia", item.nombre, `CinePass · ${item.detalle || "Entrega final"}`,
+                `${item.tipo} 5_CinePass presentación diapositivas entrega final`, () => abrirTrabajo(item, 5));
+        }
     }
 
     function agregarUnidadesYTrabajosDesdeDOM(destino) {
@@ -494,7 +548,8 @@
         const documentos = [
             { archivo: "README.md", etiqueta: "README" },
             { archivo: "HISTORIAL.md", etiqueta: "Historial Markdown" },
-            { archivo: "ROADMAP.md", etiqueta: "Roadmap Markdown" }
+            { archivo: "ROADMAP.md", etiqueta: "Roadmap Markdown" },
+            { archivo: "CIERRE-ACADEMICO.md", etiqueta: "Cierre académico · PW Hub v1.3.0" }
         ];
 
         for (const documento of documentos) {
@@ -649,7 +704,7 @@
         const indiceVisible = indice.filter(resultadoVisiblePorConfiguracion);
 
         if (!consulta) {
-            const preferidos = ["Sección", "Unidad", "Trabajo", "Roadmap", "Documento"];
+            const preferidos = ["Sección", "Unidad", "Trabajo", "Proyecto", "Evidencia", "Roadmap", "Documento"];
             return [...indiceVisible].sort((a, b) => preferidos.indexOf(a.tipo) - preferidos.indexOf(b.tipo));
         }
 

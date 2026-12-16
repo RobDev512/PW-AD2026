@@ -36,7 +36,7 @@
         <link rel="stylesheet" href="css/actividad.css">
         <link rel="stylesheet" href="css/estadisticas.css">
         <link rel="stylesheet" href="css/trabajos.css">
-        <link rel="stylesheet" href="css/proyectos.css?v=1.2.1-c6">
+        <link rel="stylesheet" href="css/proyectos.css?v=1.3.0">
         <link rel="stylesheet" href="css/historial.css">
         <link rel="stylesheet" href="css/roadmap.css">
         <link rel="stylesheet" href="css/personalizacion.css">
@@ -51,18 +51,18 @@
         <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
         <script src="js/combobox.js" defer></script>
         <script src="js/offline.js" defer></script>
-        <script src="js/sincronizacion.js?v=1.1.1" defer></script>
+        <script src="js/sincronizacion.js?v=1.3.0" defer></script>
         <script src="js/hub.js?v=1.1.1" defer></script>
-        <script src="js/navegacion.js?v=1.1.1" defer></script>
+        <script src="js/navegacion.js?v=1.3.0" defer></script>
         <script src="js/actividad.js" defer></script>
         <script src="js/estadisticas.js" defer></script>
         <script src="js/trabajos.js" defer></script>
-        <script src="js/proyectos.js?v=1.2.1-c6" defer></script>
+        <script src="js/proyectos.js?v=1.3.0" defer></script>
         <script src="js/historial.js" defer></script>
         <script src="js/roadmap.js" defer></script>
         <script src="js/personalizacion.js?v=1.1.1" defer></script>
-        <script src="js/vistas-internas.js?v=1.1.1" defer></script>
-        <script src="js/busqueda-global.js?v=1.2.0" defer></script>
+        <script src="js/vistas-internas.js?v=1.3.0" defer></script>
+        <script src="js/busqueda-global.js?v=1.3.0" defer></script>
     </head>
     <body id="inicio">
         <header class="encabezado-principal encabezado-con-hero">
@@ -129,7 +129,7 @@
                     </h1>
 
                     <p class="hero-descripcion">
-                        Repositorio visual de actividades, ejercicios y avances
+                        Repositorio visual de actividades, ejercicios y proyectos
                         realizados durante la materia.
                     </p>
 
@@ -203,7 +203,7 @@
                                 <div class="linea linea-4">
                                     <b>04</b>
                                     <span class="codigo-claro sangria">estado:</span>
-                                    <span class="codigo-verde"> "En desarrollo"</span>
+                                    <span class="codigo-verde" id="hero-estado-academico"> "Portafolio"</span>
                                 </div>
                                 <div class="linea linea-5">
                                     <b>05</b>
@@ -310,6 +310,7 @@
                         <button type="button" class="nav-menu-accion" data-nav-doc="README.md"><span>RD</span>README</button>
                         <button type="button" class="nav-menu-accion" data-nav-doc="HISTORIAL.md"><span>HI</span>Historial Markdown</button>
                         <button type="button" class="nav-menu-accion" data-nav-doc="ROADMAP.md"><span>RM</span>Roadmap completo</button>
+                        <button type="button" class="nav-menu-accion" data-nav-doc="CIERRE-ACADEMICO.md"><span>CA</span>Cierre académico</button>
                     </div>
                 </div>
                 <a href="https://github.com/RobDev512/PW-AD2026" target="_blank" rel="noopener noreferrer" class="nav-github">
@@ -338,7 +339,7 @@
                 <div class="titulo-seccion">
                     <p class="subtitulo-seccion">Progreso del curso</p>
                     <h2>Avance en Programación Web</h2>
-                    <p>El portafolio crecerá conforme se desarrollen nuevas unidades, actividades y tecnologías durante el curso.</p>
+                    <p id="progreso-descripcion">Consulta las unidades, actividades y tecnologías registradas durante el curso.</p>
                 </div>
                 <div class="linea-progreso" id="linea-progreso">
                     <p class="estado-carga">Cargando progreso...</p>
@@ -348,7 +349,7 @@
                 <div class="titulo-seccion">
                     <p class="subtitulo-seccion">Estado del portafolio</p>
                     <h2>Resumen académico</h2>
-                    <p>Información general obtenida automáticamente a partir de los datos registrados en el Hub.</p>
+                    <p id="resumen-academico-descripcion">Información general obtenida a partir de los datos registrados en el Hub.</p>
                 </div>
                 <div class="resumen-repositorio">
                     <article class="tarjeta-resumen">
@@ -357,11 +358,11 @@
                     </article>
                     <article class="tarjeta-resumen">
                         <span class="numero-resumen" id="total-unidades">0</span>
-                        <p>Unidades con trabajos</p>
+                        <p id="total-unidades-etiqueta">Unidades con trabajos</p>
                     </article>
                     <article class="tarjeta-resumen">
-                        <span class="numero-resumen" id="unidad-actual-resumen">U3</span>
-                        <p>Unidad actual</p>
+                        <span class="numero-resumen" id="resultado-academico-resumen">—</span>
+                        <p id="resultado-academico-etiqueta">Estado académico</p>
                     </article>
                 </div>
             </section>
@@ -480,7 +481,7 @@
                             <p class="subtitulo-seccion">Estado académico</p>
                             <h3>Progreso de las unidades</h3>
                         </div>
-                        <span class="estadisticas-unidad-actual" id="estadistica-unidad-actual">Unidad actual: -</span>
+                        <span class="estadisticas-unidad-actual" id="estadistica-unidad-actual">Estado académico: —</span>
                     </div>
                     <div class="estadisticas-progreso-curso">
                         <div class="estadisticas-progreso-relleno" id="estadisticas-progreso-relleno"></div>
@@ -676,6 +677,12 @@
                             <button class="boton-documento" type="button" data-doc="ROADMAP.md">Ver Markdown</button>
                         </div>
                     </article>
+                    <article class="tarjeta-documento">
+                        <p class="tipo-documento">Cierre académico</p>
+                        <h3>Programación Web · v1.3.0</h3>
+                        <p>Resultado final, evidencias de CinePass, alcance y validación del portafolio.</p>
+                        <button class="boton-documento" type="button" data-doc="CIERRE-ACADEMICO.md">Ver cierre académico</button>
+                    </article>
                 </div>
                 <section class="visor-markdown" id="visor-markdown">
                     <div class="encabezado-visor">
@@ -686,7 +693,7 @@
                         <button id="cerrar-documento" class="cerrar-documento" type="button" hidden>Cerrar</button>
                     </div>
                     <article id="contenido-markdown">
-                        <p class="mensaje-visor">Selecciona README, Historial o Roadmap para visualizarlo aquí.</p>
+                        <p class="mensaje-visor">Selecciona un documento del portafolio para visualizarlo aquí.</p>
                     </article>
                 </section>
             </section>

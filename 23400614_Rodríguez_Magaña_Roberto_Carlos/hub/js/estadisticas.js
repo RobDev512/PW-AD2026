@@ -47,7 +47,8 @@ function renderizarEstadisticasGenerales(datos, eventos) {
     estadisticaAvance.textContent = `${porcentaje}%`;
     estadisticasProgresoRelleno.style.width = `${porcentaje}%`;
     const unidadActual = actuales[0];
-    estadisticaUnidadActual.textContent = unidadActual ? `Unidad actual: U${unidadActual.numero}` : "Sin unidad actual";
+    const cierre = obtenerCierreAcademicoHub(datos);
+    estadisticaUnidadActual.textContent = cierre ? "Materia aprobada" : unidadActual ? `Unidad actual: U${unidadActual.numero}` : "Sin unidad actual";
     estadisticasEstados.innerHTML = `<div class="estadisticas-estado estado-completadas"><strong>${completadas}</strong><span>Completadas</span></div><div class="estadisticas-estado estado-actuales"><strong>${actuales.length}</strong><span>Actual</span></div><div class="estadisticas-estado estado-pendientes"><strong>${pendientes}</strong><span>Pendientes</span></div>`;
 }
 function renderizarTrabajosPorUnidad(datos) {
