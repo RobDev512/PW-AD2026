@@ -32,3 +32,28 @@
 .pw-upd-pie button { min-height:44px; }
 @media (max-width:600px) { .pw-upd-aviso { bottom:calc(52px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion:reduce) { .pw-upd-aviso,.pw-upd-aviso * { transition:none !important; animation:none !important; } }
+
+/* v1.5: actualización dentro de configuración; respuesta manual visible. */
+.pw-herramienta { position:relative; display:grid; place-items:center; width:44px; height:44px; min-width:44px; padding:0; border-radius:10px; border:1px solid var(--borde); background:var(--panel-suave); color:var(--azul-claro); cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+.pw-herramienta:hover:not(:disabled),.pw-herramienta:focus-visible { border-color:var(--azul-claro); background:var(--panel); }
+.pw-herramienta:focus-visible { outline:2px solid var(--azul-claro); outline-offset:2px; }
+.pw-herramienta:disabled { opacity:.55; cursor:default; }
+.pw-herramienta[data-estado="pendiente"]::after { content:""; width:8px; height:8px; position:absolute; top:5px; right:5px; border-radius:50%; background:var(--azul-claro); border:1px solid var(--panel); }
+.pw-herramienta[aria-busy="true"] svg { animation:pw-upd-girar 1s linear infinite; }
+@keyframes pw-upd-girar { to { transform:rotate(360deg); } }
+.pw-upd-respuesta { position:fixed; z-index:5700; bottom:86px; right:16px; padding:12px 16px; width:max-content; max-width:calc(100% - 32px); border:1px solid var(--borde); border-radius:12px; background:var(--panel); color:var(--texto); font-size:.85rem; box-shadow:0 8px 30px #0003; }
+.pw-upd-respuesta[hidden] { display:none !important; }
+/* Las herramientas no cambian el tamaño de la barra de navegación. */
+.pw-upd-config-fila { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:12px; border:1px solid var(--borde); border-radius:12px; background:var(--panel-suave); }
+.pw-upd-config-fila strong { color:var(--azul-claro); font-size:.85rem; overflow-wrap:anywhere; }
+.pw-upd-config-fila p,.pw-upd-config-fila small { font-size:.75rem; color:var(--texto-secundario); overflow-wrap:anywhere; }
+#abrir-personalizacion[data-actualizacion="pendiente"]::after { content:""; position:absolute; top:5px; right:5px; width:9px; height:9px; border-radius:50%; background:var(--azul-claro); border:1px solid var(--panel); pointer-events:none; }
+@media(max-width:650px) {
+    .pw-upd-aviso,.pw-upd-respuesta { bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .pw-upd-aviso { max-height:calc(100% - 108px); }
+}
+@media(prefers-reduced-motion:reduce) { .pw-herramienta,.pw-herramienta svg { animation:none !important; transition:none !important; } }
+
+/* El encabezado usa las dos columnas originales: icono y texto flexible. */
+.pw-upd-config .personalizacion-grupo-titulo { grid-template-columns:38px minmax(0,1fr); }
+.pw-upd-config .personalizacion-grupo-titulo > div { min-width:0; overflow-wrap:break-word; }

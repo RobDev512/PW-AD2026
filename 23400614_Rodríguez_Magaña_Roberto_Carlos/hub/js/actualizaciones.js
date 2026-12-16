@@ -1,7 +1,7 @@
 /* PW Hub · actualizaciones controladas. No modifica preferencias ni datos académicos. */
 (() => {
     "use strict";
-    const VERSION_PAGINA = "1.4.0";
+    const VERSION_PAGINA = "1.5.0";
     const sw = navigator.serviceWorker;
     const $ = id => document.getElementById(`pw-upd-${id}`);
     const ui = { buscar: $("buscar"), estado: $("estado"), aviso: $("aviso"), titulo: $("titulo"), detalle: $("detalle"), aplicar: $("aplicar"), posponer: $("posponer") };
@@ -24,9 +24,28 @@
         if (!extra.consulta) return;
         extra.consulta.textContent = `Última consulta: ${new Date().toLocaleTimeString("es-MX", {hour:"2-digit", minute:"2-digit"})}`;
         extra.consulta.hidden = false;
+        const consultaConfig = $("config-consulta");
+        if (consultaConfig) { consultaConfig.textContent = extra.consulta.textContent; consultaConfig.hidden = false; }
     }
     const observados = new WeakSet();
-    const estado = texto => { ui.estado.textContent = texto; };
+    const respuestaManual = $("respuesta");
+    let temporizadorRespuesta;
+    function feedback(texto) {
+        if (!respuestaManual) return;
+        clearTimeout(temporizadorRespuesta);
+        respuestaManual.textContent = texto;
+        respuestaManual.hidden = false;
+        temporizadorRespuesta = setTimeout(() => { respuestaManual.hidden = true; }, 5000);
+    }
+    const estado = texto => {
+        ui.estado.textContent = texto;
+        const estadoConfig = $("config-estado");
+        if (estadoConfig) estadoConfig.textContent = texto;
+        ui.buscar.title = `Buscar actualizaciones · ${texto}`;
+        ui.buscar.dataset.estado = /Actualización disponible|Recarga pendiente/.test(texto) ? "pendiente" : "";
+        const accesoConfig = document.getElementById("abrir-personalizacion");
+        if (accesoConfig) accesoConfig.dataset.actualizacion = ui.buscar.dataset.estado;
+    };
     const mostrar = (titulo, texto, accion = "Actualizar ahora") => {
         ui.titulo.textContent = titulo;
         ui.detalle.textContent = texto;
@@ -34,6 +53,7 @@
         ui.aplicar.disabled = false;
         ui.posponer.disabled = false;
         ui.aviso.hidden = false;
+        if (respuestaManual) respuestaManual.hidden = true;
     };
     function mensaje(worker, tipo, limite = 1800) {
         return new Promise(resolve => {
@@ -83,6 +103,7 @@
             if (worker.state === "redundant" && !registro.waiting && !solicitado && !recargaPendiente) {
                 falloInstalacion = true;
                 estado("No se pudo preparar la actualización. Puedes reintentar.");
+                if (respuestaManual && !respuestaManual.hidden) feedback(ui.estado.textContent);
                 return;
             }
             revisar();
@@ -118,13 +139,18 @@
             revisar(manual);
             return;
         }
-        if (!navigator.onLine) { if (manual) estado("Sin conexión. Intenta cuando vuelva la red."); return; }
+        if (!navigator.onLine) { if (manual) { estado("Sin conexión. Intenta cuando vuelva la red."); feedback(ui.estado.textContent); } return; }
         if (!manual && Date.now() - ultimaConsulta < 300000) return;
         ultimaConsulta = Date.now(); comprobando = true; falloInstalacion = false; ui.buscar.disabled = true;
-        if (manual) estado("Buscando actualizaciones…");
+        if (manual) { estado("Buscando actualizaciones…"); feedback(ui.estado.textContent); }
+        ui.buscar.setAttribute("aria-busy", "true");
         try { await registro.update(); registrarConsulta(); revisar(manual); }
         catch { estado("No se pudo consultar la actualización. Reintenta más tarde."); }
-        finally { comprobando = false; ui.buscar.disabled = false; }
+        finally {
+            comprobando = false; ui.buscar.disabled = false;
+            ui.buscar.removeAttribute("aria-busy");
+            if (manual && ui.aviso.hidden) feedback(ui.estado.textContent);
+        }
     }
     function mostrarRecarga() {
         actualizarVersiones(versionControlador ? { version: versionControlador } : null);

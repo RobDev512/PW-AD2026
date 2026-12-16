@@ -2,33 +2,43 @@
 
 ## Estado general
 
-**Versión de este paquete: v1.4.0 - Ciclo de actualización del Hub**
+**Versión de este paquete: v1.5.0 - Presentación y exportación · caché v102**
 
-Base publicada de referencia: v1.3.0 (`9c8bdcf`), desplegada correctamente el 15 de diciembre de 2026 (hora local).
+Base publicada anterior: v1.4.0 (`c80d5bb`), desplegada y validada el 15 de diciembre de 2026 (hora local). El paquete definitivo de v1.5.0 ya cuenta con la aceptación local de Beta.4; el estado de publicación de la versión actual describe la distribución prevista y debe verificarse después del push.
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
 El historial completo de la construcción original y de los ajustes incorporados antes de congelar la base estable se conserva en [`CHANGELOG.md`](CHANGELOG.md), dentro de la entrada **v1.0.0**.
 
-Este roadmap muestra la versión estable actual y la evolución técnica futura del Hub. El avance normal de U1 a U5 sigue perteneciendo al contenido académico de Programación Web y no crea nuevas versiones por sí solo.
+Este roadmap muestra la versión estable publicada y la evolución técnica futura del Hub. La materia está concluida; las nuevas versiones mejoran el software que contiene las evidencias existentes. PW Hub permanece exclusivo de Programación Web e independiente del Hub personal del autor.
 
 **Estado académico actualizado (21 de noviembre de 2026):** U1–U4 se muestran como completadas para efectos del portafolio; U5 pasa a ser **unidad actual** por la práctica Node.js/Express de `U5/proyectoBase`. El Proyecto final es **CinePass**, apartado independiente de las unidades, desarrollado por ahora en [un repositorio separado](https://github.com/RobDev512/CinePass). Su prototipo público está en v0.2.0 y conserva la rúbrica de 10 criterios/100 puntos. API REST completa, persistencia y CRUD aún no están terminados; el frontend público no ejecuta Express. Los exámenes se gestionan aparte. Esta actualización académica no cambia la versión de PW Hub (v1.2.2).
 
 **Avance académico (1 de diciembre de 2026):** U5 continúa en curso. La base publicada `4466102` incorpora Filmoteca y Postman; los candidatos locales C1–C4 del Hub registran tres trabajos, 17 recursos, simulaciones independientes de la API real y acceso a Vercel. La consolidación C4 (caché v80) fue publicada en `03aa7f0` y validada por el autor. No cambia la planificación de versiones técnicas posteriores ni se actualiza CinePass. Véase [MANTENIMIENTO-U5.md](MANTENIMIENTO-U5.md).
 
-**Cierre académico (15 de diciembre de 2026):** cinco unidades completadas, 89/100 declarado por el autor y CinePass v1.0.0 terminado. v1.3.0 constituye la versión de cierre; el desarrollo técnico futuro permanece opcional.
+**Cierre académico (15 de diciembre de 2026):** cinco unidades completadas, 89/100 declarado inicialmente por el autor (actualizado a 90/100 el 16 de diciembre tras la publicación en la plataforma académica, según el autor) y CinePass v1.0.0 terminado. v1.3.0 constituye la versión de cierre; el desarrollo técnico futuro permanece opcional.
 
 El proyecto utiliza un versionado simple inspirado en SemVer:
 
 - `v1.0.0`: base estable inicial;
 - `v1.1.0`: primera actualización publicada;
 - `v1.2.0` a `v1.9.0`: actualizaciones previstas de la primera generación estable;
-- `v2.0.0`: siguiente salto mayor del Hub;
+- `v2.0.0`: primera gran meta del Hub;
+- `v2.1.0` a `v3.0.0`: propuestas de segunda generación, opcionales y revisables;
+- `v3.1.0` en adelante: tercera generación abierta, sin versiones comprometidas;
+- `vX.Y.Z-alpha.N`: prueba de desarrollo local, agrupando cambios relacionados en una o dos alphas cuando sea viable;
+- `vX.Y.Z-beta.N`: validación previa al lanzamiento; si hay correcciones se incrementa N;
 - `vX.Y.Z`: el último número queda reservado para correcciones puntuales.
 
 Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. No existe una fecha obligatoria para estas actualizaciones. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
 
+Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas.
+
 ---
+
+# Generación 1 - Construcción y consolidación
+
+**Alcance:** v1.0.0–v2.0.0. Primera gran meta: PW Hub instalable.
 
 # v1.0.0 - Base estable
 
@@ -273,7 +283,7 @@ El objetivo original era que subir una carpeta de proyecto bastara para detectar
 
 # v1.4.0 - Ciclo de actualización del Hub
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -293,7 +303,7 @@ Informar de forma clara cuando exista una versión nueva del propio PW Hub.
 
 ## Validación
 
-C1 (v91), C2 (v92), C3 (v93) y C4 (v94) fueron aprobados localmente por el autor. El paquete definitivo usa v95, con comprobación exacta del identificador de versión en el HTML para impedir que una etiqueta de candidato coincida con la versión final. El estado Publicada corresponde a su distribución en main; el despliegue y la validación pública de v1.4.0 se comprueban por separado. La base anterior verificada es v1.3.0 (`9c8bdcf`). El primer salto desde un navegador con v1.3.0 no dispone del aviso nuevo hasta que cargue la interfaz de v1.4.0; el ciclo controlado se aplica a las versiones que ya cuentan con este motor.
+C1 (v91), C2 (v92), C3 (v93) y C4 (v94) fueron aprobados localmente por el autor. El paquete definitivo usa v95, con comprobación exacta del identificador de versión en el HTML para impedir que una etiqueta de candidato coincida con la versión final. Publicada en `c80d5bb`, despliegue exitoso de GitHub Pages y validación pública confirmada por el autor. La base anterior verificada es v1.3.0 (`9c8bdcf`). El primer salto desde un navegador con v1.3.0 no dispone del aviso nuevo hasta que cargue la interfaz de v1.4.0; el ciclo controlado se aplica a las versiones que ya cuentan con este motor.
 
 ## Resultado esperado
 
@@ -303,21 +313,37 @@ Las mejoras publicadas podrán llegar al navegador sin depender de que el usuari
 
 # v1.5.0 - Presentación y exportación
 
-**Estado:** Planeada
+**Estado:** Publicada · actual
 
 ## Objetivo
 
 Preparar PW Hub para exposiciones, revisiones académicas e impresión sin crear una segunda versión del sitio.
 
-## Planeado
+## En desarrollo
 
-- [ ] añadir un modo presentación que oculte controles secundarios;
-- [ ] priorizar hero, progreso, resumen y trabajos destacados;
-- [ ] simplificar temporalmente la navegación durante una exposición;
-- [ ] restaurar la vista normal al salir del modo presentación;
-- [ ] crear estilos `@media print` específicos;
-- [ ] incluir identidad, unidades, trabajos y estadísticas en impresión;
-- [ ] conservar enlaces útiles al exportar a PDF desde el navegador.
+- [x] organización por generaciones y propuestas posteriores a v2.0.0 (alpha.1, validada por el autor);
+- [x] flechas de continuidad entre generaciones;
+- [x] modo presentación, navegación simplificada y exportación mediante impresión del navegador (alpha.2);
+- [x] alpha.2 validada de forma funcional por el autor, con observaciones sobre diseño, controles y PDF;
+- [x] beta.1: escenas animadas, controles de iconos, impresión editorial y título de exportación;
+- [x] beta.1 aceptada con observaciones sobre navegación y apariencia del PDF;
+- [x] beta.2: acceso flotante de presentación, actualizaciones en Configuración e impresión con la apariencia activa;
+- [x] beta.2 aceptada con observaciones sobre el encabezado de Configuración y el recorrido de actividades;
+- [x] beta.3: encabezado corregido y diapositivas individuales para cada trabajo con índice navegable;
+- [x] beta.3 aceptada con observaciones sobre la barra inferior y vistas previas;
+- [x] beta.4: barra inferior anclada, desplazamiento central y vistas previas de evidencias originales;
+- [x] beta.4 aprobada localmente por el autor (16 de diciembre de 2026);
+- [x] paquete definitivo v1.5.0, caché v102, preparado para publicación; el despliegue y la prueba pública se verifican después del push.
+
+## Implementado
+
+- [x] añadir un modo presentación que oculte controles secundarios;
+- [x] priorizar hero, progreso, resumen y trabajos destacados;
+- [x] simplificar temporalmente la navegación durante una exposición;
+- [x] restaurar la vista normal al salir del modo presentación;
+- [x] crear estilos `@media print` específicos;
+- [x] incluir identidad, unidades, trabajos y estadísticas en impresión;
+- [x] conservar enlaces útiles al exportar a PDF desde el navegador.
 
 ## Resultado esperado
 
@@ -439,3 +465,228 @@ Convertir opcionalmente la base web y offline existente en una PWA instalable, t
 ## Resultado esperado
 
 PW Hub podrá instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional.
+
+---
+
+# Generación 2 - Perfeccionamiento y preservación digital
+
+**Alcance:** v2.1.0–v3.0.0. Propuestas aprobadas para el roadmap, no compromisos de desarrollo. La meta v3.0.0 depende de que exista utilidad real. La internacionalización queda como idea opcional sin versión asignada.
+
+---
+
+# v2.1.0 - Exploración inteligente
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Facilitar la consulta de los trabajos existentes sin añadir nuevas actividades académicas.
+
+## Planeado
+
+- [ ] detectar puntos de entrada de proyectos existentes y agrupar recursos relacionados;
+- [ ] clasificar recursos por tecnología y tipo de actividad;
+- [ ] incorporar metadatos opcionales mediante hub.json sin sustituir el catálogo editorial;
+- [ ] ampliar los favoritos locales existentes y los filtros;
+
+## Resultado esperado
+
+Una colección académica más fácil de recorrer, sin modificar las evidencias originales.
+
+---
+
+# v2.2.0 - Perfiles de apariencia
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Ampliar la configuración portátil de v1.8.0 para gestionar varias configuraciones visuales.
+
+## Planeado
+
+- [ ] crear, duplicar, renombrar y eliminar perfiles locales;
+- [ ] conservar materiales, colores, movimiento y contenido visible por perfil;
+- [ ] importar y exportar perfiles validados;
+- [ ] mantener un perfil predeterminado recuperable;
+
+## Resultado esperado
+
+Cambiar de apariencia sin reconstruir manualmente las preferencias ni requerir cuentas.
+
+---
+
+# v2.3.0 - Centro de notificaciones
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Reunir los avisos técnicos existentes en una interfaz consultable.
+
+## Planeado
+
+- [ ] centralizar avisos de actualización, sincronización, diagnóstico y almacenamiento;
+- [ ] guardar un historial local acotado con estado leído/no leído;
+- [ ] permitir controlar y limpiar los avisos;
+- [ ] evitar avisos académicos artificiales y duplicados;
+
+## Resultado esperado
+
+Consultar avisos relevantes sin interrumpir el uso normal del Hub.
+
+---
+
+# v2.4.0 - Gestión de almacenamiento
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Complementar la PWA de v2.0.0 con control selectivo de recursos offline.
+
+## Planeado
+
+- [ ] inventariar cachés propias y estimar tamaños por categoría;
+- [ ] permitir preparar unidades para consulta offline y comprobar su disponibilidad;
+- [ ] liberar recursos no esenciales de forma selectiva;
+- [ ] proteger el shell y las preferencias; reparar recursos faltantes cuando haya red;
+
+## Resultado esperado
+
+Administrar el espacio local sin perder la interfaz esencial ni las preferencias.
+
+---
+
+# v2.5.0 - Analítica académica avanzada
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Profundizar en la colección académica cerrada y la evolución del software.
+
+## Planeado
+
+- [ ] analizar lenguajes, extensiones, tamaños y distribución de evidencias;
+- [ ] mostrar estadísticas académicas sin alterar los datos de cierre;
+- [ ] incorporar un visor de evolución con capturas históricas disponibles;
+- [ ] distinguir estadísticas del repositorio de datos académicos; no rastrear visitantes;
+
+## Resultado esperado
+
+Comprender mejor los trabajos y la evolución histórica de PW Hub.
+
+---
+
+# v2.6.0 - Explorador de código
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
+
+## Planeado
+
+- [ ] incorporar resaltado de sintaxis y números de línea;
+- [ ] permitir buscar y copiar fragmentos, ajustar fuente y tamaño;
+- [ ] navegar mediante árbol de archivos y pestañas;
+- [ ] comparar versiones disponibles en GitHub cuando sea posible;
+- [ ] mantener el código académico original sin cambios;
+
+## Resultado esperado
+
+Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
+
+---
+
+# v2.7.0 - Laboratorio de apariencia
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Ampliar las opciones de personalización visual existentes.
+
+## Planeado
+
+- [ ] editar paletas, materiales, fondos y geometría dentro de límites seguros;
+- [ ] ajustar tipografía, densidad, tarjetas y movimiento;
+- [ ] previsualizar y cancelar cambios antes de aplicarlos;
+- [ ] validar contraste, movimiento reducido y rendimiento móvil;
+
+## Resultado esperado
+
+Mayor libertad visual sin comprometer legibilidad ni estabilidad.
+
+---
+
+# v2.8.0 - Galería y búsqueda avanzada
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Facilitar la exploración visual y textual de las evidencias originales.
+
+## Planeado
+
+- [ ] reunir imágenes, diseños, capturas y presentaciones en una galería;
+- [ ] indexar contenido compatible de HTML, CSS, JavaScript, Markdown, TXT y JSON;
+- [ ] buscar texto extraíble de PDF cuando sea viable;
+- [ ] combinar filtros y distinguir archivos no indexables;
+
+## Resultado esperado
+
+Localizar evidencias por su contenido y apariencia sin alterar los archivos.
+
+---
+
+# v2.9.0 - Integridad y rendimiento
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Consolidar la estabilidad y longevidad antes de la siguiente versión mayor.
+
+## Planeado
+
+- [ ] medir y optimizar JavaScript, CSS, imágenes, animaciones y caché;
+- [ ] revisar enlaces, accesibilidad y dependencias externas;
+- [ ] verificar evidencias mediante hashes de referencia de la colección académica;
+- [ ] preservar el contenido y comparar mediciones antes y después;
+
+## Resultado esperado
+
+Una base más eficiente y verificable, preparada para conservarse a largo plazo.
+
+---
+
+# v3.0.0 - Preservación digital
+
+**Estado:** Visión futura · propuesta
+
+## Objetivo
+
+Culminar la segunda generación con un archivo académico digital autónomo y duradero.
+
+## Planeado
+
+- [ ] exportar una copia navegable con recursos locales compatibles;
+- [ ] incorporar un modo archivo histórico de la materia concluida;
+- [ ] generar un manifiesto de integridad y verificar los archivos respaldados;
+- [ ] permitir respaldar y recuperar documentación y configuración seleccionada;
+- [ ] reducir la dependencia de GitHub y otros servicios para consultar la copia;
+- [ ] documentar límites de funcionamiento de servicios externos y la restauración;
+
+## Resultado esperado
+
+Conservar el portafolio de Programación Web sin convertirlo en un Hub multipropósito. Los servicios externos no se vuelven autónomos por la exportación.
+
+---
+
+# Generación 3 - Mantenimiento y evolución eventual
+
+**Alcance:** v3.1.0 en adelante. Generación abierta, sin versiones ni funcionalidades comprometidas. Solo se incorporarán mejoras justificadas por necesidades reales. No se añaden otros portafolios ni proyectos de otras materias.

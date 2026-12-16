@@ -299,6 +299,7 @@
 
     function registrarAtajos() {
         document.addEventListener("keydown", (evento) => {
+            if (document.getElementById("pw-presentacion")?.open) return;
             if ((evento.ctrlKey || evento.metaKey) && evento.key.toLowerCase() === "k") {
                 evento.preventDefault();
                 evento.stopPropagation();
@@ -806,11 +807,11 @@
         const version = (titulo.match(/v\d+\.\d+\.\d+/i) || [titulo])[0];
         actualizarURL({
             hash: "roadmap",
-            parametros: { "roadmap-item": version }
+            parametros: { "roadmap-item": version, "roadmap-filtro": null }
         }, true);
         navegar("roadmap");
         window.setTimeout(() => aplicarEstadoDesdeURL(), 120);
-        window.setTimeout(() => resaltarCoincidencia("#roadmap-contenedor article, #roadmap-contenedor [class*='roadmap']", version), 600);
+
     }
 
     async function abrirDocumento(archivo, seccion = "") {
@@ -859,7 +860,7 @@
 
             const roadmapFiltro = evento.target.closest("[data-roadmap-filtro]");
             if (roadmapFiltro && !restaurando) {
-                programarURL("roadmap-filtro", roadmapFiltro.dataset.roadmapFiltro);
+                actualizarURL({ parametros: { "roadmap-item": null, "roadmap-filtro": roadmapFiltro.dataset.roadmapFiltro } }, false);
                 return;
             }
 
@@ -925,7 +926,7 @@
             aplicarBoton("[data-historial-unidad]", "historialUnidad", url.searchParams.get("historial-unidad"));
             aplicarBoton("[data-historial-vista]", "historialVista", url.searchParams.get("historial-vista"));
 
-            aplicarBoton("[data-roadmap-filtro]", "roadmapFiltro", url.searchParams.get("roadmap-filtro"));
+            aplicarBoton("[data-roadmap-filtro]", "roadmapFiltro", url.searchParams.get("roadmap-filtro") || "todos");
             aplicarBoton("[data-roadmap-vista]", "roadmapVista", url.searchParams.get("roadmap-vista"));
         } finally {
             restaurando = false;
@@ -959,8 +960,16 @@
         const item = url.searchParams.get("roadmap-item");
         if (!item || window.location.hash !== "#roadmap") return;
 
-        window.setTimeout(() => {
-            resaltarCoincidencia("#roadmap-contenedor article, #roadmap-contenedor [class*='roadmap']", item);
+        window.setTimeout(async () => {
+            const vigente = () => window.location.hash === "#roadmap" && new URL(window.location.href).searchParams.get("roadmap-item") === item;
+            if (!vigente()) return;
+            try {
+                const nodo = await window.PWHubRoadmap?.abrirVersion(item);
+                if (!vigente() || !nodo) return;
+                const filtro = document.querySelector("[data-roadmap-filtro].activo")?.dataset.roadmapFiltro;
+                if (filtro) actualizarURL({ parametros: { "roadmap-filtro": filtro } }, false);
+                resaltarElemento(nodo.querySelector(".roadmap-nodo-principal") || nodo);
+            } catch (error) { console.warn("PW Hub: no fue posible abrir la versión del roadmap", error); }
         }, 420);
     }
 

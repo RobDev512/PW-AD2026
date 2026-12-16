@@ -4,9 +4,11 @@ PW Hub es el portafolio académico de **Programación Web** de Roberto Carlos Ro
 
 ## Estado actual
 
-**Versión de este paquete: v1.4.0 - Ciclo de actualización del Hub · caché v95**
+**Versión de este paquete: v1.5.0 - Presentación y exportación · caché v102**
 
-Base publicada de referencia: v1.3.0, `9c8bdcf`, con despliegue exitoso y validación pública del autor. C1–C4 de v1.4.0 fueron aprobados localmente. El paquete definitivo retira las etiquetas de candidato y renueva la caché a v95; su despliegue se comprueba en GitHub Actions y en el sitio público después del push.
+Base publicada de referencia: v1.4.0 (`c80d5bb`), caché v95, con despliegue exitoso y validación pública del autor. Beta.4 fue aprobada localmente por el autor el 16 de diciembre de 2026. Este paquete definitivo está preparado para publicación; el despliegue y la validación pública se verifican después del push.
+
+El modo presentación ofrece 28 diapositivas (resumen, destacados, índice y una por cada uno de los 25 trabajos registrados), con acceso directo desde el índice, mediante iconos, flechas del teclado y pantalla completa cuando el navegador la permite. Las diapositivas individuales muestran vistas HTML estáticas aisladas, fragmentos de Markdown/JavaScript y miniaturas de documentos originales; solo se carga la actividad visible. La barra inferior permanece fija y solo el contenido central se desplaza cuando es necesario. Respeta la preferencia de movimiento del Hub y del sistema. El control de impresión conserva un resumen de dos páginas independiente de las diapositivas individuales y usa estilos A4 con el fondo, colores y acento de la apariencia activa (los efectos dinámicos se representan de forma estática), conserva los enlaces públicos y establece temporalmente un título descriptivo para sugerir el nombre del PDF. El diálogo del navegador controla finalmente el nombre, tamaño de papel y guardado. El acceso a presentación flota sobre Configuración (y sobre Buscar en móvil). Buscar actualizaciones se ubica en Configuración con su estado y última consulta; se conserva el aviso de actualización global. Para preservar los fondos en PDF puede ser necesario activar Gráficos de fondo en el diálogo de impresión. El roadmap distingue tres generaciones: la segunda es opcional y la tercera no tiene versiones comprometidas.
 
 La etapa de construcción inicial ya terminó. El proyecto dejó de organizar su evolución futura mediante fases y ahora utiliza un esquema de **actualizaciones versionadas**.
 
@@ -41,7 +43,7 @@ Ya no funciona como registro de fases históricas.
 
 # Estado académico
 
-La materia está **finalizada y aprobada** (diciembre de 2026). U1–U5 completadas, `unidadActual: null`, 25 trabajos editoriales y 89 archivos de unidad. El avance académico de 100 % se calcula a partir de las cinco unidades; la calificación 89/100 es un dato independiente declarado por el autor. U4 registra A1–A4 y dos ejercicios de examen; `U4. Ejemplos.js` permanece como complemento. U5 conserva Express, API REST, Postman y Filmoteca.
+La materia está **finalizada y aprobada** (diciembre de 2026). U1–U5 completadas, `unidadActual: null`, 25 trabajos editoriales y 89 archivos de unidad. El avance académico de 100 % se calcula a partir de las cinco unidades; la calificación 90/100 es un dato independiente publicado en la plataforma académica según lo informado por el autor el 16 de diciembre (el dato inicial era 89/100). U4 registra A1–A4 y dos ejercicios de examen; `U4. Ejemplos.js` permanece como complemento. U5 conserva Express, API REST, Postman y Filmoteca.
 
 **CinePass v1.0.0 — Estreno oficial:** terminado, entregado y presentado. Se integra en `#proyecto-final`, separado de U5. El código permanece en su repositorio original. Las evidencias se consultan desde el Hub; la rúbrica mantiene 10 criterios y 100 puntos máximos, sin atribuir una nota individual al proyecto. La sincronización y el inventario académico excluyen el subárbol `U5/CinePass/`, incluso si contiene archivos versionados. El [registro de cierre](CIERRE-ACADEMICO.md) detalla arquitectura, documentos, video y validación.
 
@@ -234,7 +236,7 @@ Los estados reconocidos son:
 - Planeada;
 - Visión futura.
 
-El roadmap conserva las versiones v1.0.0–v1.2.2 como antecedentes. v1.3.0 se dedica al cierre académico; las propuestas originalmente asignadas a Proyectos inteligentes y GitHub se conservan como mejoras futuras sin versión comprometida. v1.4.0–v2.0.0 mantienen sus objetivos anteriores.
+El roadmap conserva las versiones v1.0.0–v1.2.2 como antecedentes. v1.3.0 se dedica al cierre académico; las propuestas originalmente asignadas a Proyectos inteligentes y GitHub se conservan como mejoras futuras sin versión comprometida. v1.4.0–v2.0.0 mantienen sus objetivos anteriores. El roadmap organiza 24 versiones enumeradas en las primeras dos generaciones; la tercera permanece abierta. Las propuestas de segunda generación son opcionales y revisables.
 
 ---
 
@@ -249,6 +251,7 @@ v1.1.1  Corrección puntual de v1.1.0
 v1.2.2  Hotfix móvil sobre v1.2.1
 v1.3.0  Cierre académico e integración definitiva
 v1.4.0  Ciclo de actualización controlada
+v1.5.0  Presentación y exportación
 v1.9.0  Última actualización menor de la serie v1
 v2.0.0  Siguiente salto mayor
 ```

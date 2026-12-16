@@ -4,7 +4,7 @@
 
 ## Resultado del semestre
 
-Materia finalizada y aprobada. Calificación final de la materia: **89/100**, declarada por el autor. No es una calificación de CinePass ni una certificación institucional. El avance de 100 % corresponde al estado completado de las cinco unidades y no se calcula a partir de la nota.
+Materia finalizada y aprobada. Calificación final de la materia: **90/100**, publicada en la plataforma académica según lo informado por el autor el 16 de diciembre de 2026. El registro inicial del 15 de diciembre era de 89/100, antes de la publicación de la calificación. No es una calificación de CinePass ni una certificación institucional. El avance de 100 % corresponde al estado completado de las cinco unidades y no se calcula a partir de la nota.
 
 | Unidad | Trabajos editoriales | Archivos de unidad | Estado |
 | --- | ---: | ---: | --- |

@@ -1,5 +1,16 @@
 # Changelog de PW Hub
 
+## v1.5.0 - Presentación y exportación (paquete definitivo, 2026-12-16)
+
+- Alpha.1 (v96): tres generaciones del roadmap, 24 versiones enumeradas y apertura desde búsqueda. Aprobada por el autor.
+- Alpha.2 (v97): conectores SVG, presentación y exportación mediante impresión. El autor validó la funcionalidad y solicitó refinamientos visuales.
+- Beta.1 (v98): tres escenas, transiciones, navegación con iconos, teclado y pantalla completa opcional; acceso compacto a presentación y actualizaciones, respuesta visible a consultas manuales; impresión editorial con enlaces públicos y título específico. El autor validó la funcionalidad y solicitó recuperar el espacio de navegación y heredar la apariencia en PDF.
+- Beta.2 (v99): acceso flotante redondo de presentación, actualización dentro de Configuración, aviso y estado visibles; exportación con fondo y paleta activos, paginación A4. El autor aceptó el diseño y solicitó corregir el encabezado de Configuración y separar cada actividad en su propia diapositiva.
+- Beta.3 (v100): encabezado de Actualizaciones alineado con su icono, índice navegable y 25 diapositivas de actividades adicionales (28 en total); se conserva el PDF temático compacto. Aceptada por el autor con observaciones sobre el desplazamiento y las vistas previas.
+- Beta.4 (v101): navegación inferior anclada, desplazamiento central único, vistas previas originales bajo demanda y actualización de la nota a 90/100 según publicación académica reportada el 16 de diciembre. Aprobada localmente por el autor el 16 de diciembre de 2026.
+- Paquete definitivo (v102): conserva la funcionalidad aprobada en Beta.4; consolida los identificadores de versión, el roadmap, los README y el historial. La publicación y validación pública se verifican después del push.
+- Sin modificaciones de evidencias originales ni CinePass; solo se rectifica el dato de calificación. Base pública anterior v1.4.0 (`c80d5bb`).
+
 ## v1.4.0 - Ciclo de actualización del Hub (2026-12-15)
 
 - C1 (v91): motor de actualizaciones, aviso, búsqueda manual y activación controlada; shell separado por versión.

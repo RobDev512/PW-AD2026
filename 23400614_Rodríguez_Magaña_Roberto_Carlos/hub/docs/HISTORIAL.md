@@ -1640,7 +1640,7 @@ El proyecto final del Equipo 5 quedó integrado en main y cuenta con Release ofi
 **Precisión:** Día de registro (no fecha exacta de calificación)
 **Fuente:** Resultado declarado por el autor y catálogo académico
 
-Materia aprobada con 89/100. Las cinco unidades están completadas. Se consolidan la Actividad 4 de JavaScript y los dos ejercicios de examen de U4, previamente publicados. El inventario editorial alcanza 25 trabajos y 89 archivos de unidad. La calificación de la materia no se atribuye a CinePass.
+Materia aprobada; se registró inicialmente 89/100. La calificación publicada posteriormente fue 90/100, según el autor (16 de diciembre de 2026). Las cinco unidades están completadas. Se consolidan la Actividad 4 de JavaScript y los dos ejercicios de examen de U4, previamente publicados. El inventario editorial alcanza 25 trabajos y 89 archivos de unidad. La calificación de la materia no se atribuye a CinePass.
 
 ---
 
@@ -1693,3 +1693,43 @@ El paquete definitivo del cierre académico se publicó con caché v90. Se confi
 **Fuente:** Candidatos v1.4.0 C1–C4 y aprobaciones del autor
 
 Se incorporó el motor de actualización y su aviso, la comparación de versiones y la protección de otras pestañas. Se reforzó la preparación y migración de cachés y el funcionamiento sin conexión. El autor aprobó C1, la transición de C1 a C2 y las pruebas de C3; los registros HTTP muestran la carga de sus recursos. C4 (v94) documentó el ciclo y fue aprobado localmente por el autor. El paquete definitivo usa v95; el despliegue público se comprueba después del push. No se añaden trabajos ni se altera el cierre académico.
+
+
+---
+
+### Publicación de PW Hub v1.4.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-15
+**Precisión:** Día (hora local del despliegue)
+**Fuente:** GitHub (`c80d5bb`), Actions 49725119850 y validación del autor
+
+Se publicó el ciclo de actualización controlada con caché v95. El autor confirmó el funcionamiento público y la integridad del repositorio; se mantuvieron fuera de la publicación los materiales originales no seleccionados.
+
+---
+
+### Actualización de la calificación final de Programación Web
+
+**Tipo:** Académico
+**Estado:** Completado
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día de comunicación por el autor
+**Fuente:** Calificación publicada en la plataforma académica según lo informado por el autor
+
+Se rectifica la calificación inicial de 89/100 a 90/100 en el catálogo y la documentación. No cambia el progreso de las cinco unidades ni el inventario de evidencias.
+
+---
+
+### Validación local de PW Hub v1.5.0
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día de aprobación local
+**Fuente:** Alphas 1–2, betas 1–4 y aceptación del autor
+
+El autor aprobó Beta.4 (caché v101) tras probar el roadmap por generaciones, la presentación de 28 diapositivas, las vistas previas de evidencias, los controles flotantes y la exportación PDF con apariencia activa. Se conserva el inventario académico y se corrige la calificación a 90/100 según lo informado por el autor. El paquete definitivo conserva estas funcionalidades y utiliza caché v102; la publicación y validación pública se verifican después del push.

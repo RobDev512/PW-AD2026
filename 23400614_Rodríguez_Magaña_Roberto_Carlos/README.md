@@ -17,7 +17,7 @@ Este directorio reúne las actividades, ejercicios y proyectos realizados durant
 
 ## Estado de la materia
 
-**Materia finalizada y aprobada · diciembre de 2026 · 89/100**. Calificación final declarada por el autor, no calificación de CinePass ni certificación institucional.
+**Materia finalizada y aprobada · diciembre de 2026 · 90/100**. Calificación final publicada en la plataforma académica según lo informado por el autor el 16 de diciembre de 2026, no calificación de CinePass ni certificación institucional.
 
 | Unidad | Tema | Trabajos | Archivos | Estado |
 | --- | --- | ---: | ---: | --- |
@@ -34,9 +34,9 @@ El catálogo editorial de U4 incluye cuatro actividades y dos ejercicios de exam
 
 ## Estado de PW Hub
 
-**Versión de este paquete: v1.4.0 - Ciclo de actualización del Hub · caché v95**.
+**Versión de este paquete: v1.5.0 - Presentación y exportación · caché v102**.
 
-La versión v1.3.0 (`9c8bdcf`) consolidó el cierre académico y CinePass v1.0.0 y fue publicada y validada. v1.4.0 añade el ciclo de actualización controlada sin alterar los contenidos académicos, laboratorios, visores, búsqueda ni preferencias. Los candidatos C1–C4 fueron aprobados localmente por el autor. Este paquete definitivo está preparado para distribuirse en main; el despliegue de v1.4.0 se verifica mediante GitHub Actions y una prueba del sitio público.
+La versión v1.3.0 (`9c8bdcf`) consolidó el cierre académico y CinePass v1.0.0. v1.4.0 (`c80d5bb`, caché v95) incorporó el ciclo de actualización controlada; ambas versiones fueron publicadas y validadas. v1.5.0 incorpora el roadmap por generaciones, el modo presentación de 28 diapositivas con evidencias originales, la exportación PDF temática y los accesos refinados. Beta.4 fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo está preparado para distribuirse en main; su publicación y validación pública se comprueban después del push.
 
 Consulta el [registro de cierre académico](hub/docs/CIERRE-ACADEMICO.md) y el [roadmap técnico](hub/docs/ROADMAP.md) para los alcances, decisiones y mejoras futuras.
 
@@ -138,7 +138,8 @@ El Hub incluye arquitectura y notas de publicación renderizadas, PDF y PowerPoi
 - materiales visuales configurables;
 - navegación responsive;
 - respaldo offline mediante Service Worker;
-- ciclo de actualización controlada del Hub (v1.4.0): aviso de nueva versión, búsqueda manual, activación a elección del usuario y conservación de recursos académicos compatibles.
+- ciclo de actualización controlada del Hub (v1.4.0): aviso de nueva versión, búsqueda manual, activación a elección del usuario y conservación de recursos académicos compatibles;
+- presentación de 28 diapositivas con índice, vistas previas originales y controles animados; exportación PDF con la apariencia activa; roadmap por tres generaciones (v1.5.0).
 
 ---
 

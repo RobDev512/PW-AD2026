@@ -38,22 +38,23 @@
         <link rel="stylesheet" href="css/trabajos.css">
         <link rel="stylesheet" href="css/proyectos.css?v=1.3.0">
         <link rel="stylesheet" href="css/historial.css">
-        <link rel="stylesheet" href="css/roadmap.css">
+        <link rel="stylesheet" href="css/roadmap.css?v=1.5.0">
         <link rel="stylesheet" href="css/personalizacion.css">
         <link rel="stylesheet" href="css/combobox.css">
         <link rel="stylesheet" href="css/offline.css">
-        <link rel="stylesheet" href="css/actualizaciones.css?v=1.4.0">
+        <link rel="stylesheet" href="css/actualizaciones.css?v=1.5.0">
         <link rel="stylesheet" href="css/refinamiento-final.css">
         <link rel="stylesheet" href="css/apariencia-avanzada.css?v=19">
         <link rel="stylesheet" href="css/vistas-internas.css?v=1.1.1">
         <link rel="stylesheet" href="css/busqueda-global.css?v=1.2.0">
         <link rel="stylesheet" href="css/parche-franja-visual.css?v=1.2.0">
         <link rel="stylesheet" href="css/microinteracciones.css?v=1.2.0">
+        <link rel="stylesheet" href="css/presentacion.css?v=1.5.0">
         <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
         <script src="js/combobox.js" defer></script>
         <script src="js/offline.js" defer></script>
-        <script src="js/actualizaciones.js?v=1.4.0" defer></script>
-        <script src="js/sincronizacion.js?v=1.4.0" defer></script>
+        <script src="js/actualizaciones.js?v=1.5.0" defer></script>
+        <script src="js/sincronizacion.js?v=1.5.0" defer></script>
         <script src="js/hub.js?v=1.1.1" defer></script>
         <script src="js/navegacion.js?v=1.3.0" defer></script>
         <script src="js/actividad.js" defer></script>
@@ -61,10 +62,11 @@
         <script src="js/trabajos.js" defer></script>
         <script src="js/proyectos.js?v=1.3.0" defer></script>
         <script src="js/historial.js" defer></script>
-        <script src="js/roadmap.js" defer></script>
+        <script src="js/roadmap.js?v=1.5.0" defer></script>
         <script src="js/personalizacion.js?v=1.1.1" defer></script>
         <script src="js/vistas-internas.js?v=1.3.0" defer></script>
-        <script src="js/busqueda-global.js?v=1.3.0" defer></script>
+        <script src="js/busqueda-global.js?v=1.5.0" defer></script>
+        <script src="js/presentacion.js?v=1.5.0" defer></script>
     </head>
     <body id="inicio">
         <header class="encabezado-principal encabezado-con-hero">
@@ -335,6 +337,8 @@
                 aria-hidden="true"
             ></span>
         </button>
+
+        <button type="button" class="nav-configuracion configuracion-flotante pw-presentacion-flotante" id="pw-presentacion-flotante" data-pw-presentar aria-haspopup="dialog" aria-controls="pw-presentacion" aria-label="Modo presentación" title="Modo presentación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5m-5 0h10m-7-13 5 3-5 3z"/></svg></button>
 
         <main>
             <section class="seccion-progreso" id="progreso">
@@ -711,6 +715,16 @@
                 <button type="button" class="personalizacion-cerrar" id="cerrar-personalizacion" aria-label="Cerrar personalización" title="Cerrar">×</button>
             </div>
             <div class="personalizacion-contenido">
+                <section class="personalizacion-grupo pw-upd-config" aria-labelledby="pw-upd-config-titulo">
+                    <div class="personalizacion-grupo-titulo">
+                        <span class="personalizacion-icono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></span>
+                        <div><h3 id="pw-upd-config-titulo">Actualizaciones del Hub</h3><p>Consulta e instala nuevas versiones cuando lo decidas.</p></div>
+                    </div>
+                    <div class="pw-upd-config-fila">
+                        <div><strong>v1.5.0</strong><p id="pw-upd-config-estado" role="status" aria-live="polite">Preparando el modo offline…</p><small id="pw-upd-config-consulta" hidden></small></div>
+                        <button type="button" class="pw-herramienta" id="pw-upd-buscar" disabled aria-controls="pw-upd-aviso" aria-label="Buscar actualizaciones" title="Buscar actualizaciones"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></button>
+                    </div>
+                </section>
                 <section class="personalizacion-grupo">
                     <div class="personalizacion-grupo-titulo">
                         <span class="personalizacion-icono" data-icono-config="sparkles" aria-hidden="true"></span>
@@ -897,12 +911,53 @@
             </p>
             <p class="nota-portafolio">Portafolio académico de Programación Web. Este sitio funciona como índice y registro de los trabajos realizados durante el curso.</p>
             <div class="pw-upd-pie" id="pw-upd-pie">
-                <span>PW Hub <strong id="pw-upd-version">v1.4.0</strong></span>
-                <button type="button" id="pw-upd-buscar" disabled>Buscar actualizaciones</button>
+                <span>PW Hub <strong id="pw-upd-version">v1.5.0</strong></span>
                 <span id="pw-upd-estado" class="pw-upd-estado" role="status" aria-live="polite">Preparando el modo offline…</span>
                 <span id="pw-upd-consulta" class="pw-upd-consulta" hidden></span>
             </div>
         </footer>
+        <div id="pw-upd-respuesta" class="pw-upd-respuesta" role="status" aria-live="polite" hidden></div>
+        <dialog id="pw-presentacion" class="pw-presentacion" aria-labelledby="pw-presentacion-titulo">
+            <div class="pw-pres-barra">
+                <div class="pw-pres-marca"><img src="assets/branding/isotipo-pwhub.png" alt="" width="32" height="32"><strong>Modo presentación</strong></div>
+                <div class="pw-pres-nav" role="group" aria-label="Escenas de presentación">
+                    <button type="button" data-pw-pres-ir="pw-pres-portada" aria-pressed="true" aria-label="Resumen" title="Resumen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15v2m5-7v7m5-10v10"/></svg></button>
+                    <button type="button" data-pw-pres-ir="pw-pres-destacados" aria-pressed="false" aria-label="Destacados" title="Destacados"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></button>
+                    <button type="button" data-pw-pres-ir="pw-pres-unidades" aria-pressed="false" aria-label="Índice de actividades" title="Índice de actividades"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16m3-12h6m-6 4h6m-6 4h4"/></svg></button>
+                </div>
+                <div class="pw-pres-acciones">
+                    <button type="button" id="pw-pres-pantalla" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+                    <button type="button" id="pw-pres-imprimir" disabled aria-label="Exportar portafolio a PDF / imprimir" title="Exportar portafolio a PDF / imprimir"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"/></svg></button>
+                    <button type="button" id="pw-pres-salir" autofocus aria-label="Salir de presentación" title="Salir de presentación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+                </div>
+            </div>
+            <div class="pw-pres-avance" aria-hidden="true"><span id="pw-pres-avance-barra"></span></div>
+            <div id="pw-pres-contenido" class="pw-pres-contenido">
+                <header class="pw-pres-portada" id="pw-pres-portada">
+                    <div class="pw-pres-identidad"><img src="assets/branding/favicon-192.png" alt="" width="54" height="54"><p class="pw-pres-kicker">PW Hub · Portafolio académico</p><span class="pw-pres-edicion">2026 · Cierre académico</span></div>
+                    <h1 id="pw-presentacion-titulo">Programación <span>Web</span></h1>
+                    <p>Roberto Carlos Rodríguez Magaña · 23400614</p>
+                    <p class="pw-pres-secundario">Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Tepic</p>
+                    <p id="pw-pres-estado" role="status" aria-live="polite">Preparando el resumen académico…</p>
+                    <div class="pw-pres-metricas" id="pw-pres-metricas"></div>
+                    <div id="pw-pres-distribucion" class="pw-pres-distribucion"></div>
+                </header>
+                <section class="pw-pres-seccion" id="pw-pres-destacados" aria-labelledby="pw-pres-titulo-destacados">
+                    <p class="pw-pres-kicker">Proyectos y prácticas</p><h2 id="pw-pres-titulo-destacados">Trabajos destacados</h2>
+                    <div class="pw-pres-destacados" id="pw-pres-tarjetas"></div>
+                </section>
+                <section class="pw-pres-seccion" id="pw-pres-unidades" aria-labelledby="pw-pres-titulo-unidades">
+                    <p class="pw-pres-kicker">Recorrido académico</p><h2 id="pw-pres-titulo-unidades">Unidades y trabajos</h2>
+                    <div id="pw-pres-lista"></div>
+                </section>
+                <p class="pw-pres-nota">Calificación publicada en la plataforma académica, según lo informado por el autor. Las evidencias pertenecen a Programación Web. Los servicios externos requieren conexión.</p>
+            </div>
+            <div class="pw-pres-paginador" role="group" aria-label="Cambiar escena">
+                <button type="button" id="pw-pres-anterior" aria-label="Escena anterior" title="Escena anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+                <div><strong id="pw-pres-numero" aria-live="polite">01 / 03</strong><span id="pw-pres-escena">Resumen académico</span></div>
+                <button type="button" id="pw-pres-siguiente" aria-label="Escena siguiente" title="Escena siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            </div>
+        </dialog>
         <aside class="pw-upd-aviso" id="pw-upd-aviso" aria-labelledby="pw-upd-titulo" hidden>
             <div class="pw-upd-cabecera">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.4 6M20 5v6h-6"/><path d="M12 8v4l3 2"/></svg>

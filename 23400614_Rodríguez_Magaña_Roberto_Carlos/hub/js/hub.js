@@ -140,7 +140,7 @@ function renderizarResumenHub(datos) {
         ? `${completadas} de ${total} unidades completadas · ${avance} % de avance académico.`
         : "Consulta las unidades, actividades y tecnologías registradas durante el curso.");
     asignarTextoHub("resumen-academico-descripcion", cierre
-        ? `Materia finalizada y aprobada${cierre.periodo ? ` · ${cierre.periodo}` : ""}. Calificación declarada por el autor del portafolio.`
+        ? `Materia finalizada y aprobada${cierre.periodo ? ` · ${cierre.periodo}` : ""}. Calificación publicada en la plataforma académica, según lo informado por el autor.`
         : "Información general obtenida a partir de los datos registrados en el Hub.");
 }
 

@@ -1384,3 +1384,60 @@
     }
 }
 
+/* Generaciones del roadmap: se conservan materiales y estados de los nodos. */
+.roadmap-generacion {
+    --generacion-color: var(--azul-claro);
+    margin: 0 0 18px;
+    min-width: 0;
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    background: var(--panel);
+}
+.roadmap-generacion-2 { --generacion-color: #ac91e8; }
+.roadmap-generacion-3 { --generacion-color: #79bcae; }
+.roadmap-generacion-cabecera {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(125px, 190px) 20px;
+    gap: 14px;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    padding: 18px;
+    border-radius: 14px;
+}
+.roadmap-generacion-cabecera::-webkit-details-marker { display: none; }
+.roadmap-generacion-cabecera:focus-visible { outline: 2px solid var(--generacion-color); outline-offset: 3px; }
+.roadmap-generacion-numero {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 11px;
+    border: 1px solid var(--generacion-color);
+    color: var(--generacion-color); font-size: 17px; font-weight: 800;
+}
+.roadmap-generacion-texto, .roadmap-generacion-progreso { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.roadmap-generacion-rango, .roadmap-generacion-cifra { color: var(--texto-secundario); font-size: 11px; font-weight: 700; }
+.roadmap-generacion-titulo { color: var(--texto); font-size: 15px; font-weight: 800; line-height: 1.35; }
+.roadmap-generacion-descripcion, .roadmap-generacion-coincidencias { color: var(--texto-secundario); font-size: 11px; line-height: 1.5; }
+.roadmap-generacion-progreso progress { width: 100%; height: 9px; accent-color: var(--generacion-color); }
+.roadmap-generacion-toggle::before { content: "+"; color: var(--texto-secundario); font-size: 20px; }
+.roadmap-generacion[open] > summary .roadmap-generacion-toggle::before { content: "−"; }
+.roadmap-generacion-cuerpo { border-top: 1px solid var(--borde); padding: 12px 8px; min-width: 0; }
+.roadmap-generacion-vacia { margin: 10px; color: var(--texto-secundario); font-size: 12px; line-height: 1.6; }
+@media (max-width: 650px) {
+    .roadmap-generacion-cabecera { grid-template-columns: 34px minmax(0, 1fr) 18px; padding: 13px 10px; gap: 9px; }
+    .roadmap-generacion-numero { width: 34px; height: 34px; font-size: 14px; }
+    .roadmap-generacion-texto { grid-column: 2; }
+    .roadmap-generacion-progreso { grid-column: 2; grid-row: 2; }
+    .roadmap-generacion-toggle { grid-column: 3; grid-row: 1; }
+    .roadmap-generacion-cuerpo { padding: 8px 2px; }
+}
+
+/* Flechas de continuidad entre generaciones visibles (no conectan ramas internas). */
+.roadmap-generacion { margin-bottom: 0; }
+.roadmap-conector-generacion {
+    display: grid;
+    place-items: center;
+    height: 36px;
+    color: var(--azul-claro);
+    pointer-events: none;
+}
+.roadmap-conector-generacion svg { display: block; opacity: .85; }

@@ -2,6 +2,25 @@ let actualizacionesRoadmap = [];
 let configuracionRoadmap = null;
 
 let filtroRoadmapActual = "todos";
+const generacionesRoadmap = [
+    { id: 1, titulo: "Construcción y consolidación", rango: "v1.0.0–v2.0.0", descripcion: "Primera gran meta: PW Hub instalable." },
+    { id: 2, titulo: "Perfeccionamiento y preservación digital", rango: "v2.1.0–v3.0.0", descripcion: "Propuestas opcionales; no implican un compromiso de desarrollo." },
+    { id: 3, titulo: "Mantenimiento y evolución eventual", rango: "v3.1.0 en adelante", descripcion: "Generación abierta, sin versiones ni funciones comprometidas." }
+];
+const estadoGeneracionesRoadmap = new Map([[1, true], [2, false], [3, false]]);
+
+function generacionDeVersionRoadmap(version) {
+    const [, mayor, menor] = /^v(\d+)\.(\d+)\.\d+$/.exec(version) || [];
+    if (Number(mayor) < 2 || (Number(mayor) === 2 && Number(menor) === 0)) return 1;
+    if (Number(mayor) < 3 || (Number(mayor) === 3 && Number(menor) === 0)) return 2;
+    return 3;
+}
+
+function resumenGeneracionRoadmap(actualizaciones, id) {
+    const versiones = actualizaciones.filter(a => generacionDeVersionRoadmap(a.version) === id);
+    const publicadas = versiones.filter(a => a.estado === "completada").length;
+    return { total: versiones.length, publicadas, porcentaje: versiones.length ? Math.round(publicadas * 100 / versiones.length) : null };
+}
 
 let controlesRoadmapConfigurados = false;
 let promesaRoadmap = null;
@@ -69,6 +88,10 @@ async function cargarRoadmap() {
         await asegurarDatosRoadmap();
 
         configurarControlesRoadmap();
+        if (window.location.hash === "#roadmap") {
+            const filtro = new URL(window.location.href).searchParams.get("roadmap-filtro") || "todos";
+            seleccionarFiltroRoadmap(filtro);
+        }
         actualizarResumenRoadmap();
         renderizarRoadmap();
     } catch (error) {
@@ -158,13 +181,8 @@ function parsearRoadmap(markdown) {
                     ].index
                     : markdown.length;
 
-            const bloque =
-                markdown
-                    .slice(
-                        inicio,
-                        fin
-                    )
-                    .trim();
+            const bloque = markdown.slice(inicio, fin)
+                .split(/^# Generación \d+\s*-/m)[0].trim();
 
             const estadoOriginal =
                 datoRoadmap(
@@ -556,7 +574,7 @@ function actualizarEtiquetasRoadmap() {
 
         if (descripcion) {
             descripcion.textContent =
-                "Mapa visual de la versión estable actual y de las actualizaciones planeadas para PW Hub.";
+                "Mapa visual por generaciones: versiones publicadas, desarrollo y propuestas futuras de PW Hub.";
         }
     }
 
@@ -601,7 +619,7 @@ function actualizarEtiquetasRoadmap() {
 
     if (etiquetaProgreso) {
         etiquetaProgreso.textContent =
-            "Progreso de actualizaciones";
+            "Progreso de versiones enumeradas";
     }
 
     const textosFiltros = {
@@ -760,6 +778,7 @@ function configurarControlesRoadmap() {
 
     controlesRoadmapConfigurados =
         true;
+    seleccionarFiltroRoadmap(filtroRoadmapActual);
 
     document
         .querySelectorAll(
@@ -770,26 +789,7 @@ function configurarControlesRoadmap() {
                 boton.addEventListener(
                     "click",
                     () => {
-                        document
-                            .querySelectorAll(
-                                "[data-roadmap-filtro]"
-                            )
-                            .forEach(
-                                (elemento) =>
-                                    elemento
-                                        .classList
-                                        .remove(
-                                            "activo"
-                                        )
-                            );
-
-                        boton.classList.add(
-                            "activo"
-                        );
-
-                        filtroRoadmapActual =
-                            boton.dataset
-                                .roadmapFiltro;
+                        seleccionarFiltroRoadmap(boton.dataset.roadmapFiltro);
 
                         renderizarRoadmap();
                     }
@@ -800,6 +800,16 @@ function configurarControlesRoadmap() {
 
 }
 
+
+function seleccionarFiltroRoadmap(filtro) {
+    if (!["todos", "completada", "desarrollo", "planeada", "futura"].includes(filtro)) filtro = "todos";
+    filtroRoadmapActual = filtro;
+    document.querySelectorAll("[data-roadmap-filtro]").forEach(boton => {
+        const activo = boton.dataset.roadmapFiltro === filtro;
+        boton.classList.toggle("activo", activo);
+        boton.setAttribute("aria-pressed", String(activo));
+    });
+}
 
 function actualizarResumenRoadmap() {
     const publicadas =
@@ -912,7 +922,81 @@ function renderizarRoadmap() {
 }
 
 
-function renderizarMapaRoadmapEn(
+/* Grupos independientes: las ramas y los conectores originales se conservan. */
+function renderizarMapaRoadmapEn(contenedor, actualizaciones, opciones = {}) {
+    contenedor.innerHTML = "";
+    if (!actualizaciones.length && !opciones.documento && filtroRoadmapActual !== "todos") {
+        contenedor.innerHTML = '<p class="estado-carga">No hay actualizaciones en este filtro.</p>';
+        return;
+    }
+    const filtrado = !opciones.documento && filtroRoadmapActual !== "todos";
+    for (const generacion of generacionesRoadmap) {
+        const versiones = actualizaciones.filter(a => generacionDeVersionRoadmap(a.version) === generacion.id);
+        if (filtrado && !versiones.length) continue;
+        const resumen = resumenGeneracionRoadmap(actualizacionesRoadmap, generacion.id);
+        const grupo = document.createElement("details");
+        grupo.className = `roadmap-generacion roadmap-generacion-${generacion.id}`;
+        grupo.dataset.generacionRoadmap = String(generacion.id);
+        grupo.open = filtrado || (opciones.documento ? generacion.id === 1 : estadoGeneracionesRoadmap.get(generacion.id));
+        const cabecera = document.createElement("summary");
+        cabecera.className = "roadmap-generacion-cabecera";
+        const progreso = resumen.total
+            ? `<span class="roadmap-generacion-cifra">${resumen.publicadas}/${resumen.total} publicadas · ${resumen.porcentaje}%</span>
+               <progress max="${resumen.total}" value="${resumen.publicadas}" aria-label="Versiones publicadas de generación ${generacion.id}"></progress>`
+            : '<span class="roadmap-generacion-cifra">Sin versiones comprometidas</span>';
+        cabecera.innerHTML = `<span class="roadmap-generacion-numero" aria-hidden="true">0${generacion.id}</span>
+            <span class="roadmap-generacion-texto"><span class="roadmap-generacion-rango">Generación ${generacion.id} · ${generacion.rango}</span>
+            <span class="roadmap-generacion-titulo">${generacion.titulo}</span>
+            <span class="roadmap-generacion-descripcion">${generacion.descripcion}</span></span>
+            <span class="roadmap-generacion-progreso">${progreso}${filtrado ? `<span class="roadmap-generacion-coincidencias">${versiones.length} coincidencias</span>` : ""}</span>
+            <span class="roadmap-generacion-toggle" aria-hidden="true"></span>`;
+        const cuerpo = document.createElement("div");
+        cuerpo.className = "roadmap-generacion-cuerpo";
+        grupo.append(cabecera, cuerpo);
+        // El flujo entre generaciones sigue el orden del mapa y permanece al plegarlas.
+        if (contenedor.lastElementChild?.classList.contains("roadmap-generacion")) {
+            const conector = document.createElement("div");
+            conector.className = "roadmap-conector-generacion";
+            conector.setAttribute("aria-hidden", "true");
+            conector.innerHTML = '<svg viewBox="0 0 24 32" width="24" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v27M5 21l7 7 7-7"/></svg>';
+            contenedor.appendChild(conector);
+        }
+        contenedor.appendChild(grupo);
+        if (versiones.length) renderizarMapaGeneracionRoadmapEn(cuerpo, versiones, opciones);
+        else cuerpo.innerHTML = '<p class="roadmap-generacion-vacia">Sin versiones asignadas. Solo se incorporarán mejoras justificadas por necesidades reales.</p>';
+        grupo.addEventListener("toggle", () => {
+            if (!grupo.isConnected) return;
+            if (!opciones.documento && !filtrado) estadoGeneracionesRoadmap.set(generacion.id, grupo.open);
+            if (grupo.open) solicitarDibujoConectoresRoadmap();
+        });
+    }
+}
+
+// La búsqueda global puede abrir una generación plegada y encontrar la versión exacta.
+window.PWHubRoadmap = {
+    async abrirVersion(version) {
+        await asegurarDatosRoadmap();
+        const actualizacion = actualizacionesRoadmap.find(a => a.version === version);
+        if (!actualizacion || window.location.hash !== "#roadmap") return null;
+        const contenedor = document.getElementById("roadmap-contenedor");
+        if (!contenedor) return null;
+        const buscar = () => [...contenedor.querySelectorAll("[data-version-roadmap]")].find(n => n.dataset.versionRoadmap === version);
+        let nodo = buscar();
+        if (!nodo) {
+            if (filtroRoadmapActual !== "todos" && filtroRoadmapActual !== actualizacion.estado) seleccionarFiltroRoadmap("todos");
+            renderizarRoadmap();
+            nodo = buscar();
+        }
+        if (!nodo) return null;
+        const grupo = nodo.closest("details.roadmap-generacion");
+        if (grupo) grupo.open = true;
+        if (!nodo.classList.contains("expandido")) nodo.querySelector(".roadmap-nodo-principal")?.click();
+        solicitarDibujoConectoresRoadmap();
+        return nodo;
+    }
+};
+
+function renderizarMapaGeneracionRoadmapEn(
     contenedor,
     actualizaciones,
     opciones = {}
@@ -1511,8 +1595,7 @@ async function renderizarRoadmapDocumento(
             </h4>
 
             <p class="roadmap-documento-ayuda">
-                Cada versión se divide en objetivos, alcance y
-                resultados esperados mediante ramas independientes.
+                Las generaciones agrupan versiones; cada versión conserva sus objetivos, alcance y resultados esperados.
             </p>
         </div>
 
@@ -1709,6 +1792,9 @@ function dibujarConectoresRoadmap(
 
     const rectMapa =
         mapa.getBoundingClientRect();
+
+    // Un grupo plegado no necesita asignar memoria al canvas.
+    if (!rectMapa.width || !rectMapa.height) return;
 
     const ancho =
         Math.max(
