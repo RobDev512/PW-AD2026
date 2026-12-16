@@ -4,9 +4,9 @@ PW Hub es el portafolio académico de **Programación Web** de Roberto Carlos Ro
 
 ## Estado actual
 
-**Versión de este paquete: v1.6.0 - Diagnóstico y actividad del repositorio · caché v106**
+**Versión de este paquete: v1.7.0 - Accesibilidad y teclado · caché v111**
 
-Base publicada de referencia: v1.5.0 (`aef7439`), caché v102, con despliegue GitHub Pages exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Beta.1 de v1.6.0 fueron aprobadas localmente por el autor el 16 de diciembre de 2026. En Beta.1 coincidieron interfaz y controlador, se confirmaron las 94 rutas con HTTP 200 y se conservó la referencia de 185 archivos publicados. El paquete definitivo está preparado para publicación; su despliegue y validación pública se comprueban después del push.
+Base publicada de referencia: v1.6.0 (`48cd825`), caché v106, con despliegue GitHub Pages exitoso y carga pública confirmada por el autor el 16 de diciembre de 2026. La detección de cambios reales entre snapshots sigue pendiente de comprobación específica. Alpha.1.1, Alpha.2 y Beta.1 de v1.7.0 se aprobaron localmente. El paquete definitivo conserva el comportamiento aprobado y está preparado para publicación; el despliegue y la validación pública se comprueban después del push.
 
 El modo presentación ofrece 29 diapositivas (resumen, destacados, índice, una por cada uno de los 25 trabajos registrados y conclusiones generales), con acceso directo desde el índice, mediante iconos, flechas del teclado y pantalla completa cuando el navegador la permite. Las diapositivas individuales muestran vistas HTML estáticas aisladas, fragmentos de Markdown/JavaScript y miniaturas de documentos originales; solo se carga la actividad visible. La barra inferior permanece fija y solo el contenido central se desplaza cuando es necesario. Respeta la preferencia de movimiento del Hub y del sistema. El control de impresión conserva un resumen de dos páginas independiente de las diapositivas individuales y usa estilos A4 con el fondo, colores y acento de la apariencia activa (los efectos dinámicos se representan de forma estática), conserva los enlaces públicos y establece temporalmente un título descriptivo para sugerir el nombre del PDF. El diálogo del navegador controla finalmente el nombre, tamaño de papel y guardado. El acceso a presentación flota sobre Configuración (y sobre Buscar en móvil). Buscar actualizaciones se ubica en Configuración con su estado y última consulta; se conserva el aviso de actualización global. Para preservar los fondos en PDF puede ser necesario activar Gráficos de fondo en el diálogo de impresión. El roadmap distingue tres generaciones: la segunda es opcional y la tercera no tiene versiones comprometidas.
 
@@ -64,6 +64,26 @@ La comprobación de rutas usa el catálogo editorial, deduplica URLs del mismo o
 La actividad reutiliza el árbol completo de GitHub de la sincronización o lo consulta manualmente. Se limita a los blobs publicados en la carpeta personal; no inspecciona archivos locales sin publicar ni los de otros estudiantes. La primera observación establece una referencia. Las siguientes comparan ruta, hash y modo de archivo; los renombres son inferencias unívocas por hash y modo idénticos entre altas y bajas, no una reconstrucción exacta del historial de Git. No se registran retiros por fallos de red o árboles truncados, vacíos o inválidos. Se conserva la última observación válida y hasta diez lotes con cambios en `localStorage` (`pw-hub-actividad-repo-v1`), con un máximo de 300 detalles por lote y totales completos. La consulta manual reutiliza una observación reciente durante un minuto. Los datos son locales al origen y navegador: localhost y GitHub Pages tienen snapshots independientes; si el almacenamiento está bloqueado, se conservan solo durante la sesión. No se modifica `HISTORIAL.md` automáticamente.
 
 Para validar una actualización: comprobar la coincidencia de interfaz y controlador, ejecutar HEAD, filtrar resultados, consultar GitHub y recargar normalmente para confirmar persistencia. Sin cambios remotos, los contadores pueden permanecer en cero. La publicación de una nueva versión permite comprobar actividad real desde un origen con snapshot previo, sin modificar evidencias para generar datos de prueba.
+
+---
+
+# Accesibilidad y teclado (v1.7.0)
+
+El enlace **Saltar al contenido principal** es el primer control del documento y aparece al recibir foco. Lleva al encabezado visible de la vista actual, sin enfocar todo el contenedor ni cambiar el hash de navegación. Tab continúa desde allí con el orden natural del documento. No se fuerza el foco inicial ni se interceptan los controles del navegador; la posición inicial depende de dónde esté el foco.
+
+| Contexto | Teclas |
+| --- | --- |
+| Documento | Tab / Shift+Tab: recorrido nativo; Enter: activar enlace o botón |
+| Curso, Explorar, Documentación | Flechas arriba/abajo, Home/End: recorrer opciones; Enter: elegir; Escape: cerrar |
+| Configuración abierta | Tab / Shift+Tab: recorrer controles del panel y aviso de actualización visible; Escape: cerrar primero el selector abierto, después el panel |
+| Búsqueda global | Ctrl/Cmd+K: abrir/cerrar; flechas arriba/abajo: seleccionar; Enter: abrir; Tab / Shift+Tab: alternar campo y cierre; Escape: cerrar |
+| Presentación | Flechas izquierda/derecha: cambiar diapositiva; Home/End: primera/última; Escape: cerrar |
+
+La selección por teclado de una sección lleva el foco a su encabezado. Los paneles abiertos restringen el recorrido de foco a sus controles y restituyen el foco al activador o al destino cuando corresponde; los elementos del fondo quedan temporalmente inertes. Fuera de los paneles se conserva la navegación nativa. Los indicadores de foco de la interfaz principal distinguen la selección por teclado; se contempla `forced-colors` y la preferencia de movimiento reducido. El foco no debe confundirse con la selección visual de la sección activa.
+
+La búsqueda usa atributos de diálogo, combobox, opciones y selección, además de un estado anunciado con el número de resultados. Trabajos e historial anuncian cambios de recuento; el paginador de presentación anuncia el número y nombre de la diapositiva. Se refuerza el contraste de la búsqueda sin modificar las 20 paletas base ni las preferencias guardadas.
+
+**Alcance de validación:** interfaz principal y paleta de búsqueda, pruebas de teclado y foco en Chromium aislado, contraste de colores base y de búsqueda y pruebas locales del autor. No equivale a una auditoría WCAG completa. Falta validar con lectores de pantalla reales, auditar exhaustivamente todos los controles de visores y comprobar el contraste de cada componente en todas las combinaciones de materiales. Las evidencias originales no se modifican. El autor confirmó el funcionamiento local de Beta.1 el 16 de diciembre de 2026. Para la validación del paquete definitivo, comprobar de nuevo los atajos, la devolución del foco, el salto contextual, la presentación y el diagnóstico; conservar el almacenamiento local al actualizar.
 
 ---
 

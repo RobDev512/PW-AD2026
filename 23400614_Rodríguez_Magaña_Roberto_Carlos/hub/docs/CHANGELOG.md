@@ -1,11 +1,44 @@
 # Changelog de PW Hub
 
+## v1.7.0 - Accesibilidad y teclado (paquete definitivo, 2026-12-16)
+
+- Alpha.1.1 y Alpha.2 validadas por el autor; Beta.1 aprobada localmente el 16 de diciembre de 2026.
+- Paquete definitivo (v111): consolida los identificadores de versión, README, roadmap e historial sin cambiar el comportamiento aprobado de navegación, configuración, búsqueda y anuncios dinámicos.
+- Se conservan las preferencias y las evidencias académicas. No se declara conformidad integral WCAG; quedan fuera del alcance comprobado la auditoría exhaustiva de visores, lectores de pantalla reales y contraste de todos los componentes y materiales.
+- Base publicada v1.6.0 (`48cd825`). Despliegue y validación pública de v1.7.0 por comprobar después del push.
+
+## v1.7.0-beta.1 - Consolidación de accesibilidad (candidato local, 2026-12-16)
+
+- Alpha.2 aprobada localmente por el autor el 16 de diciembre de 2026. Se conserva el comportamiento de navegación, búsqueda, configuración y anuncios dinámicos.
+- Documentación del recorrido nativo de Tab, salto contextual, atajos, movimiento reducido, alcance del contraste y límites de las pruebas.
+- Caché v110 y referencias de versión coherentes. Sin cambios funcionales adicionales ni cambios académicos. Beta.1 aprobada localmente por el autor el 16 de diciembre de 2026; no se declara conformidad integral WCAG.
+
+## v1.7.0-alpha.2 - Accesibilidad de búsqueda y resultados (candidato local, 2026-12-16)
+
+- Alpha.1.1 aprobada por el autor: salto al título de cada sección y recorrido nativo de Tab.
+- Búsqueda global: diálogo con fondo inerte temporal, foco inicial y retorno al activador, Tab entre campo y cierre, opciones con selección accesible, flechas y Enter, cierre con Escape, recuento anunciado y estado vacío coherente. Se conserva Ctrl/Cmd+K y el uso con mouse.
+- Contraste reforzado en la paleta de búsqueda, textos auxiliares legibles y selección distinguible. Las 20 paletas base conservan sus valores y preferencias; no se certifica el contraste de cada componente de todos los materiales.
+- Anuncios de resultados en trabajos e historial; el paginador de presentación anuncia conjuntamente número y nombre. Caché v109. Sin cambios en evidencias.
+
+## v1.7.0-alpha.1.1 - Corrección del salto al contenido (candidato local, 2026-12-16)
+
+- Tras la prueba del autor de Alpha.1, el salto enfoca el encabezado visible de la vista actual, no el contenedor principal completo. Se elimina el contorno de dicho contenedor y se respeta el orden nativo de Tab y Shift+Tab fuera de Configuración.
+- El enlace de salto sigue siendo el primer control del documento y se revela al recibir foco; no se fuerza el foco al iniciar o recargar. El navegador puede conservar su punto de tabulación.
+- Caché v108; no se añade el alcance de Alpha.2 ni se cambian las evidencias.
+
+## v1.7.0-alpha.1 - Accesibilidad y teclado (candidato local, 2026-12-16)
+
+- Enlace de salto al contenido, foco visible de doble contorno, navegación por flechas/Inicio/Fin/Escape en desplegables y foco al destino en navegación por teclado.
+- Configuración: panel inerte al cerrar, recorrido de Tab limitado al panel y aviso de actualización, retorno del foco; Escape prioriza el selector abierto. Se conserva el nombre accesible de presentación entre escenas.
+- Respeto básico de movimiento reducido del sistema y preferencia local. La revisión de búsqueda, anuncios y contraste continúa en Alpha.2.
+- Base publicada v1.6.0 (`48cd825`), caché v106, carga pública confirmada por el autor. Candidato v107, sin cambios académicos.
+
 ## v1.6.0 - Diagnóstico y actividad del repositorio (paquete definitivo, 2026-12-16)
 
 - Alpha.1 (v103): panel de diagnóstico de solo lectura, versión y controlador, inventario de cachés, estado de sincronización, comprobación manual de rutas por HEAD y una diapositiva final de conclusiones. Aprobada por el autor: 94 rutas con HTTP 200 y conclusiones correctas.
 - Alpha.2 (v104): etiqueta Mostrar corregida; actividad automática separada del historial editorial, comparación por ruta/hash de árboles completos, posibles renombres unívocos por contenido, snapshot local y hasta diez lotes con cambios. Reutiliza la consulta de sincronización y no registra retiros ante errores. Aprobada localmente por el autor el 16 de diciembre de 2026.
 - Beta.1 (v105): documentación y versionado de validación integral; conserva las funciones de Alpha.2 y sus datos locales. Aprobada localmente por el autor el 16 de diciembre de 2026: 94 rutas con HTTP 200, controlador coincidente y snapshot de 185 archivos.
-- Paquete definitivo (v106): conserva el comportamiento aprobado; consolida identificadores de versión, README, roadmap e historial. Despliegue y validación pública por comprobar después del push. No modifica las evidencias académicas.
+- Paquete definitivo (v106): conserva el comportamiento aprobado; consolida identificadores de versión, README, roadmap e historial. Publicado en GitHub Pages el 16 de diciembre de 2026 (`48cd825`); carga pública confirmada por el autor. La detección de cambios reales queda pendiente de comprobación específica. No modifica las evidencias académicas.
 
 ## v1.5.0 - Presentación y exportación (2026-12-16)
 

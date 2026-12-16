@@ -240,6 +240,7 @@
                 ) {
                     window.cerrarTodosLosMenus();
                 }
+                if (evento.detail === 0) window.PWHubAccesibilidad?.enfocarDestino(destino);
             },
             true
         );

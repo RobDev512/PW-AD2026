@@ -1,0 +1,62 @@
+/* PW Hub · acceso por teclado, independiente de la paleta elegida. */
+.pw-saltar-contenido {
+    position: fixed; z-index: 6500; inset: 12px auto auto 12px;
+    width: 1px; height: 1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+    background: #fff; color: #111 !important; font-weight: 700;
+}
+.pw-saltar-contenido:focus {
+    width: max-content; height: auto; max-width: calc(100% - 24px);
+    padding: 12px 18px; border-radius: 9px; clip-path: none;
+    white-space: normal; overflow: visible;
+}
+html :is(a, button, input, select, textarea, summary, [tabindex], [contenteditable]):focus-visible {
+    outline: 2px solid #fff !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px #111 !important;
+}
+/* Los interruptores usan un input visualmente oculto. Su foco se dibuja en el indicador. */
+html .personalizacion-toggle input:focus-visible + i {
+    outline: 2px solid #fff !important; outline-offset: 3px !important;
+    box-shadow: 0 0 0 6px #111 !important;
+}
+/* Nunca dibujar el contorno alrededor de todo el contenido principal. */
+html main#pw-contenido-principal:focus { outline: none !important; box-shadow: none !important; }
+html :is(h1, h2, h3)[tabindex="-1"] {
+    scroll-margin-block-start: var(--pw-foco-margen, 90px);
+    scroll-margin-block-end: 20px;
+}
+html :is(h1, h2, h3)[tabindex="-1"]:focus-visible {
+    outline: 2px solid #fff !important; outline-offset: 4px !important;
+    box-shadow: 0 0 0 7px #111 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html, html *, html *::before, html *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
+@media (forced-colors: active) {
+    html :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+    html .personalizacion-toggle input:focus-visible + i {
+        outline: 3px solid Highlight !important; box-shadow: none !important;
+    }
+}
+@media print { .pw-saltar-contenido { display: none !important; } }
+
+/* Paleta de búsqueda: contraste de texto independiente de transparencias del material. */
+html #pw-paleta-comandos .pw-paleta-panel { background: #0c151e; color: #f4f7fa; }
+html #pw-paleta-comandos :is(.pw-paleta-input, .pw-paleta-titulo) { color: #f4f7fa; }
+html #pw-paleta-comandos :is(.pw-paleta-meta, .pw-paleta-detalle, .pw-paleta-pie, .pw-paleta-cerrar, .pw-paleta-vacio, .pw-paleta-ir, kbd) { color: #b4c6d4; }
+html #pw-paleta-comandos .pw-paleta-input::placeholder { color: #a8bccb; opacity: 1; }
+html #pw-paleta-comandos .pw-paleta-resultado.activo { border-color: #a8bccb; background: #1e3342; }
+html #pw-paleta-comandos .pw-paleta-resultados[hidden], html #pw-paleta-comandos .pw-paleta-vacio[hidden] { display: none !important; }
+html #pw-paleta-comandos .pw-paleta-cerrar { min-width: 44px; min-height: 32px; }
+html #pw-paleta-comandos :is(.pw-paleta-meta, .pw-paleta-pie, .pw-paleta-detalle, .pw-paleta-cerrar, .pw-paleta-tipo) { font-size: max(11px, .75rem); }
+html #pw-paleta-comandos .pw-paleta-titulo { font-size: max(13px, .875rem); }
+@media (forced-colors: active) {
+    html #pw-paleta-comandos .pw-paleta-resultado.activo { outline: 2px solid Highlight; outline-offset: -2px; }
+}

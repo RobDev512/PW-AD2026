@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: v1.6.0 - Diagnóstico y actividad del repositorio · caché v106**
+**Versión de este paquete: 1.7.0 - Accesibilidad y teclado · caché v111**
 
-Base publicada: v1.5.0 (`aef7439`), despliegue GitHub Pages exitoso el 16 de diciembre de 2026. Beta.1 fue aprobada localmente por el autor el 16 de diciembre de 2026. Este paquete definitivo está preparado para publicación; el estado de versión actual del roadmap corresponde a su distribución estable, cuyo despliegue y validación pública se comprueban después del push.
+Base publicada: v1.6.0 (`48cd825`), despliegue GitHub Pages exitoso y carga pública confirmada el 16 de diciembre de 2026. Beta.1 fue aprobada localmente por el autor el 16 de diciembre de 2026. Este paquete definitivo está preparado para publicación; el estado de versión actual del roadmap corresponde a su distribución estable, cuyo despliegue y validación pública se comprueban después del push.
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
@@ -353,7 +353,7 @@ El mismo Hub podrá utilizarse tanto como portafolio interactivo como evidencia 
 
 # v1.6.0 - Diagnóstico y actividad del repositorio
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -374,7 +374,7 @@ Añadir herramientas técnicas para comprender la salud del Hub y los cambios au
 - [x] alpha.2 aprobada localmente por el autor el 16 de diciembre de 2026.
 - [x] beta.1: consolidar documentación técnica, limitaciones y procedimiento de validación.
 - [x] beta.1 aprobada localmente: interfaz y controlador coinciden, 94 rutas HTTP 200, snapshot de 185 archivos conservado.
-- [x] paquete definitivo v1.6.0, caché v106; despliegue y validación pública por comprobar después del push.
+- [x] paquete definitivo v1.6.0, caché v106; publicado en `48cd825`, carga pública confirmada. Detección de cambios reales pendiente de comprobación específica.
 
 ## Resultado esperado
 
@@ -384,20 +384,27 @@ Los problemas técnicos y los cambios detectados automáticamente podrán revisa
 
 # v1.7.0 - Accesibilidad y teclado
 
-**Estado:** Visión futura
+**Estado:** Publicada · actual
 
 ## Objetivo
 
-Revisar de forma integral la accesibilidad del Hub y reforzar su uso sin mouse.
+Reforzar la accesibilidad de la interfaz principal del Hub y su uso sin mouse.
 
 ## Planeado
 
-- [ ] revisar orden y visibilidad del foco;
-- [ ] completar navegación por teclado en controles y paneles;
-- [ ] usar `aria-live` en resultados dinámicos relevantes;
-- [ ] revisar contraste de materiales y paletas;
-- [ ] validar movimiento reducido;
-- [ ] asegurar que la paleta de comandos y la búsqueda global sean utilizables completamente con teclado.
+- [x] alpha.1: salto al contenido, foco visible, estado accesible de navegación y foco al destino;
+- [x] alpha.1: navegación por flechas en desplegables y recorrido de foco en Configuración;
+- [x] validar localmente Alpha.1.1: salto al encabezado visible y tabulación nativa (corrección del foco al contenedor detectada en Alpha.1);
+- [x] anuncios de búsqueda, trabajos, historial y paginador de presentación;
+- [x] revisar colores base y reforzar el contraste de la paleta de búsqueda;
+- [x] comprobar la preferencia de movimiento reducido en la interfaz principal;
+- [x] implementar recorrido de foco y selección accesible en la búsqueda global;
+- [x] validar localmente Alpha.2;
+- [x] documentar los atajos, el alcance y las limitaciones;
+- [x] validar localmente Beta.1 (16 de diciembre de 2026);
+- [x] preparar paquete definitivo v1.7.0, caché v111; despliegue y validación pública por comprobar después del push.
+
+**Límites de validación:** auditoría exhaustiva de controles de visores, lectores de pantalla reales y contraste de todos los componentes y materiales fuera del alcance comprobado. No se afirma conformidad WCAG completa.
 
 ## Resultado esperado
 

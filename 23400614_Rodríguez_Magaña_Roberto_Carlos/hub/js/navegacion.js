@@ -109,35 +109,29 @@ function configurarMenusDesplegables() {
             );
 
 
-            boton.addEventListener(
-                "keydown",
-                (evento) => {
-
-                    if (
-                        evento.key ===
-                            "ArrowDown" &&
-                        menu.hidden
-                    ) {
-                        evento.preventDefault();
-
-                        abrirDesplegable(
-                            desplegable
-                        );
-
-
-                        const primerElemento =
-                            menu.querySelector(
-                                "a, button"
-                            );
-
-
-                        if (primerElemento) {
-                            primerElemento.focus();
-                        }
-                    }
-                }
-            );
-
+            // Menús de navegación: controles nativos, sin imponer role=menu.
+            const disponibles = () => [...elementosMenu].filter(e =>
+                e.getClientRects().length && !e.disabled && !e.closest("[hidden], [inert]"));
+            boton.addEventListener("keydown", evento => {
+                if (!["ArrowDown", "ArrowUp"].includes(evento.key)) return;
+                evento.preventDefault();
+                abrirDesplegable(desplegable);
+                const items = disponibles();
+                (evento.key === "ArrowUp" ? items.at(-1) : items[0])?.focus();
+            });
+            menu.addEventListener("keydown", evento => {
+                if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(evento.key)) return;
+                const items = disponibles();
+                if (!items.length) return;
+                evento.preventDefault();
+                const actual = items.indexOf(document.activeElement);
+                const siguiente = evento.key === "Home" ? 0 : evento.key === "End" ? items.length - 1 :
+                    (actual + (evento.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+                items[siguiente].focus();
+            });
+            desplegable.addEventListener("focusout", evento => {
+                if (evento.relatedTarget && !desplegable.contains(evento.relatedTarget)) cerrarDesplegable(desplegable);
+            });
 
             elementosMenu.forEach(
                 (elemento) => {
@@ -167,8 +161,10 @@ function configurarMenusDesplegables() {
 
                     if (
                         evento.key ===
-                        "Escape"
+                        "Escape" && !menu.hidden
                     ) {
+                        evento.preventDefault();
+                        evento.stopPropagation();
                         cerrarDesplegable(
                             desplegable
                         );
@@ -919,7 +915,7 @@ function configurarDocumentacionDesdeNav() {
 
                 botonNav.addEventListener(
                     "click",
-                    () => {
+                    (evento) => {
 
                         const documento =
                             botonNav.dataset
@@ -953,7 +949,7 @@ function configurarDocumentacionDesdeNav() {
 
                                         visor.scrollIntoView({
                                             behavior:
-                                                "smooth",
+                                                (window.PWHubAccesibilidad?.movimientoReducido() ? "instant" : "smooth"),
 
                                             block:
                                                 "start"
@@ -966,6 +962,7 @@ function configurarDocumentacionDesdeNav() {
 
 
                         cerrarTodosLosMenus();
+                        if (evento.detail === 0) window.PWHubAccesibilidad?.enfocarDestino("documentacion");
                     }
                 );
             }
@@ -1071,7 +1068,7 @@ function configurarEnlacesInternos() {
 
                         destino.scrollIntoView({
                             behavior:
-                                "smooth",
+                                (window.PWHubAccesibilidad?.movimientoReducido() ? "instant" : "smooth"),
 
                             block:
                                 "start"
@@ -1222,7 +1219,7 @@ function configurarNavegacionActiva() {
 
                 destino.scrollIntoView({
                     behavior:
-                        "smooth",
+                        (window.PWHubAccesibilidad?.movimientoReducido() ? "instant" : "smooth"),
 
                     block:
                         "start"
@@ -1535,6 +1532,8 @@ function actualizarSeccionActiva() {
 function marcarNavegacionActiva(
     idActivo
 ) {
+    document.querySelectorAll(".navegacion-hub a[aria-current]").forEach(e => e.removeAttribute("aria-current"));
+    document.querySelectorAll(`.navegacion-hub a[href="#${CSS.escape(idActivo)}"]`).forEach(e => e.setAttribute("aria-current", "location"));
     document
         .querySelectorAll(
             ".navegacion-hub .nav-activo"
@@ -1824,7 +1823,7 @@ function aplicarHashInicialSiEsNecesario() {
 
             destino.scrollIntoView({
                 behavior:
-                    "smooth",
+                    (window.PWHubAccesibilidad?.movimientoReducido() ? "instant" : "smooth"),
 
                 block:
                     "start"

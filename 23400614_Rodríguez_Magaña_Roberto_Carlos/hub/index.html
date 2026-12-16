@@ -38,40 +38,43 @@
         <link rel="stylesheet" href="css/trabajos.css">
         <link rel="stylesheet" href="css/proyectos.css?v=1.3.0">
         <link rel="stylesheet" href="css/historial.css">
-        <link rel="stylesheet" href="css/roadmap.css?v=1.6.0">
+        <link rel="stylesheet" href="css/roadmap.css?v=1.7.0">
         <link rel="stylesheet" href="css/personalizacion.css">
         <link rel="stylesheet" href="css/combobox.css">
         <link rel="stylesheet" href="css/offline.css">
-        <link rel="stylesheet" href="css/actualizaciones.css?v=1.6.0">
+        <link rel="stylesheet" href="css/actualizaciones.css?v=1.7.0">
         <link rel="stylesheet" href="css/refinamiento-final.css">
         <link rel="stylesheet" href="css/apariencia-avanzada.css?v=19">
         <link rel="stylesheet" href="css/vistas-internas.css?v=1.1.1">
         <link rel="stylesheet" href="css/busqueda-global.css?v=1.2.0">
         <link rel="stylesheet" href="css/parche-franja-visual.css?v=1.2.0">
         <link rel="stylesheet" href="css/microinteracciones.css?v=1.2.0">
-        <link rel="stylesheet" href="css/presentacion.css?v=1.6.0">
-        <link rel="stylesheet" href="css/diagnostico.css?v=1.6.0">
+        <link rel="stylesheet" href="css/presentacion.css?v=1.7.0">
+        <link rel="stylesheet" href="css/diagnostico.css?v=1.7.0">
+        <link rel="stylesheet" href="css/accesibilidad.css?v=1.7.0">
+        <script src="js/accesibilidad.js?v=1.7.0" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
         <script src="js/combobox.js" defer></script>
         <script src="js/offline.js" defer></script>
-        <script src="js/actualizaciones.js?v=1.6.0" defer></script>
-        <script src="js/actividad-repo.js?v=1.6.0" defer></script>
-        <script src="js/sincronizacion.js?v=1.6.0" defer></script>
+        <script src="js/actualizaciones.js?v=1.7.0" defer></script>
+        <script src="js/actividad-repo.js?v=1.7.0" defer></script>
+        <script src="js/sincronizacion.js?v=1.7.0" defer></script>
         <script src="js/hub.js?v=1.1.1" defer></script>
-        <script src="js/navegacion.js?v=1.6.0" defer></script>
+        <script src="js/navegacion.js?v=1.7.0" defer></script>
         <script src="js/actividad.js" defer></script>
         <script src="js/estadisticas.js" defer></script>
         <script src="js/trabajos.js" defer></script>
         <script src="js/proyectos.js?v=1.3.0" defer></script>
         <script src="js/historial.js" defer></script>
-        <script src="js/roadmap.js?v=1.6.0" defer></script>
-        <script src="js/personalizacion.js?v=1.6.0" defer></script>
-        <script src="js/vistas-internas.js?v=1.6.0" defer></script>
-        <script src="js/busqueda-global.js?v=1.6.0" defer></script>
-        <script src="js/presentacion.js?v=1.6.0" defer></script>
-        <script src="js/diagnostico.js?v=1.6.0" defer></script>
+        <script src="js/roadmap.js?v=1.7.0" defer></script>
+        <script src="js/personalizacion.js?v=1.7.0" defer></script>
+        <script src="js/vistas-internas.js?v=1.7.0" defer></script>
+        <script src="js/busqueda-global.js?v=1.7.0" defer></script>
+        <script src="js/presentacion.js?v=1.7.0" defer></script>
+        <script src="js/diagnostico.js?v=1.7.0" defer></script>
     </head>
     <body id="inicio">
+        <a class="pw-saltar-contenido" id="pw-saltar-contenido" href="#pw-contenido-principal">Saltar al contenido principal</a>
         <header class="encabezado-principal encabezado-con-hero">
             <section class="hero-pwhub" aria-labelledby="titulo-hero">
                 <div class="hero-fondo" aria-hidden="true">
@@ -331,7 +334,7 @@
             type="button"
             class="nav-configuracion configuracion-flotante"
             id="abrir-personalizacion"
-            aria-label="Personalizar Hub"
+            aria-label="Personalizar Hub" aria-haspopup="dialog"
             aria-controls="panel-personalizacion"
             aria-expanded="false"
             title="Personalizar Hub"
@@ -344,7 +347,7 @@
 
         <button type="button" class="nav-configuracion configuracion-flotante pw-presentacion-flotante" id="pw-presentacion-flotante" data-pw-presentar aria-haspopup="dialog" aria-controls="pw-presentacion" aria-label="Modo presentación" title="Modo presentación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5m-5 0h10m-7-13 5 3-5 3z"/></svg></button>
 
-        <main>
+        <main id="pw-contenido-principal" tabindex="-1">
             <section class="seccion-progreso" id="progreso">
                 <div class="titulo-seccion">
                     <p class="subtitulo-seccion">Progreso del curso</p>
@@ -436,7 +439,7 @@
                     <button type="button" class="trabajos-filtro" data-trabajos-unidad="5">U5</button>
                 </div>
                 <div class="trabajos-estado">
-                    <p id="trabajos-resultados">Cargando trabajos...</p>
+                    <p id="trabajos-resultados" role="status" aria-live="polite" aria-atomic="true">Cargando trabajos...</p>
                     <p id="trabajos-contexto">Fuente: data/unidades.json</p>
                 </div>
                 <section class="trabajos-visor" id="trabajos-visor" hidden>
@@ -599,7 +602,7 @@
                     <button type="button" class="historial-vista activo" data-historial-vista="cronologia">Cronología</button>
                     <button type="button" class="historial-vista" data-historial-vista="unidades">Resumen por unidad</button>
                 </div>
-                <p class="historial-resultados" id="historial-resultados">Cargando historial...</p>
+                <p class="historial-resultados" id="historial-resultados" role="status" aria-live="polite" aria-atomic="true">Cargando historial...</p>
                 <div class="historial-timeline" id="historial-timeline">
                     <p class="estado-carga">Cargando eventos...</p>
                 </div>
@@ -737,7 +740,7 @@
             </section>
         </main>
         <div class="personalizacion-capa" id="personalizacion-capa" hidden></div>
-        <aside class="panel-personalizacion" id="panel-personalizacion" aria-hidden="true" aria-labelledby="titulo-personalizacion">
+        <aside class="panel-personalizacion" id="panel-personalizacion" role="dialog" inert aria-hidden="true" aria-labelledby="titulo-personalizacion">
             <div class="personalizacion-cabecera">
                 <div>
                     <p class="personalizacion-kicker">Configuración local</p>
@@ -753,7 +756,7 @@
                         <div><h3 id="pw-upd-config-titulo">Actualizaciones del Hub</h3><p>Consulta e instala nuevas versiones cuando lo decidas.</p></div>
                     </div>
                     <div class="pw-upd-config-fila">
-                        <div><strong>v1.6.0</strong><p id="pw-upd-config-estado" role="status" aria-live="polite">Preparando el modo offline…</p><small id="pw-upd-config-consulta" hidden></small></div>
+                        <div><strong>v1.7.0</strong><p id="pw-upd-config-estado" role="status" aria-live="polite">Preparando el modo offline…</p><small id="pw-upd-config-consulta" hidden></small></div>
                         <button type="button" class="pw-herramienta" id="pw-upd-buscar" disabled aria-controls="pw-upd-aviso" aria-label="Buscar actualizaciones" title="Buscar actualizaciones"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></button>
                     </div>
                 </section>
@@ -948,15 +951,15 @@
             </p>
             <p class="nota-portafolio">Portafolio académico de Programación Web. Este sitio funciona como índice y registro de los trabajos realizados durante el curso.</p>
             <div class="pw-upd-pie" id="pw-upd-pie">
-                <span>PW Hub <strong id="pw-upd-version">v1.6.0</strong></span>
+                <span>PW Hub <strong id="pw-upd-version">v1.7.0</strong></span>
                 <span id="pw-upd-estado" class="pw-upd-estado" role="status" aria-live="polite">Preparando el modo offline…</span>
                 <span id="pw-upd-consulta" class="pw-upd-consulta" hidden></span>
             </div>
         </footer>
         <div id="pw-upd-respuesta" class="pw-upd-respuesta" role="status" aria-live="polite" hidden></div>
-        <dialog id="pw-presentacion" class="pw-presentacion" aria-labelledby="pw-presentacion-titulo">
+        <dialog id="pw-presentacion" class="pw-presentacion" aria-labelledby="pw-pres-nombre-dialogo">
             <div class="pw-pres-barra">
-                <div class="pw-pres-marca"><img src="assets/branding/isotipo-pwhub.png" alt="" width="32" height="32"><strong>Modo presentación</strong></div>
+                <div class="pw-pres-marca"><img src="assets/branding/isotipo-pwhub.png" alt="" width="32" height="32"><strong id="pw-pres-nombre-dialogo">Modo presentación</strong></div>
                 <div class="pw-pres-nav" role="group" aria-label="Escenas de presentación">
                     <button type="button" data-pw-pres-ir="pw-pres-portada" aria-pressed="true" aria-label="Resumen" title="Resumen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15v2m5-7v7m5-10v10"/></svg></button>
                     <button type="button" data-pw-pres-ir="pw-pres-destacados" aria-pressed="false" aria-label="Destacados" title="Destacados"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></button>
@@ -991,7 +994,7 @@
             </div>
             <div class="pw-pres-paginador" role="group" aria-label="Cambiar escena">
                 <button type="button" id="pw-pres-anterior" aria-label="Escena anterior" title="Escena anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-                <div><strong id="pw-pres-numero" aria-live="polite">01 / 03</strong><span id="pw-pres-escena">Resumen académico</span></div>
+                <div role="status" aria-live="polite" aria-atomic="true"><strong id="pw-pres-numero">01 / 03</strong><span id="pw-pres-escena">Resumen académico</span></div>
                 <button type="button" id="pw-pres-siguiente" aria-label="Escena siguiente" title="Escena siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
             </div>
         </dialog>

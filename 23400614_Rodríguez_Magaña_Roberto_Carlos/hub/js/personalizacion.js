@@ -830,6 +830,7 @@ function abrirPanelPersonalizacion() {
         capa.classList.add("visible");
     });
 
+    panel.inert = false;
     panel.classList.add("abierto");
     panel.setAttribute("aria-hidden", "false");
     boton.setAttribute("aria-expanded", "true");
@@ -845,6 +846,7 @@ function abrirPanelPersonalizacion() {
     if (botonCerrar) {
         botonCerrar.focus();
     }
+    window.PWHubAccesibilidad?.abrirConfiguracion();
 }
 
 function cerrarPanelPersonalizacion() {
@@ -864,6 +866,9 @@ function cerrarPanelPersonalizacion() {
         return;
     }
 
+    window.PWHubAccesibilidad?.cerrarConfiguracion();
+    boton.focus();
+    panel.inert = true;
     panel.classList.remove("abierto");
     panel.setAttribute("aria-hidden", "true");
     boton.setAttribute("aria-expanded", "false");
@@ -879,8 +884,6 @@ function cerrarPanelPersonalizacion() {
             capa.hidden = true;
         }
     }, 260);
-
-    boton.focus();
 }
 
 function aplicarPerfilHub(perfil) {

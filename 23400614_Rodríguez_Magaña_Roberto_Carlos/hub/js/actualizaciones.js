@@ -1,7 +1,7 @@
 /* PW Hub · actualizaciones controladas. No modifica preferencias ni datos académicos. */
 (() => {
     "use strict";
-    const VERSION_PAGINA = "1.6.0";
+    const VERSION_PAGINA = "1.7.0";
     const sw = navigator.serviceWorker;
     const $ = id => document.getElementById(`pw-upd-${id}`);
     const ui = { buscar: $("buscar"), estado: $("estado"), aviso: $("aviso"), titulo: $("titulo"), detalle: $("detalle"), aplicar: $("aplicar"), posponer: $("posponer") };

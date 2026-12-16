@@ -1759,3 +1759,29 @@ Se publicó el modo presentación y exportación con caché v102. El despliegue 
 **Fuente:** Alphas 1–2, Beta.1 y registro de diagnóstico del autor
 
 El autor aprobó el diagnóstico de solo lectura, la actividad observada de GitHub y la diapositiva de conclusiones generales (29 diapositivas). Beta.1 (caché v105) confirmó la coincidencia de interfaz y controlador, 94 rutas HTTP 200, cero errores HTTP y cero rutas sin confirmar. La referencia local de 185 archivos de GitHub se conservó sin cambios observados. El video web estaba disponible por red, sin copia en caché activa. El paquete definitivo usa caché v106; su despliegue y la detección de cambios reales se comprobarán después del push. No se modifican las evidencias originales.
+
+---
+
+### Publicación de PW Hub v1.6.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día (hora local del despliegue)
+**Fuente:** GitHub (`48cd825`), Actions 49921653856 y validación del autor
+
+Se publicó el diagnóstico y la actividad del repositorio con caché v106. El despliegue terminó correctamente, con 18 archivos seleccionados y verificación de integridad de Git con código 0. El autor confirmó la carga pública. La detección de cambios reales entre snapshots sigue pendiente de comprobación específica.
+
+---
+
+### Validación local de PW Hub v1.7.0
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día de aprobación local
+**Fuente:** Alpha.1, Alpha.1.1, Alpha.2, Beta.1 y aceptación del autor
+
+El autor detectó en Alpha.1 el enfoque incorrecto del contenedor principal. Alpha.1.1 corrigió el salto al encabezado visible y fue aprobada; Alpha.2 reforzó la búsqueda por teclado, el contraste y los anuncios dinámicos y fue aprobada localmente. El autor confirmó el funcionamiento de Beta.1 (v110) el 16 de diciembre de 2026. El paquete definitivo usa caché v111, conserva el comportamiento aprobado y no altera las evidencias ni preferencias. Su despliegue y validación pública se comprueban después del push. No se declara conformidad integral WCAG.

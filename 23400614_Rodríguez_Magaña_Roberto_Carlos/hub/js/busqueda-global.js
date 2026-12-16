@@ -37,6 +37,30 @@
     let temporizadorURL = null;
     let restaurando = false;
     let ultimoActivador = null;
+    let observadorFondo = null;
+    const fondoInerte = new Set();
+    let navegacionTeclado = false;
+    function visibleFoco(el) {
+        return !!el?.isConnected && !!el.getClientRects().length && !el.closest('[hidden],[inert],[aria-hidden="true"]') && getComputedStyle(el).visibility === 'visible';
+    }
+    function bloquearFondoPaleta() {
+        const paleta = document.getElementById("pw-paleta-comandos");
+        if (!abierto || !paleta) return;
+        for (const el of document.body.children) {
+            if (el === paleta || el.matches('script,style,svg') || el.inert) continue;
+            el.inert = true; fondoInerte.add(el);
+        }
+    }
+    function liberarFondoPaleta() {
+        observadorFondo?.disconnect(); observadorFondo = null;
+        for (const el of fondoInerte) el.inert = false;
+        fondoInerte.clear();
+    }
+    function actualizarActivadores() {
+        for (const id of ["pw-busqueda-nav", "pw-busqueda-flotante"]) {
+            document.getElementById(id)?.setAttribute("aria-expanded", String(abierto));
+        }
+    }
     let rafMenusNavegacion = 0;
 
     window.PWHubBusquedaGlobal = {
@@ -96,6 +120,10 @@
         boton.className = "pw-busqueda-nav";
         boton.id = "pw-busqueda-nav";
         boton.setAttribute("aria-label", "Abrir búsqueda global");
+        boton.setAttribute("aria-haspopup", "dialog");
+        boton.setAttribute("aria-controls", "pw-paleta-comandos");
+        boton.setAttribute("aria-expanded", "false");
+        boton.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
         boton.title = "Buscar en PW Hub · Ctrl/Cmd + K";
         boton.innerHTML = `
             <svg class="pw-busqueda-nav-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -119,6 +147,10 @@
         boton.className = "nav-configuracion configuracion-flotante pw-busqueda-flotante";
         boton.id = "pw-busqueda-flotante";
         boton.setAttribute("aria-label", "Abrir búsqueda global");
+        boton.setAttribute("aria-haspopup", "dialog");
+        boton.setAttribute("aria-controls", "pw-paleta-comandos");
+        boton.setAttribute("aria-expanded", "false");
+        boton.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
         boton.title = "Buscar en PW Hub";
         boton.innerHTML = `
             <span class="nav-configuracion-icono pw-busqueda-flotante-icono" aria-hidden="true">
@@ -157,15 +189,19 @@
                         spellcheck="false"
                         placeholder="Buscar unidades, trabajos, CinePass, historial..."
                         aria-label="Buscar en PW Hub"
+                        role="combobox" aria-autocomplete="list"
+                        aria-controls="pw-paleta-resultados" aria-expanded="false"
+                        aria-describedby="pw-paleta-instrucciones"
                     >
-                    <button type="button" class="pw-paleta-cerrar" id="pw-paleta-cerrar">Esc</button>
+                    <button type="button" class="pw-paleta-cerrar" id="pw-paleta-cerrar" aria-label="Cerrar búsqueda global">Esc</button>
                 </div>
                 <div class="pw-paleta-meta">
-                    <span id="pw-paleta-estado">Escribe para buscar en todo el Hub</span>
+                    <span id="pw-paleta-estado" role="status" aria-live="polite" aria-atomic="true">Escribe para buscar en todo el Hub</span>
                     <span>Ctrl/Cmd + K</span>
                 </div>
-                <div class="pw-paleta-resultados" id="pw-paleta-resultados" role="listbox"></div>
-                <div class="pw-paleta-pie">
+                <div class="pw-paleta-resultados" id="pw-paleta-resultados" role="listbox" aria-label="Resultados de búsqueda"></div>
+                <p id="pw-paleta-vacio" class="pw-paleta-vacio" hidden>No se encontraron coincidencias entre las secciones visibles. Puedes activar más contenido desde Configuración.</p>
+                <div class="pw-paleta-pie" id="pw-paleta-instrucciones">
                     <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
                     <span><kbd>Enter</kbd> abrir</span>
                     <span><kbd>Esc</kbd> cerrar</span>
@@ -178,10 +214,20 @@
         const input = paleta.querySelector("#pw-paleta-busqueda");
         const cerrar = paleta.querySelector("#pw-paleta-cerrar");
 
-        input.addEventListener("input", renderizarResultados);
+        input.addEventListener("input", () => { seleccionado = 0; renderizarResultados(); });
         input.addEventListener("keydown", manejarTecladoPaleta);
         cerrar.addEventListener("click", cerrarPaleta);
 
+        paleta.addEventListener("keydown", evento => {
+            if (!abierto || evento.key !== "Tab") return;
+            // El único orden de Tab de este diálogo es campo y botón Cerrar;
+            // las opciones se recorren con las flechas desde el campo.
+            evento.preventDefault();
+            (document.activeElement === input ? cerrar : input).focus();
+        });
+        document.addEventListener("focusin", evento => {
+            if (abierto && !paleta.contains(evento.target)) input.focus({preventScroll:true});
+        });
         paleta.addEventListener("mousedown", (evento) => {
             if (evento.target === paleta) cerrarPaleta();
         });
@@ -300,7 +346,7 @@
 
     function registrarAtajos() {
         document.addEventListener("keydown", (evento) => {
-            if (document.getElementById("pw-presentacion")?.open) return;
+            if (document.getElementById("pw-presentacion")?.open || document.body.classList.contains("personalizacion-abierta")) return;
             if ((evento.ctrlKey || evento.metaKey) && evento.key.toLowerCase() === "k") {
                 evento.preventDefault();
                 evento.stopPropagation();
@@ -310,46 +356,49 @@
 
             if (evento.key === "Escape" && abierto) {
                 evento.preventDefault();
+                evento.stopPropagation();
                 cerrarPaleta();
             }
         }, true);
     }
 
     async function abrirPaleta(evento) {
-        if (evento?.currentTarget instanceof HTMLElement) {
-            ultimoActivador = evento.currentTarget;
-        }
-
+        if (abierto || document.getElementById("pw-presentacion")?.open || document.body.classList.contains("personalizacion-abierta")) return;
         const paleta = document.getElementById("pw-paleta-comandos");
         const input = document.getElementById("pw-paleta-busqueda");
         if (!paleta || !input) return;
-
+        ultimoActivador = evento?.currentTarget instanceof HTMLElement ? evento.currentTarget : document.activeElement;
         paleta.hidden = false;
         abierto = true;
         document.body.dataset.pwPaletaAbierta = "true";
+        actualizarActivadores();
         actualizarBloqueoInterfaz();
         input.value = "";
         seleccionado = 0;
         renderizarResultados();
-        window.setTimeout(() => input.focus(), 0);
-
+        bloquearFondoPaleta();
+        observadorFondo = new MutationObserver(bloquearFondoPaleta);
+        observadorFondo.observe(document.body, {childList:true});
+        input.focus({preventScroll:true});
         await reconstruirIndice();
         if (abierto) renderizarResultados();
     }
 
     function cerrarPaleta() {
         const paleta = document.getElementById("pw-paleta-comandos");
-        if (!paleta) return;
-        paleta.hidden = true;
+        if (!paleta || !abierto) return;
         abierto = false;
+        paleta.hidden = true;
+        const input = document.getElementById("pw-paleta-busqueda");
+        input?.removeAttribute("aria-activedescendant");
+        input?.setAttribute("aria-expanded", "false");
         delete document.body.dataset.pwPaletaAbierta;
+        liberarFondoPaleta();
+        actualizarActivadores();
         actualizarBloqueoInterfaz();
-        const destinoFoco =
-            ultimoActivador?.isConnected
-                ? ultimoActivador
-                : document.getElementById("pw-busqueda-nav");
-
-        destinoFoco?.focus();
+        const destinoFoco = [ultimoActivador, document.getElementById("pw-busqueda-nav"), document.getElementById("pw-busqueda-flotante")].find(visibleFoco);
+        destinoFoco?.focus({preventScroll:true});
+        ultimoActivador = null;
     }
 
     async function reconstruirIndice(forzar = false) {
@@ -665,14 +714,15 @@
         resultados = buscar(consulta).slice(0, MAX_RESULTADOS);
         seleccionado = Math.min(seleccionado, Math.max(0, resultados.length - 1));
 
-        if (estado) {
-            estado.textContent = consulta
-                ? `${resultados.length} resultado${resultados.length === 1 ? "" : "s"} visible${resultados.length === 1 ? "" : "s"}`
-                : "Accesos rápidos del contenido habilitado en Configuración";
-        }
+        const mensaje = `${resultados.length} resultado${resultados.length === 1 ? "" : "s"} visible${resultados.length === 1 ? "" : "s"}${consulta ? "" : " · Accesos rápidos"}`;
+        if (estado && estado.textContent !== mensaje) estado.textContent = mensaje;
+        input.removeAttribute("aria-activedescendant");
+        input.setAttribute("aria-expanded", String(abierto && resultados.length > 0));
+        document.getElementById("pw-paleta-vacio").hidden = resultados.length > 0;
+        contenedor.hidden = !resultados.length;
 
         if (!resultados.length) {
-            contenedor.innerHTML = '<p class="pw-paleta-vacio">No se encontraron coincidencias entre las secciones visibles. Puedes activar más contenido desde Configuración.</p>';
+            contenedor.replaceChildren();
             return;
         }
 
@@ -680,6 +730,7 @@
             <button
                 type="button"
                 class="pw-paleta-resultado${indiceResultado === seleccionado ? " activo" : ""}"
+                id="pw-paleta-opcion-${indiceResultado}" tabindex="-1"
                 data-indice="${indiceResultado}"
                 data-tipo="${escapar(resultado.tipo)}"
                 role="option"
@@ -699,8 +750,11 @@
                 seleccionado = Number(boton.dataset.indice || 0);
                 actualizarSeleccionVisual();
             });
+            // No trasladar el foco al botón de opción al hacer clic con el mouse.
+            boton.addEventListener("mousedown", e => e.preventDefault());
             boton.addEventListener("click", () => ejecutarResultado(Number(boton.dataset.indice || 0)));
         });
+        actualizarSeleccionVisual();
     }
 
     function buscar(consulta) {
@@ -738,6 +792,7 @@
     }
 
     function manejarTecladoPaleta(evento) {
+        if (evento.isComposing || evento.keyCode === 229 || evento.ctrlKey || evento.metaKey || evento.altKey) return;
         if (evento.key === "ArrowDown") {
             evento.preventDefault();
             if (resultados.length) seleccionado = (seleccionado + 1) % resultados.length;
@@ -748,7 +803,7 @@
             actualizarSeleccionVisual(true);
         } else if (evento.key === "Enter") {
             evento.preventDefault();
-            ejecutarResultado(seleccionado);
+            ejecutarResultado(seleccionado, true);
         } else if (evento.key === "Escape") {
             evento.preventDefault();
             cerrarPaleta();
@@ -757,6 +812,10 @@
 
     function actualizarSeleccionVisual(asegurarVisible = false) {
         const botones = [...document.querySelectorAll(".pw-paleta-resultado")];
+        const input = document.getElementById("pw-paleta-busqueda");
+        const opcion = botones[seleccionado];
+        if (abierto && opcion) input?.setAttribute("aria-activedescendant", opcion.id);
+        else input?.removeAttribute("aria-activedescendant");
         botones.forEach((boton, indiceBoton) => {
             const activo = indiceBoton === seleccionado;
             boton.classList.toggle("activo", activo);
@@ -765,16 +824,18 @@
         });
     }
 
-    function ejecutarResultado(indiceResultado) {
+    function ejecutarResultado(indiceResultado, teclado = false) {
         const resultado = resultados[indiceResultado];
         if (!resultado) return;
         cerrarPaleta();
-        resultado.accion?.();
+        navegacionTeclado = teclado;
+        try { resultado.accion?.(); } finally { navegacionTeclado = false; }
     }
 
     function navegar(destino) {
         if (window.PWHubVistasInternas?.navegar) {
             window.PWHubVistasInternas.navegar(destino);
+            if (navegacionTeclado) window.PWHubAccesibilidad?.enfocarDestino(document.body.dataset.hubDestino || destino);
         } else {
             window.location.hash = `#${destino}`;
         }
