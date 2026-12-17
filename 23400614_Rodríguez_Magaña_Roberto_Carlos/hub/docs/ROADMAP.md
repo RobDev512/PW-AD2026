@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: 1.7.0 - Accesibilidad y teclado · caché v111**
+**Versión de este paquete: 1.8.0 - Configuración portátil e identidad técnica · caché v116**
 
-Base publicada: v1.6.0 (`48cd825`), despliegue GitHub Pages exitoso y carga pública confirmada el 16 de diciembre de 2026. Beta.1 fue aprobada localmente por el autor el 16 de diciembre de 2026. Este paquete definitivo está preparado para publicación; el estado de versión actual del roadmap corresponde a su distribución estable, cuyo despliegue y validación pública se comprueban después del push.
+Base publicada: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y validación pública por comprobar después del push. El roadmap se reorganiza sin descartar funcionalidades.
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
@@ -22,9 +22,9 @@ El proyecto utiliza un versionado simple inspirado en SemVer:
 
 - `v1.0.0`: base estable inicial;
 - `v1.1.0`: primera actualización publicada;
-- `v1.2.0` a `v1.9.0`: actualizaciones previstas de la primera generación estable;
+- `v1.2.0` a `v1.8.0`: actualizaciones de la primera generación estable; se omite v1.9.0 por agrupación;
 - `v2.0.0`: primera gran meta del Hub;
-- `v2.1.0` a `v3.0.0`: propuestas de segunda generación, opcionales y revisables;
+- `v2.1.0` a `v2.5.0` y `v3.0.0`: propuestas de segunda generación, opcionales y revisables;
 - `v3.1.0` en adelante: tercera generación abierta, sin versiones comprometidas;
 - `vX.Y.Z-alpha.N`: prueba de desarrollo local, agrupando cambios relacionados en una o dos alphas cuando sea viable;
 - `vX.Y.Z-beta.N`: validación previa al lanzamiento; si hay correcciones se incrementa N;
@@ -32,7 +32,7 @@ El proyecto utiliza un versionado simple inspirado en SemVer:
 
 Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. No existe una fecha obligatoria para estas actualizaciones. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
 
-Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas.
+Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable. Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas.
 
 ---
 
@@ -384,7 +384,7 @@ Los problemas técnicos y los cambios detectados automáticamente podrán revisa
 
 # v1.7.0 - Accesibilidad y teclado
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -402,7 +402,7 @@ Reforzar la accesibilidad de la interfaz principal del Hub y su uso sin mouse.
 - [x] validar localmente Alpha.2;
 - [x] documentar los atajos, el alcance y las limitaciones;
 - [x] validar localmente Beta.1 (16 de diciembre de 2026);
-- [x] preparar paquete definitivo v1.7.0, caché v111; despliegue y validación pública por comprobar después del push.
+- [x] paquete definitivo v1.7.0, caché v111; publicado en `811c160`, GitHub Actions 49935240005 exitoso. Validación pública específica no documentada.
 
 **Límites de validación:** auditoría exhaustiva de controles de visores, lectores de pantalla reales y contraste de todos los componentes y materiales fuera del alcance comprobado. No se afirma conformidad WCAG completa.
 
@@ -412,46 +412,40 @@ La interfaz será más consistente para usuarios de teclado y tecnologías de as
 
 ---
 
-# v1.8.0 - Configuración portátil
+# v1.8.0 - Configuración portátil e identidad técnica
 
-**Estado:** Visión futura
+**Estado:** Publicada · actual
 
 ## Objetivo
 
 Permitir respaldar y restaurar las preferencias visuales del Hub.
 
-## Planeado
-
-- [ ] exportar configuración a JSON;
-- [ ] importar una configuración compatible;
-- [ ] validar versión y valores antes de aplicarlos;
-- [ ] mantener las preferencias locales como comportamiento predeterminado;
-- [ ] permitir trasladar una configuración entre navegadores o equipos.
-
-## Resultado esperado
-
-La personalización dejará de depender exclusivamente del almacenamiento de un solo navegador.
-
----
-
-# v1.9.0 - Acerca de PW Hub
-
-**Estado:** Visión futura
-
-## Objetivo
-
 Crear una ficha técnica compacta que documente identidad, arquitectura, tecnologías y evolución del proyecto.
 
 ## Planeado
 
-- [ ] mostrar la versión actual;
-- [ ] resumir tecnologías utilizadas;
-- [ ] enlazar Changelog y Roadmap;
-- [ ] incluir créditos técnicos del proyecto;
-- [ ] ofrecer acceso desde la paleta `Ctrl + K` si ya existe;
-- [ ] mantener esta información separada del contenido académico de U1-U5.
+- [x] exportar configuración a JSON (Alpha.1);
+- [x] importar una configuración compatible (Alpha.1, confirmación explícita);
+- [x] validar versión y valores antes de aplicarlos (Alpha.1);
+- [x] mantener las preferencias locales como comportamiento predeterminado;
+- [x] permitir trasladar una configuración entre navegadores o equipos mediante el JSON; transferencia real entre equipos o navegadores pendiente de comprobación específica.
+- [x] mostrar la versión de distribución (Alpha.2);
+- [x] resumir tecnologías y arquitectura utilizadas;
+- [x] enlazar Changelog y Roadmap;
+- [x] incluir autoría y créditos técnicos del proyecto;
+- [x] ofrecer acceso desde un botón flotante izquierdo, el pie y la paleta `Ctrl + K`;
+- [x] mantener esta información separada del contenido académico de U1-U5.
+- [x] alpha.1: aprobada localmente por el autor; exportación JSON aportada (esquema 1);
+- [x] alpha.2: incorporar apartado Acerca de PW Hub;
+- [x] alpha.2: ficha técnica aprobada visualmente por el autor, quien solicitó un acceso flotante independiente;
+- [x] alpha.2.1: acceso flotante izquierdo aprobado localmente por el autor; Acerca fuera de Explorar;
+- [x] beta.1: consolidar documentación y versionado, caché v115;
+- [x] beta.1: integración aprobada localmente por el autor el 16 de diciembre de 2026;
+- [x] preparar paquete definitivo v1.8.0, caché v116; publicación, despliegue y validación pública por comprobar después del push.
 
 ## Resultado esperado
+
+La personalización dejará de depender exclusivamente del almacenamiento de un solo navegador.
 
 PW Hub contará con una identidad técnica propia y una referencia clara de su versión antes del siguiente salto mayor.
 
@@ -483,11 +477,11 @@ PW Hub podrá instalarse opcionalmente como aplicación sin dejar de funcionar c
 
 # Generación 2 - Perfeccionamiento y preservación digital
 
-**Alcance:** v2.1.0–v3.0.0. Propuestas aprobadas para el roadmap, no compromisos de desarrollo. La meta v3.0.0 depende de que exista utilidad real. La internacionalización queda como idea opcional sin versión asignada.
+**Alcance:** v2.1.0–v2.5.0 y v3.0.0. Se agrupan las propuestas originales por parejas, conservando integridad y preservación como metas separadas. Propuestas aprobadas para el roadmap, no compromisos de desarrollo. La meta v3.0.0 depende de que exista utilidad real. La internacionalización queda como idea opcional sin versión asignada.
 
 ---
 
-# v2.1.0 - Exploración inteligente
+# v2.1.0 - Exploración inteligente y perfiles
 
 **Estado:** Visión futura · propuesta
 
@@ -495,29 +489,14 @@ PW Hub podrá instalarse opcionalmente como aplicación sin dejar de funcionar c
 
 Facilitar la consulta de los trabajos existentes sin añadir nuevas actividades académicas.
 
+Ampliar la configuración portátil de v1.8.0 para gestionar varias configuraciones visuales.
+
 ## Planeado
 
 - [ ] detectar puntos de entrada de proyectos existentes y agrupar recursos relacionados;
 - [ ] clasificar recursos por tecnología y tipo de actividad;
 - [ ] incorporar metadatos opcionales mediante hub.json sin sustituir el catálogo editorial;
 - [ ] ampliar los favoritos locales existentes y los filtros;
-
-## Resultado esperado
-
-Una colección académica más fácil de recorrer, sin modificar las evidencias originales.
-
----
-
-# v2.2.0 - Perfiles de apariencia
-
-**Estado:** Visión futura · propuesta
-
-## Objetivo
-
-Ampliar la configuración portátil de v1.8.0 para gestionar varias configuraciones visuales.
-
-## Planeado
-
 - [ ] crear, duplicar, renombrar y eliminar perfiles locales;
 - [ ] conservar materiales, colores, movimiento y contenido visible por perfil;
 - [ ] importar y exportar perfiles validados;
@@ -525,11 +504,13 @@ Ampliar la configuración portátil de v1.8.0 para gestionar varias configuracio
 
 ## Resultado esperado
 
+Una colección académica más fácil de recorrer, sin modificar las evidencias originales.
+
 Cambiar de apariencia sin reconstruir manualmente las preferencias ni requerir cuentas.
 
 ---
 
-# v2.3.0 - Centro de notificaciones
+# v2.2.0 - Notificaciones y almacenamiento
 
 **Estado:** Visión futura · propuesta
 
@@ -537,29 +518,14 @@ Cambiar de apariencia sin reconstruir manualmente las preferencias ni requerir c
 
 Reunir los avisos técnicos existentes en una interfaz consultable.
 
+Complementar la PWA de v2.0.0 con control selectivo de recursos offline.
+
 ## Planeado
 
 - [ ] centralizar avisos de actualización, sincronización, diagnóstico y almacenamiento;
 - [ ] guardar un historial local acotado con estado leído/no leído;
 - [ ] permitir controlar y limpiar los avisos;
 - [ ] evitar avisos académicos artificiales y duplicados;
-
-## Resultado esperado
-
-Consultar avisos relevantes sin interrumpir el uso normal del Hub.
-
----
-
-# v2.4.0 - Gestión de almacenamiento
-
-**Estado:** Visión futura · propuesta
-
-## Objetivo
-
-Complementar la PWA de v2.0.0 con control selectivo de recursos offline.
-
-## Planeado
-
 - [ ] inventariar cachés propias y estimar tamaños por categoría;
 - [ ] permitir preparar unidades para consulta offline y comprobar su disponibilidad;
 - [ ] liberar recursos no esenciales de forma selectiva;
@@ -567,11 +533,13 @@ Complementar la PWA de v2.0.0 con control selectivo de recursos offline.
 
 ## Resultado esperado
 
+Consultar avisos relevantes sin interrumpir el uso normal del Hub.
+
 Administrar el espacio local sin perder la interfaz esencial ni las preferencias.
 
 ---
 
-# v2.5.0 - Analítica académica avanzada
+# v2.3.0 - Analítica académica y explorador de código
 
 **Estado:** Visión futura · propuesta
 
@@ -579,29 +547,14 @@ Administrar el espacio local sin perder la interfaz esencial ni las preferencias
 
 Profundizar en la colección académica cerrada y la evolución del software.
 
+Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
+
 ## Planeado
 
 - [ ] analizar lenguajes, extensiones, tamaños y distribución de evidencias;
 - [ ] mostrar estadísticas académicas sin alterar los datos de cierre;
 - [ ] incorporar un visor de evolución con capturas históricas disponibles;
 - [ ] distinguir estadísticas del repositorio de datos académicos; no rastrear visitantes;
-
-## Resultado esperado
-
-Comprender mejor los trabajos y la evolución histórica de PW Hub.
-
----
-
-# v2.6.0 - Explorador de código
-
-**Estado:** Visión futura · propuesta
-
-## Objetivo
-
-Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
-
-## Planeado
-
 - [ ] incorporar resaltado de sintaxis y números de línea;
 - [ ] permitir buscar y copiar fragmentos, ajustar fuente y tamaño;
 - [ ] navegar mediante árbol de archivos y pestañas;
@@ -610,11 +563,13 @@ Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
 
 ## Resultado esperado
 
+Comprender mejor los trabajos y la evolución histórica de PW Hub.
+
 Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
 
 ---
 
-# v2.7.0 - Laboratorio de apariencia
+# v2.4.0 - Personalización y exploración avanzada
 
 **Estado:** Visión futura · propuesta
 
@@ -622,29 +577,14 @@ Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
 
 Ampliar las opciones de personalización visual existentes.
 
+Facilitar la exploración visual y textual de las evidencias originales.
+
 ## Planeado
 
 - [ ] editar paletas, materiales, fondos y geometría dentro de límites seguros;
 - [ ] ajustar tipografía, densidad, tarjetas y movimiento;
 - [ ] previsualizar y cancelar cambios antes de aplicarlos;
 - [ ] validar contraste, movimiento reducido y rendimiento móvil;
-
-## Resultado esperado
-
-Mayor libertad visual sin comprometer legibilidad ni estabilidad.
-
----
-
-# v2.8.0 - Galería y búsqueda avanzada
-
-**Estado:** Visión futura · propuesta
-
-## Objetivo
-
-Facilitar la exploración visual y textual de las evidencias originales.
-
-## Planeado
-
 - [ ] reunir imágenes, diseños, capturas y presentaciones en una galería;
 - [ ] indexar contenido compatible de HTML, CSS, JavaScript, Markdown, TXT y JSON;
 - [ ] buscar texto extraíble de PDF cuando sea viable;
@@ -652,11 +592,13 @@ Facilitar la exploración visual y textual de las evidencias originales.
 
 ## Resultado esperado
 
+Mayor libertad visual sin comprometer legibilidad ni estabilidad.
+
 Localizar evidencias por su contenido y apariencia sin alterar los archivos.
 
 ---
 
-# v2.9.0 - Integridad y rendimiento
+# v2.5.0 - Integridad y rendimiento
 
 **Estado:** Visión futura · propuesta
 

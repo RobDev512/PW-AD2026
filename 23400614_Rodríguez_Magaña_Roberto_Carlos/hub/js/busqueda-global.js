@@ -19,6 +19,7 @@
         { titulo: "Historial", detalle: "Cronología académica y técnica", destino: "historial", secciones: ["historial"] },
         { titulo: "Roadmap", detalle: "Versiones publicadas y planeadas", destino: "roadmap", secciones: ["roadmap"] },
         { titulo: "Diagnóstico", detalle: "Estado técnico, Service Worker, caché y rutas de evidencias", destino: "diagnostico", secciones: ["diagnostico"] },
+        { titulo: "Acerca de PW Hub", detalle: "Identidad técnica, versión, arquitectura, tecnologías y créditos", destino: "acerca", secciones: [] },
         { titulo: "Documentación", detalle: "README, Historial y Roadmap Markdown", destino: "documentacion", secciones: ["documentacion"] }
     ];
 

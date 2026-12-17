@@ -1,0 +1,13 @@
+/* Configuración portátil: controles compatibles con todos los materiales. */
+.pw-portatil { min-width: 0; }
+.pw-portatil-acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pw-portatil-boton { font: inherit; font-size: .85rem; font-weight: 650; min-height: 42px; padding: 9px 10px; border: 1px solid #74899b; border-radius: 10px; background: #142331; color: #f4f7fa; cursor: pointer; overflow-wrap: anywhere; }
+.pw-portatil-boton:hover { background: #233b4c; border-color: #b4c6d4; }
+.pw-portatil .pw-portatil-nota, .pw-portatil .pw-portatil-estado { font-size: .79rem; line-height: 1.5; margin: 9px 0 0; }
+.pw-portatil-estado:empty { margin: 0; }
+.pw-portatil-revision { margin-top: 12px; padding: 12px; border: 1px solid #74899b; border-radius: 12px; background: #0c151e; color: #f4f7fa; overflow-wrap: anywhere; }
+.pw-portatil-revision h4 { margin: 0 0 8px; font-size: .95rem; color: #f4f7fa; }
+.pw-portatil .pw-portatil-revision p { font-size: .8rem; color: #c2d2df; line-height: 1.5; margin: 0 0 10px; }
+.pw-portatil [hidden] { display: none !important; }
+@media (max-width: 360px) { .pw-portatil-acciones { grid-template-columns: 1fr; } }
+@media (forced-colors: active) { .pw-portatil-boton, .pw-portatil-revision { border: 1px solid ButtonText; } }

@@ -35,6 +35,7 @@
         "historial",
         "roadmap",
         "diagnostico",
+        "acerca",
         "documentacion"
     ]);
 
@@ -49,6 +50,7 @@
         historial: "#historial",
         roadmap: "#roadmap",
         diagnostico: "#diagnostico",
+        acerca: "#acerca",
         documentacion: "#documentacion"
     };
 
@@ -613,7 +615,8 @@
                 "estadisticas",
                 "historial",
                 "roadmap",
-                "diagnostico"
+                "diagnostico",
+                "acerca"
             ].includes(
                 destino
             )
@@ -878,6 +881,8 @@
                 "Roadmap - PW Hub",
             diagnostico:
                 "Diagnóstico - PW Hub",
+            acerca:
+                "Acerca de PW Hub",
             documentacion:
                 "Documentación - PW Hub"
         };

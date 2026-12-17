@@ -1,11 +1,44 @@
 # Changelog de PW Hub
 
+## v1.8.0 - Configuración portátil e identidad técnica (paquete definitivo, 2026-12-16)
+
+- Alpha.1, Alpha.2.1 y Beta.1 aprobadas localmente por el autor; Alpha.2 validada con ajuste de acceso resuelto en Alpha.2.1.
+- Configuración portátil con esquema JSON 1 y confirmación previa; ficha técnica Acerca de PW Hub con acceso flotante izquierdo, pie y búsqueda global.
+- Roadmap reorganizado: 13 versiones en la primera generación, 6 en la segunda y tercera abierta. Se conservan las funcionalidades previstas.
+- Caché v116; versionado y documentación consolidados sin cambiar el comportamiento aprobado ni las evidencias académicas. Base publicada v1.7.0 (`811c160`, Actions 49935240005 exitoso). Publicación y validación pública de v1.8.0 por comprobar después del push. Transferencia real entre equipos o navegadores pendiente de comprobación específica.
+
+## v1.8.0-beta.1 - Consolidación de configuración portátil e identidad técnica (candidato local)
+
+- Alpha.2.1 aprobada localmente por el autor. Se conserva el acceso flotante izquierdo y la ficha técnica, junto con la búsqueda global y el pie.
+- Consolidación del esquema JSON 1, las instrucciones de respaldo y restauración y el roadmap de 19 versiones. Sin cambios funcionales respecto a Alpha.2.1.
+- Caché v115; aprobada localmente por el autor el 16 de diciembre de 2026. La transferencia real entre equipos o navegadores sigue pendiente de comprobación específica.
+
+## v1.8.0-alpha.2.1 - Acceso flotante a la identidad técnica (candidato local)
+
+- Alpha.2 aprobada visualmente por el autor, con solicitud de sustituir el acceso de Explorar.
+- Acceso circular independiente en la esquina inferior izquierda, icono de exclamación dentro de un círculo, adaptación móvil y foco accesible. Explorar recupera su visibilidad original según las secciones habilitadas.
+- Se conserva la ficha técnica, su hash, el pie, la búsqueda global y el esquema JSON 1. Caché v114. Aprobada localmente por el autor.
+
+## v1.8.0-alpha.2 - Identidad técnica (candidato local)
+
+- Alpha.1 aprobada por el autor, con respaldo JSON de esquema 1.
+- Nueva vista Acerca de PW Hub: ficha de distribución, arquitectura, tecnologías, evolución y autoría; enlaces a Changelog, Roadmap y repositorio.
+- Accesos por Explorar, pie de página, hash y búsqueda global; vista estructural sin nuevas preferencias. Se conserva la configuración portátil y el esquema JSON 1.
+- Caché v113. Aprobada visualmente con ajuste de acceso, resuelto en Alpha.2.1.
+
+## v1.8.0-alpha.1 - Configuración portátil (candidato local, 2026-12-16)
+
+- Base publicada v1.7.0 (`811c160`), Actions 49935240005 exitoso.
+- Exportar preferencias a JSON con esquema independiente v1; importar únicamente campos completos y compatibles, revisar antes de confirmar, cancelar sin cambios y guardar localmente. Se excluyen evidencias, favoritos, actividad, cachés y datos de GitHub.
+- Roadmap agrupado: v1.8 integra v1.9; v2.1–v2.4 integran pares de propuestas previas, v2.5 conserva integridad y v3.0 preservación digital. 19 versiones enumeradas, 11 publicadas.
+- Caché v112. El apartado Acerca de PW Hub se reserva para Alpha.2. Aprobada localmente por el autor.
+
 ## v1.7.0 - Accesibilidad y teclado (paquete definitivo, 2026-12-16)
 
 - Alpha.1.1 y Alpha.2 validadas por el autor; Beta.1 aprobada localmente el 16 de diciembre de 2026.
 - Paquete definitivo (v111): consolida los identificadores de versión, README, roadmap e historial sin cambiar el comportamiento aprobado de navegación, configuración, búsqueda y anuncios dinámicos.
 - Se conservan las preferencias y las evidencias académicas. No se declara conformidad integral WCAG; quedan fuera del alcance comprobado la auditoría exhaustiva de visores, lectores de pantalla reales y contraste de todos los componentes y materiales.
-- Base publicada v1.6.0 (`48cd825`). Despliegue y validación pública de v1.7.0 por comprobar después del push.
+- Base publicada v1.6.0 (`48cd825`). Publicada en `811c160`, Actions 49935240005 exitoso; validación pública específica no documentada.
 
 ## v1.7.0-beta.1 - Consolidación de accesibilidad (candidato local, 2026-12-16)
 

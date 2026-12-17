@@ -1785,3 +1785,29 @@ Se publicó el diagnóstico y la actividad del repositorio con caché v106. El d
 **Fuente:** Alpha.1, Alpha.1.1, Alpha.2, Beta.1 y aceptación del autor
 
 El autor detectó en Alpha.1 el enfoque incorrecto del contenedor principal. Alpha.1.1 corrigió el salto al encabezado visible y fue aprobada; Alpha.2 reforzó la búsqueda por teclado, el contraste y los anuncios dinámicos y fue aprobada localmente. El autor confirmó el funcionamiento de Beta.1 (v110) el 16 de diciembre de 2026. El paquete definitivo usa caché v111, conserva el comportamiento aprobado y no altera las evidencias ni preferencias. Su despliegue y validación pública se comprueban después del push. No se declara conformidad integral WCAG.
+
+---
+
+### Publicación de PW Hub v1.7.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día (hora local del despliegue)
+**Fuente:** GitHub (`811c160`), Actions 49935240005 y registro de Git del autor
+
+Se publicó la mejora de accesibilidad y teclado con caché v111. El despliegue terminó correctamente, con 14 archivos seleccionados, HEAD y origin/main coincidentes e integridad de Git con código 0. No se documentó una validación pública específica de esta versión.
+
+---
+
+### Validación local de PW Hub v1.8.0
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día de aprobación local
+**Fuente:** Alpha.1, Alpha.2, Alpha.2.1, Beta.1 y registros de PowerShell del autor
+
+El autor validó la exportación e importación de preferencias JSON (esquema 1), la ficha técnica y su acceso flotante izquierdo independiente. Aprobó Alpha.2.1 y Beta.1 (v115). Los registros de las cuatro etapas suman 847 respuestas HTTP 200 y cinco 304, sin respuestas HTTP de error registradas. El roadmap se reorganizó en 19 versiones enumeradas, sin descartar las funcionalidades previstas. El paquete definitivo utiliza caché v116 y conserva el comportamiento aprobado. Publicación y validación pública por comprobar después del push. No se alteran evidencias ni se incluyen preferencias personales en el repositorio.

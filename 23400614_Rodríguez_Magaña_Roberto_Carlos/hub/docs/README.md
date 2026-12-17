@@ -4,9 +4,21 @@ PW Hub es el portafolio académico de **Programación Web** de Roberto Carlos Ro
 
 ## Estado actual
 
-**Versión de este paquete: v1.7.0 - Accesibilidad y teclado · caché v111**
+**Versión de este paquete: v1.8.0 - Configuración portátil e identidad técnica · caché v116**
 
-Base publicada de referencia: v1.6.0 (`48cd825`), caché v106, con despliegue GitHub Pages exitoso y carga pública confirmada por el autor el 16 de diciembre de 2026. La detección de cambios reales entre snapshots sigue pendiente de comprobación específica. Alpha.1.1, Alpha.2 y Beta.1 de v1.7.0 se aprobaron localmente. El paquete definitivo conserva el comportamiento aprobado y está preparado para publicación; el despliegue y la validación pública se comprueban después del push.
+Base publicada v1.7.0 (`811c160`), caché v111, Actions 49935240005 exitoso. Alpha.1 de v1.8.0 fue aprobada por el autor. Alpha.2 fue aprobada visualmente por el autor, con solicitud de cambiar el acceso. Alpha.2.1 fue aprobada por el autor. Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; su despliegue y validación pública se comprueban después del push. La detección de cambios reales entre snapshots sigue pendiente de comprobación específica.
+
+Configuración portátil: exporta `PW-Hub-configuracion.json` con formato `pw-hub-configuracion`, versión de esquema 1 y preferencias de apariencia, densidad, movimiento, efectos y secciones visibles. La importación exige todos los campos permitidos, tipos correctos, material y paleta compatibles, Resumen académico visible y máximo 64 KiB. Revisa el resumen antes de aplicar; cancelar o cerrar el panel descarta la propuesta. Un error de almacenamiento no aplica la importación. El formato no incluye favoritos, actividad, cachés, evidencias ni datos de GitHub; no requiere red.
+
+Acerca de PW Hub (`#acerca`) es una vista técnica independiente del catálogo: muestra versión de la interfaz, arquitectura, tecnologías, evolución, autoría y enlaces a documentación. Disponible desde el botón circular flotante de la izquierda, el pie y la búsqueda global, incluso con vistas opcionales ocultas. No pertenece a Explorar. No agrega una preferencia al esquema JSON 1 ni modifica las evidencias. La caché indicada es la prevista para la distribución; el estado activo se verifica en Diagnóstico.
+
+### Validación de v1.8.0
+
+La configuración portátil utiliza un esquema independiente del número de versión del Hub. Para comprobarla, exportar las preferencias actuales, modificar temporalmente la apariencia, seleccionar el JSON, cancelar y verificar que no se aplicó; importar de nuevo, confirmar y recargar. Conservar un respaldo antes de probar una configuración distinta. El autor confirmó la exportación e importación en Alpha.1 y el funcionamiento de la ficha y el acceso flotante en Alpha.2.1. La transferencia real entre equipos o navegadores sigue sin comprobación específica. No se exportan credenciales ni evidencias.
+
+Comprobar Acerca de PW Hub con el botón de exclamación inferior izquierdo, la búsqueda global y el enlace del pie. Debe quedar fuera de Explorar y conservar el foco visible, la navegación contextual y el diseño adaptable. La ficha informa la versión de distribución, no necesariamente la del controlador activo; revisar ambas en Diagnóstico después de actualizar.
+
+El roadmap reúne las antiguas v1.8.0 y v1.9.0 y agrupa las propuestas posteriores a v2.0.0; conserva 19 versiones enumeradas, 11 publicadas antes de v1.8.0 y 12 con su publicación estable. El porcentaje representa versiones publicadas, no el esfuerzo de desarrollo.
 
 El modo presentación ofrece 29 diapositivas (resumen, destacados, índice, una por cada uno de los 25 trabajos registrados y conclusiones generales), con acceso directo desde el índice, mediante iconos, flechas del teclado y pantalla completa cuando el navegador la permite. Las diapositivas individuales muestran vistas HTML estáticas aisladas, fragmentos de Markdown/JavaScript y miniaturas de documentos originales; solo se carga la actividad visible. La barra inferior permanece fija y solo el contenido central se desplaza cuando es necesario. Respeta la preferencia de movimiento del Hub y del sistema. El control de impresión conserva un resumen de dos páginas independiente de las diapositivas individuales y usa estilos A4 con el fondo, colores y acento de la apariencia activa (los efectos dinámicos se representan de forma estática), conserva los enlaces públicos y establece temporalmente un título descriptivo para sugerir el nombre del PDF. El diálogo del navegador controla finalmente el nombre, tamaño de papel y guardado. El acceso a presentación flota sobre Configuración (y sobre Buscar en móvil). Buscar actualizaciones se ubica en Configuración con su estado y última consulta; se conserva el aviso de actualización global. Para preservar los fondos en PDF puede ser necesario activar Gráficos de fondo en el diálogo de impresión. El roadmap distingue tres generaciones: la segunda es opcional y la tercera no tiene versiones comprometidas.
 
@@ -268,7 +280,7 @@ Los estados reconocidos son:
 - Planeada;
 - Visión futura.
 
-El roadmap conserva las versiones v1.0.0–v1.2.2 como antecedentes. v1.3.0 se dedica al cierre académico; las propuestas originalmente asignadas a Proyectos inteligentes y GitHub se conservan como mejoras futuras sin versión comprometida. v1.4.0–v2.0.0 mantienen sus objetivos anteriores. El roadmap organiza 24 versiones enumeradas en las primeras dos generaciones; la tercera permanece abierta. Las propuestas de segunda generación son opcionales y revisables.
+El roadmap conserva las versiones v1.0.0–v1.2.2 como antecedentes. v1.3.0 se dedica al cierre académico; las propuestas originalmente asignadas a Proyectos inteligentes y GitHub se conservan como mejoras futuras sin versión comprometida. Las propuestas v1.8 y v1.9 se agrupan en v1.8; las de segunda generación se combinan por pares sin descartar tareas. El roadmap organiza 19 versiones enumeradas en las primeras dos generaciones; la tercera permanece abierta. Las propuestas de segunda generación son opcionales y revisables.
 
 ---
 
@@ -284,7 +296,7 @@ v1.2.2  Hotfix móvil sobre v1.2.1
 v1.3.0  Cierre académico e integración definitiva
 v1.4.0  Ciclo de actualización controlada
 v1.5.0  Presentación y exportación
-v1.9.0  Última actualización menor de la serie v1
+v1.8.0  Última actualización menor prevista de la serie v1
 v2.0.0  Siguiente salto mayor
 ```
 
