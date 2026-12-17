@@ -1,12 +1,13 @@
 # Changelog de PW Hub
 
-## v2.1.0 - Exploración inteligente y perfiles (paquete definitivo local, 2026-12-17)
+## v2.1.0 - Exploración inteligente y perfiles (publicada, 2026-12-17)
 
 - Exploración por tecnologías, formatos y actividad; agrupación de recursos, metadatos complementarios, búsqueda por recursos, favoritos primero y filtros compartibles.
 - Perfiles locales con creación, aplicación, duplicación, renombrado, actualización, eliminación e importación/exportación individual; esquema 1 y preferencias existentes conservados.
 - Centro de configuración de cinco categorías, navegación adaptable y Acerca de integrado, sin botón flotante; accesos anteriores conservados. Liquid Glass con refracción geométrica y contraste aprobado en superficies seleccionadas; fallback CSS en móvil y motores sin refracción SVG.
 - Beta.6 (v129) aprobada localmente por el autor. El paquete definitivo usa caché v130; sustituye el paquete v126 no publicado. Sin nuevas funciones ni cambios académicos.
-- Publicación y comprobaciones integrales del paquete definitivo pendientes. Base publicada confirmada v2.0.0; 13/20 versiones (65 %), 14/20 (70 %) tras confirmar el despliegue de v2.1.0.
+- Paquete definitivo aprobado localmente por el autor; publicado en `01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso). Progreso general 14/20 (70 %), segunda generación 1/6.
+- Consolidación documental: caché v131 para renovar los documentos del shell; sin cambios de funcionalidad ni de versión. Quedan sin evidencia específica las pruebas de instalación móvil, reapertura offline y compatibilidad entre navegadores.
 
 ## 2.1.0-beta.6 - Acerca de en Configuración (candidato local, 2026-12-17)
 

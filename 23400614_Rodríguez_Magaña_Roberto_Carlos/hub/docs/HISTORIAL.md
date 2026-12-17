@@ -1872,3 +1872,16 @@ El autor aprobó el contraste y aspecto del Liquid Glass de Beta.5 (v128), con c
 **Fuente:** Aceptación del autor en la conversación de desarrollo
 
 El autor aprobó Beta.6 (v129) y autorizó cerrar el desarrollo de v2.1.0. Se prepara la distribución definitiva con caché v130, manteniendo el motor Liquid Glass y la configuración de cinco categorías. No se registran todavía un commit, un despliegue ni una validación integral del paquete definitivo. El progreso de publicación permanece en 13/20 versiones.
+
+---
+
+### Publicación de PW Hub v2.1.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-17
+**Precisión:** Día de publicación
+**Fuente:** Git del autor, GitHub (`01d4393`) y Actions 50013123579
+
+El autor aprobó el paquete definitivo v130. Se publicaron 30 archivos (21 modificados y 9 nuevos), con 1510 inserciones y 1011 eliminaciones. HEAD y origin/main coincidieron; GitHub Pages completó correctamente la ejecución 50013123579 para el commit `01d4393545f53c02efafed3bf821bf8b47c0ac67`. Los dos elementos no rastreados de CinePass quedaron fuera del commit. El autor confirmó la limpieza de los ZIP incrementales. Progreso publicado: 14/20 (70 %); segunda generación: 1/6. Se prepara la consolidación documental con caché v131 para actualizar los documentos del shell sin cambiar la versión 2.1.0 ni sus funciones. No se da por comprobada la instalación móvil, la reapertura offline ni la compatibilidad entre navegadores.

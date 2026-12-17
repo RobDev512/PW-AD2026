@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v130**
+**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v131**
 
-Base publicada actual: v2.0.0 (`37f341e`), caché v120, GitHub Pages 49955133129 exitoso y cierre confirmado por el autor el 16 de diciembre de 2026. Primera generación completada. Alpha.1 de v2.1.0 fue aprobada por el autor. Alpha.2 aprobada localmente por el autor. Beta.1 incorpora el centro de configuración solicitado y fue aceptada con una solicitud de agrupación móvil. Beta.2 aceptada por el autor con solicitud de integrar Actualizaciones en móvil. Beta.3 aceptada localmente. Beta.4 reabre el cierre: configuración compacta también en escritorio y piloto óptico Liquid Glass. Beta.5 amplía el material y refuerza la legibilidad; aceptada visualmente por el autor. Beta.6 traslada Acerca de al Centro de configuración y fue aprobada localmente por el autor el 17 de diciembre de 2026. Paquete definitivo v2.1.0 (v130) preparado, pendiente de validación integral y publicación.
+Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. La revisión documental usa caché v131 sin cambios funcionales.
 
 Base anterior: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y despliegue confirmados. El roadmap se reorganiza sin descartar funcionalidades.
 
@@ -34,7 +34,7 @@ El proyecto utiliza un versionado simple inspirado en SemVer:
 
 Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. La única fecha de revisión programada es la de v3.1.0; es orientativa y depende de la publicación previa de v3.0.0. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
 
-Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas. Nueva planificación: 20 versiones enumeradas (13 + 6 + 1), 13 publicadas; 65 % general. Al confirmar la publicación de v2.1.0, serán 14/20 (70 %). La reducción de 68.42 % a 65 % se debe exclusivamente al nuevo denominador.
+Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas. Nueva planificación: 20 versiones enumeradas (13 + 6 + 1). El cambio de denominador redujo el progreso de 68.42 % a 65 % antes de publicar v2.1.0. Con la publicación confirmada de v2.1.0, el avance es 14/20 (70 %), con 1/6 de la segunda generación.
 
 ---
 
@@ -496,7 +496,7 @@ PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar co
 
 # v2.1.0 - Exploración inteligente y perfiles
 
-**Estado:** En desarrollo · paquete definitivo local, a la espera del despliegue
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -529,8 +529,10 @@ Ampliar la configuración portátil de v1.8.0 para gestionar varias configuracio
 - [x] Beta.6 (candidato local): Acerca de como quinta categoría, sin botón flotante;
 - [x] Beta.6: aceptación local del autor;
 - [x] v2.1.0: paquete definitivo local (caché v130), sin cambios funcionales;
-- [ ] validación integral del paquete definitivo;
-- [ ] publicación estable.
+- [x] aprobación local del paquete definitivo por el autor y comprobaciones de sintaxis, Git y carga HTTP;
+- [x] publicación estable en `01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso);
+- [x] consolidación documental del cierre (caché v131);
+- [ ] evidencia específica de instalación móvil, reapertura offline y compatibilidad entre navegadores.
 
 ## Resultado esperado
 
