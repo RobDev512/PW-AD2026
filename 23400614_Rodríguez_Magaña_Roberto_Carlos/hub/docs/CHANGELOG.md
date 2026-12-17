@@ -9,6 +9,7 @@
 - Paquete definitivo aprobado localmente por el autor; publicado en `01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso). Progreso general 14/20 (70 %), segunda generación 1/6.
 - Consolidación documental: caché v131 para renovar los documentos del shell; sin cambios de funcionalidad ni de versión. En ese momento aún no se había comunicado la validación específica de instalación móvil, reapertura offline y compatibilidad entre navegadores.
 - Validación posterior (17 de diciembre de 2026): El 17 de diciembre de 2026, el autor confirmó el funcionamiento de la instalación móvil, la reapertura sin conexión y la compatibilidad funcional entre los navegadores probados (Edge, Chrome, Firefox y Safari, según su confirmación de todas las pruebas propuestas). Validación manual comunicada por el autor; no se adjuntaron capturas ni versiones de navegador o dispositivo. No implica compatibilidad universal ni disponibilidad offline de todos los recursos. Caché v132 para distribuir el registro actualizado; sin cambios funcionales.
+- La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). En la revisión posterior del Roadmap, el autor ratificó que todas las pruebas funcionaban, incluyendo la actualización desde la ventana instalada y la reconexión; se registra su confirmación manual, sin evidencia individual adjunta. Caché v133 para distribuir la ratificación; sin cambios funcionales.
 
 ## 2.1.0-beta.6 - Acerca de en Configuración (candidato local, 2026-12-17)
 
@@ -67,7 +68,7 @@
 - Instrucciones animadas, 13 etiquetas del curso, comprobación de solo lectura del shell activo (100 entradas previstas) y ciclo controlado de actualización con protección de otras ventanas.
 - Alpha.1, Alpha.2 y Beta.1 aprobadas localmente; registros con 746 respuestas HTTP 200 y cinco 304, sin errores HTTP registrados. Caché v120; se conserva el comportamiento aprobado y se consolida el versionado, la documentación y el historial.
 - Primera generación: 13/13 versiones al publicar; roadmap general 13/19. Base publicada v1.8.0 (`36485f6`, Actions 49945624528 exitoso). Publicación y despliegue confirmados en `37f341e` y Actions 49955133129 exitoso.
-- Se conserva GitHub Pages automático y se documenta la advertencia de Node.js 20. Al cierre de v2.0.0 quedaban pendientes la instalación móvil, reapertura offline, reconexión y actualización instalada; las dos primeras fueron confirmadas posteriormente por el autor en v2.1.0. No se garantiza disponibilidad offline de todos los recursos ni compatibilidad universal. Sin modificaciones de evidencias académicas.
+- Se conserva GitHub Pages automático y se documenta la advertencia de Node.js 20. Al cierre de v2.0.0 quedaban pendientes la instalación móvil, reapertura offline, reconexión y actualización instalada; todas fueron confirmadas posteriormente por el autor en v2.1.0 mediante su validación y ratificación manual. No se garantiza disponibilidad offline de todos los recursos ni compatibilidad universal. Sin modificaciones de evidencias académicas.
 
 ## v2.0.0-beta.1 - Consolidación de PW Hub instalable (candidato local)
 
