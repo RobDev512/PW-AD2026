@@ -4,13 +4,32 @@ PW Hub es el portafolio académico de **Programación Web** de Roberto Carlos Ro
 
 ## Estado actual
 
-**Versión de este paquete: v1.8.0 - Configuración portátil e identidad técnica · caché v116**
+**Versión de este paquete: 2.0.0 - PW Hub instalable · caché v120**
 
-Base publicada v1.7.0 (`811c160`), caché v111, Actions 49935240005 exitoso. Alpha.1 de v1.8.0 fue aprobada por el autor. Alpha.2 fue aprobada visualmente por el autor, con solicitud de cambiar el acceso. Alpha.2.1 fue aprobada por el autor. Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; su despliegue y validación pública se comprueban después del push. La detección de cambios reales entre snapshots sigue pendiente de comprobación específica.
+Base publicada actual: v1.8.0 (`36485f6`), caché v116, Actions 49945624528 exitoso. Alpha.1 de v2.0.0 incorpora instalación opcional, manifiesto, iconos y orientación manual. Alpha.2 aprobada localmente por el autor el 16 de diciembre de 2026. Beta.1 (v119) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v2.0.0 (v120) conserva el comportamiento aprobado y culmina la primera generación al publicarse. Publicación y despliegue por verificar después del push.
+
+Base anterior: v1.7.0 (`811c160`), caché v111, Actions 49935240005 exitoso. Alpha.1 de v1.8.0 fue aprobada por el autor. Alpha.2 fue aprobada visualmente por el autor, con solicitud de cambiar el acceso. Alpha.2.1 fue aprobada por el autor. Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; su despliegue fue confirmado. La detección de cambios reales entre snapshots sigue pendiente de comprobación específica.
 
 Configuración portátil: exporta `PW-Hub-configuracion.json` con formato `pw-hub-configuracion`, versión de esquema 1 y preferencias de apariencia, densidad, movimiento, efectos y secciones visibles. La importación exige todos los campos permitidos, tipos correctos, material y paleta compatibles, Resumen académico visible y máximo 64 KiB. Revisa el resumen antes de aplicar; cancelar o cerrar el panel descarta la propuesta. Un error de almacenamiento no aplica la importación. El formato no incluye favoritos, actividad, cachés, evidencias ni datos de GitHub; no requiere red.
 
 Acerca de PW Hub (`#acerca`) es una vista técnica independiente del catálogo: muestra versión de la interfaz, arquitectura, tecnologías, evolución, autoría y enlaces a documentación. Disponible desde el botón circular flotante de la izquierda, el pie y la búsqueda global, incluso con vistas opcionales ocultas. No pertenece a Explorar. No agrega una preferencia al esquema JSON 1 ni modifica las evidencias. La caché indicada es la prevista para la distribución; el estado activo se verifica en Diagnóstico.
+
+### Instalación de PW Hub (v2.0.0)
+
+Alpha.1 fue aprobada por el autor en Edge. Alpha.2 conserva la identidad del manifiesto y añade instrucciones desplegables con viñetas, animación adaptada a movimiento reducido y un estado de copia local. El controlador responde con la versión y número de entradas obligatorias del shell que existen en su propia caché; no se escribe ni descarga al comprobar. Si el controlador no está disponible o no corresponde a la interfaz, el resultado queda sin comprobar. La indicación de red del navegador no garantiza acceso a Internet. El resultado completo no acredita disponibilidad de todos los documentos, servicios externos ni vídeo. Para actualizar desde la aplicación, cierra otras ventanas y pestañas del mismo portafolio si se solicita. No se requiere desinstalar ni borrar cachés.
+
+
+Desde Configuración → Instalar PW Hub, el botón abre la solicitud nativa cuando el navegador la ofrece; si no, muestra instrucciones. No hay instalación automática ni un indicador persistente que suponga que la app está instalada. El modo independiente se detecta con `display-mode: standalone` y el indicador de Safari cuando está disponible. El manifiesto usa inicio `./`, alcance `../` (solo la carpeta personal) y el identificador derivado del inicio estable, sin rutas absolutas dependientes del servidor. Los iconos de 192 y 512 px se reutilizan; la variante maskable usa el isotipo centrado con margen seguro. El manifiesto, los iconos y los controles forman parte del shell offline. La instalación requiere un contexto compatible (HTTPS o localhost), y la aplicación instalada no garantiza disponibilidad de todas las evidencias. Localhost y GitHub Pages son orígenes independientes: instalar en local no instala la versión pública. No se cambia el formato JSON 1.
+
+Validar en Edge: cargar y activar Alpha.1, comprobar el manifiesto en herramientas de desarrollo, abrir Configuración, instalar mediante el diálogo del navegador o su menú, abrir la ventana independiente y verificar Acerca de PW Hub y el acceso normal desde navegador. Para Alpha.2, cerrar otras pestañas, actualizar desde la ventana instalada, detener el servidor local y volver a abrir la aplicación desde Edge/Windows. Revisar la copia local, navegación, preferencias y evidencias previamente guardadas. Reiniciar el servidor y verificar reconexión. La instalación móvil queda pendiente. No se declara compatibilidad universal.
+
+### Validación integral de v2.0.0
+
+Beta.1 fue aprobada localmente por el autor. Los registros de Alpha.1, Alpha.2 y Beta.1 suman 746 respuestas HTTP 200 y cinco 304, sin respuestas HTTP de error registradas. En el paquete definitivo verificar que la interfaz, el controlador y Acerca de PW Hub coincidan en v2.0.0 y caché v120. Comprobar actualización desde la ventana instalada, el estado de copia local (100/100 entradas si está completa), cierre y reapertura sin servidor, recuperación tras reiniciarlo, y continuidad de preferencias y navegación. La aprobación general de Alpha.2 y Beta.1 y los registros HTTP no aportan por sí solos evidencia individual de cada prueba offline. La instalación nativa local en Edge sí fue confirmada con capturas y aceptación del autor. En móvil, la instalación pública requiere HTTPS; localhost en el equipo no es el localhost del teléfono. Validar la instalación desde GitHub Pages después del lanzamiento en dispositivos compatibles. No se garantiza que todos los archivos ni los servicios externos funcionen sin red.
+
+### Despliegue GitHub Pages
+
+Revisión de Beta.1 (16 de diciembre de 2026): base remota `36485f6`, ejecución 49945624528 terminada con éxito; flujo dinámico `dynamic/pages/pages-build-deployment` y ausencia de workflows propios en `.github/workflows/`. El autor informó una advertencia de `actions/upload-artifact@v4` por Node.js 20 forzado a Node.js 24 en ese despliegue. Se conserva el despliegue automático por decisión del autor: no hay YAML propio que actualizar ni se justifica cambiar la infraestructura compartida solo por el aviso. Revisar el resultado y las anotaciones del siguiente despliegue. No se afirma que el aviso haya desaparecido.
 
 ### Validación de v1.8.0
 
@@ -18,7 +37,7 @@ La configuración portátil utiliza un esquema independiente del número de vers
 
 Comprobar Acerca de PW Hub con el botón de exclamación inferior izquierdo, la búsqueda global y el enlace del pie. Debe quedar fuera de Explorar y conservar el foco visible, la navegación contextual y el diseño adaptable. La ficha informa la versión de distribución, no necesariamente la del controlador activo; revisar ambas en Diagnóstico después de actualizar.
 
-El roadmap reúne las antiguas v1.8.0 y v1.9.0 y agrupa las propuestas posteriores a v2.0.0; conserva 19 versiones enumeradas, 11 publicadas antes de v1.8.0 y 12 con su publicación estable. El porcentaje representa versiones publicadas, no el esfuerzo de desarrollo.
+El roadmap reúne las antiguas v1.8.0 y v1.9.0 y agrupa las propuestas posteriores a v2.0.0; conserva 19 versiones enumeradas, 11 publicadas antes de v1.8.0, 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 13/13, segunda 0/6, general 13/19). El porcentaje representa versiones publicadas, no el esfuerzo de desarrollo.
 
 El modo presentación ofrece 29 diapositivas (resumen, destacados, índice, una por cada uno de los 25 trabajos registrados y conclusiones generales), con acceso directo desde el índice, mediante iconos, flechas del teclado y pantalla completa cuando el navegador la permite. Las diapositivas individuales muestran vistas HTML estáticas aisladas, fragmentos de Markdown/JavaScript y miniaturas de documentos originales; solo se carga la actividad visible. La barra inferior permanece fija y solo el contenido central se desplaza cuando es necesario. Respeta la preferencia de movimiento del Hub y del sistema. El control de impresión conserva un resumen de dos páginas independiente de las diapositivas individuales y usa estilos A4 con el fondo, colores y acento de la apariencia activa (los efectos dinámicos se representan de forma estática), conserva los enlaces públicos y establece temporalmente un título descriptivo para sugerir el nombre del PDF. El diálogo del navegador controla finalmente el nombre, tamaño de papel y guardado. El acceso a presentación flota sobre Configuración (y sobre Buscar en móvil). Buscar actualizaciones se ubica en Configuración con su estado y última consulta; se conserva el aviso de actualización global. Para preservar los fondos en PDF puede ser necesario activar Gráficos de fondo en el diálogo de impresión. El roadmap distingue tres generaciones: la segunda es opcional y la tercera no tiene versiones comprometidas.
 
@@ -346,9 +365,7 @@ Si una navegación no puede resolverse ni desde la red ni desde caché, se utili
 hub/vistas/offline.html
 ```
 
-El modo offline sigue siendo un respaldo. PW Hub **no es una PWA instalable** en la serie v1 actual.
-
-La posibilidad de instalación está registrada como actualización futura en el roadmap.
+El modo offline sigue siendo un respaldo. Desde v2.0.0-alpha.1, PW Hub incluye el manifiesto y los controles de instalación opcional. La disponibilidad real de la instalación depende del navegador. Alpha.2 añadió comprobación de la copia local de la interfaz; Beta.1 consolida la validación y mantiene las limitaciones indicadas arriba.
 
 ## Ciclo de actualización (v1.4.0)
 

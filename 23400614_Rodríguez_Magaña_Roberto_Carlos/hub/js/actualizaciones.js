@@ -1,7 +1,7 @@
 /* PW Hub · actualizaciones controladas. No modifica preferencias ni datos académicos. */
 (() => {
     "use strict";
-    const VERSION_PAGINA = "1.8.0";
+    const VERSION_PAGINA = "2.0.0";
     const sw = navigator.serviceWorker;
     const $ = id => document.getElementById(`pw-upd-${id}`);
     const ui = { buscar: $("buscar"), estado: $("estado"), aviso: $("aviso"), titulo: $("titulo"), detalle: $("detalle"), aplicar: $("aplicar"), posponer: $("posponer") };
@@ -182,7 +182,7 @@
             solicitado = null;
             if (registro.waiting !== worker) { revisar(); return; }
             actualizarVersiones(infoPendiente);
-            mostrar("Actualización disponible", respuesta?.motivo === "pestanas" ? "Cierra las demás pestañas y visores de PW Hub para actualizar sin interrumpirlos." : "No se pudo activar todavía. Puedes reintentar o continuar.");
+            mostrar("Actualización disponible", respuesta?.motivo === "pestanas" ? "Cierra las demás ventanas (incluida la aplicación instalada), pestañas y visores de PW Hub para actualizar sin interrumpirlos." : "No se pudo activar todavía. Puedes reintentar o continuar.");
             return;
         }
         temporizadorActivacion = setTimeout(() => {

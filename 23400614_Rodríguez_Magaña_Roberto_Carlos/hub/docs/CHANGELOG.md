@@ -1,11 +1,41 @@
 # Changelog de PW Hub
 
+## v2.0.0 - PW Hub instalable (paquete definitivo, 2026-12-16)
+
+- Primera gran meta: instalación voluntaria como PWA, manifiesto e iconos propios, modo independiente y acceso desde Configuración; instalación nativa local en Edge aprobada por el autor.
+- Instrucciones animadas, 13 etiquetas del curso, comprobación de solo lectura del shell activo (100 entradas previstas) y ciclo controlado de actualización con protección de otras ventanas.
+- Alpha.1, Alpha.2 y Beta.1 aprobadas localmente; registros con 746 respuestas HTTP 200 y cinco 304, sin errores HTTP registrados. Caché v120; se conserva el comportamiento aprobado y se consolida el versionado, la documentación y el historial.
+- Primera generación: 13/13 versiones al publicar; roadmap general 13/19. Base publicada v1.8.0 (`36485f6`, Actions 49945624528 exitoso). Publicación y despliegue de v2.0.0 por verificar después del push.
+- Se conserva GitHub Pages automático y se documenta la advertencia de Node.js 20. Instalación móvil, evidencia individual de reapertura offline y reconexión, y comprobación de actualización instalada siguen pendientes. No se garantiza disponibilidad offline de todos los recursos ni compatibilidad universal. Sin modificaciones de evidencias académicas.
+
+## v2.0.0-beta.1 - Consolidación de PW Hub instalable (candidato local)
+
+- Alpha.2 aprobada localmente por el autor. Se conserva el manifiesto, iconos, instrucciones animadas, 13 etiquetas de tecnologías, comprobación de la copia local y protección de otras ventanas al actualizar.
+- Sin cambios funcionales respecto a Alpha.2; caché v119 y documentación de validación integral. Aprobada localmente por el autor el 16 de diciembre de 2026. La prueba móvil y la evidencia específica de apertura offline y reconexión quedan pendientes.
+- Revisión de GitHub Pages: ejecución 49945624528 exitosa sobre v1.8.0, flujo dinámico sin YAML propio. Se mantiene el despliegue automático por decisión del autor; revisar las anotaciones del próximo despliegue sin afirmar que la advertencia de Node.js haya desaparecido.
+
+## v2.0.0-alpha.2 - Experiencia instalada y copia local (candidato local)
+
+- Alpha.1 aprobada por el autor: instalación nativa en Edge y detección de ventana independiente.
+- Instrucciones de instalación con tarjeta desplegable, chevrón animado y viñetas; movimiento reducido respetado. Banner ampliado con tecnologías del curso.
+- Comprobación de solo lectura de las entradas obligatorias de la caché del controlador actual; distingue conexión, copia completa, incompleta y no comprobada. No garantiza todas las evidencias.
+- Actualizaciones conservan la activación explícita y protección de otras ventanas, incluida la instalada. Caché v118; manifiesto e identidad de instalación sin cambios.
+- Prueba real offline, móvil y despliegue pendientes; workflow automático intacto.
+
+## v2.0.0-alpha.1 - Instalación opcional (candidato local)
+
+- Base v1.8.0 publicada en `36485f6`, Actions 49945624528 exitoso, cierre confirmado.
+- Manifiesto con inicio estable, alcance de la carpeta personal y modo standalone; iconos existentes de 192/512 px y nueva variante maskable.
+- Instalación voluntaria desde Configuración, solicitud nativa cuando está disponible, instrucciones alternativas y detección del modo de apertura en Acerca.
+- Caché v117: manifiesto, iconos y controles incluidos en el shell; sin modificar el flujo de actualización ni evidencias.
+- GitHub Pages conserva el workflow automático; se revisará la advertencia de Node.js 20 en Beta.1. Instalación real y offline integral pendientes de validación.
+
 ## v1.8.0 - Configuración portátil e identidad técnica (paquete definitivo, 2026-12-16)
 
 - Alpha.1, Alpha.2.1 y Beta.1 aprobadas localmente por el autor; Alpha.2 validada con ajuste de acceso resuelto en Alpha.2.1.
 - Configuración portátil con esquema JSON 1 y confirmación previa; ficha técnica Acerca de PW Hub con acceso flotante izquierdo, pie y búsqueda global.
 - Roadmap reorganizado: 13 versiones en la primera generación, 6 en la segunda y tercera abierta. Se conservan las funcionalidades previstas.
-- Caché v116; versionado y documentación consolidados sin cambiar el comportamiento aprobado ni las evidencias académicas. Base publicada v1.7.0 (`811c160`, Actions 49935240005 exitoso). Publicación y validación pública de v1.8.0 por comprobar después del push. Transferencia real entre equipos o navegadores pendiente de comprobación específica.
+- Caché v116; versionado y documentación consolidados sin cambiar el comportamiento aprobado ni las evidencias académicas. Base publicada v1.7.0 (`811c160`, Actions 49935240005 exitoso). Publicada en `36485f6`, Actions 49945624528 exitoso y cierre confirmado por el autor. Transferencia real entre equipos o navegadores pendiente de comprobación específica.
 
 ## v1.8.0-beta.1 - Consolidación de configuración portátil e identidad técnica (candidato local)
 

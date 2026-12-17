@@ -1,0 +1,36 @@
+/* Instalación opcional y estado de la copia local. */
+.pw-instalacion { min-width: 0; }
+.pw-instalacion .pw-pwa-estado { margin: .65rem 0; font-size: .88rem; color: var(--text, inherit); }
+.pw-pwa-ayuda, .pw-pwa-offline { margin-top: .8rem; border: 1px solid rgba(157,176,191,.32); border-radius: 12px; background: rgba(127,160,180,.06); overflow-wrap: anywhere; }
+.pw-pwa-ayuda summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem; cursor: pointer; list-style: none; border-radius: 11px; transition: background .2s ease; }
+.pw-pwa-ayuda summary::-webkit-details-marker { display: none; }
+.pw-pwa-ayuda summary:hover { background: rgba(127,160,180,.14); }
+.pw-pwa-ayuda-texto { display: grid; gap: .25rem; min-width: 0; }
+.pw-pwa-ayuda-texto strong, .pw-pwa-offline strong { font-size: .87rem; }
+.pw-pwa-ayuda-texto small, .pw-pwa-offline small { font-size: .75rem; line-height: 1.5; opacity: .86; }
+.pw-pwa-chevron { flex: 0 0 auto; transition: transform .24s ease; }
+.pw-pwa-ayuda[open] .pw-pwa-chevron { transform: rotate(180deg); }
+.pw-pwa-ayuda-cuerpo { padding: 0 .8rem .8rem; }
+.pw-pwa-pasos { margin: 0; padding: .65rem .15rem 0 1.2rem; list-style: disc outside; border-top: 1px solid rgba(157,176,191,.22); }
+.pw-pwa-pasos li { padding-left: .1rem; font-size: .83rem; line-height: 1.5; }
+.pw-pwa-pasos li + li { margin-top: .7rem; }
+.pw-pwa-pasos p { margin: .2rem 0 0; }
+.pw-pwa-ayuda[open] .pw-pwa-ayuda-cuerpo { animation: pw-pwa-apertura .23s ease both; }
+@keyframes pw-pwa-apertura { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+  .pw-pwa-ayuda { interpolate-size: allow-keywords; }
+  .pw-pwa-ayuda::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size .25s ease, opacity .2s ease, content-visibility .25s allow-discrete; }
+  .pw-pwa-ayuda[open]::details-content { block-size: auto; opacity: 1; }
+  .pw-pwa-ayuda[open] .pw-pwa-ayuda-cuerpo { animation: none; }
+}
+.pw-pwa-offline { padding: .8rem; }
+.pw-pwa-offline p { font-size: .8rem; line-height: 1.5; margin: .4rem 0; }
+.pw-pwa-offline button { margin: .35rem 0 .5rem; width: 100%; }
+.pw-pwa-offline small { display: block; }
+.pw-instalacion .pw-portatil-nota { font-size: .79rem; line-height: 1.5; margin: .7rem 0 0; }
+.pw-instalacion [aria-disabled="true"] { opacity: .65; cursor: wait; }
+.pw-instalacion [hidden] { display: none !important; }
+html[data-movimiento="ninguno"] .pw-pwa-ayuda *, body[data-animaciones="off"] .pw-pwa-ayuda * { animation: none !important; transition: none !important; }
+html[data-movimiento="ninguno"] .pw-pwa-ayuda::details-content, body[data-animaciones="off"] .pw-pwa-ayuda::details-content { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .pw-pwa-ayuda *, .pw-pwa-ayuda::details-content { animation: none !important; transition: none !important; } }
+@media (forced-colors: active) { .pw-pwa-ayuda, .pw-pwa-offline { border-color: ButtonText; } }

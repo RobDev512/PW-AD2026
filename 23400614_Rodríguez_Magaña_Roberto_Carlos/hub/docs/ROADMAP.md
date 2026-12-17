@@ -2,9 +2,11 @@
 
 ## Estado general
 
-**Versión de este paquete: 1.8.0 - Configuración portátil e identidad técnica · caché v116**
+**Versión de este paquete: 2.0.0 - PW Hub instalable · caché v120**
 
-Base publicada: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y validación pública por comprobar después del push. El roadmap se reorganiza sin descartar funcionalidades.
+Base publicada actual: v1.8.0 (`36485f6`), caché v116, GitHub Pages 49945624528 exitoso y cierre confirmado por el autor el 16 de diciembre de 2026.
+
+Base anterior: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y despliegue confirmados. El roadmap se reorganiza sin descartar funcionalidades.
 
 PW Hub terminó su etapa de construcción inicial. A partir de este punto el proyecto ya no utiliza fases: cualquier mejora futura se registra como una **actualización versionada**.
 
@@ -32,7 +34,7 @@ El proyecto utiliza un versionado simple inspirado en SemVer:
 
 Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. No existe una fecha obligatoria para estas actualizaciones. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
 
-Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable. Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas.
+Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas.
 
 ---
 
@@ -414,7 +416,7 @@ La interfaz será más consistente para usuarios de teclado y tecnologías de as
 
 # v1.8.0 - Configuración portátil e identidad técnica
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -453,7 +455,7 @@ PW Hub contará con una identidad técnica propia y una referencia clara de su v
 
 # v2.0.0 - PW Hub instalable
 
-**Estado:** Visión futura
+**Estado:** Publicada · actual
 
 ## Objetivo
 
@@ -461,17 +463,28 @@ Convertir opcionalmente la base web y offline existente en una PWA instalable, t
 
 ## Planeado
 
-- [ ] crear `manifest.webmanifest`;
-- [ ] reutilizar la familia de iconos existente;
-- [ ] definir nombre, colores y comportamiento de apertura;
-- [ ] revisar la estrategia offline antes de habilitar instalación;
-- [ ] integrar correctamente el ciclo de actualización del Service Worker;
-- [ ] validar instalación en escritorio y móvil;
-- [ ] conservar el funcionamiento normal desde navegador sin exigir instalación.
+- [x] Alpha.1: crear `manifest.webmanifest` con inicio estable y alcance limitado al portafolio;
+- [x] Alpha.1: reutilizar los iconos de 192 y 512 px, añadir variante maskable de 512 px;
+- [x] Alpha.1: definir nombre, colores, modo standalone y acceso de instalación desde Configuración;
+- [x] revisar la estrategia offline y comprobar las entradas obligatorias de la interfaz;
+- [x] integrar el ciclo de actualización del Service Worker con la ventana instalada;
+- [x] validar instalación nativa local en escritorio (Edge, aprobación del autor);
+- [ ] validar instalación móvil en contexto HTTPS compatible;
+- [x] Alpha.1: conservar el funcionamiento normal desde navegador sin exigir instalación;
+- [x] Alpha.1: instalación nativa local en Edge aprobada por el autor;
+- [x] Alpha.2: mejorar desplegable de instalación y etiquetas de tecnologías;
+- [x] Alpha.2: comprobar copia local del shell activo y aclarar el cierre de otras ventanas para actualizar;
+- [x] Alpha.2: aprobada localmente por el autor el 16 de diciembre de 2026;
+- [x] Beta.1: consolidar documentación y versionado, caché v119;
+- [x] Beta.1: revisar la advertencia de Node.js 20 del flujo automático de GitHub Pages; ejecución 49945624528 exitosa, sin workflow propio. Se mantiene el despliegue automático por decisión del autor;
+- [x] Beta.1: aceptación local general del autor (16 de diciembre de 2026);
+- [x] versión estable: consolidar el paquete v2.0.0, caché v120, sin cambios funcionales respecto a Beta.1;
+- [ ] comprobación específica de reapertura offline, actualización instalada y reconexión (evidencia individual pendiente);
+- [ ] versión estable: comprobar despliegue público y anotaciones de Actions.
 
 ## Resultado esperado
 
-PW Hub podrá instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional.
+PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional. La instalación local en Edge fue validada. El paquete definitivo culmina la primera generación al publicarse; las pruebas móviles, la evidencia offline específica y el resultado del despliegue se registran por separado. El estado «Publicada» de esta entrada corresponde a la distribución estable destinada a publicación, no acredita por sí solo un push o despliegue ya realizados.
 
 ---
 

@@ -9,12 +9,12 @@
     - actualizar contenido desde red cuando exista conexión;
     - cachear los archivos de U1-U5 detectados por GitHub.
 
-    No agrega instalación ni manifest de PWA.
+    Comparte su ciclo offline con la instalación opcional de PW Hub.
 */
 
-const VERSION_HUB = "1.8.0";
+const VERSION_HUB = "2.0.0";
 const VERSION_CACHE =
-    "pw-hub-offline-v116";
+    "pw-hub-offline-v120";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -33,23 +33,26 @@ const ARCHIVOS_SHELL = [
     "hub/",
     "hub/index.html",
     "hub/vistas/offline.html",
+    "hub/manifest.webmanifest",
+    "hub/css/instalacion.css?v=2.0.0",
+    "hub/js/instalacion.js?v=2.0.0",
 
-    "hub/css/accesibilidad.css?v=1.8.0",
-    "hub/css/configuracion-portatil.css?v=1.8.0",
-    "hub/css/acerca.css?v=1.8.0",
-    "hub/js/accesibilidad.js?v=1.8.0",
+    "hub/css/accesibilidad.css?v=2.0.0",
+    "hub/css/configuracion-portatil.css?v=2.0.0",
+    "hub/css/acerca.css?v=2.0.0",
+    "hub/js/accesibilidad.js?v=2.0.0",
     "hub/css/actividad.css",
     "hub/css/apariencia-avanzada.css?v=19",
     "hub/css/combobox.css",
     "hub/css/offline.css",
-    "hub/css/actualizaciones.css?v=1.8.0",
+    "hub/css/actualizaciones.css?v=2.0.0",
     "hub/css/parche-franja-visual.css?v=1.2.0",
     "hub/css/busqueda-global.css?v=1.2.0",
     "hub/css/microinteracciones.css?v=1.2.0",
     "hub/css/estadisticas.css",
-    "hub/css/diagnostico.css?v=1.8.0",
-    "hub/js/diagnostico.js?v=1.8.0",
-    "hub/js/actividad-repo.js?v=1.8.0",
+    "hub/css/diagnostico.css?v=2.0.0",
+    "hub/js/diagnostico.js?v=2.0.0",
+    "hub/js/actividad-repo.js?v=2.0.0",
     "hub/css/estilos.css",
     "hub/css/hero-codigo.css?v=18",
     "hub/css/hero-movil-fix.css",
@@ -60,37 +63,37 @@ const ARCHIVOS_SHELL = [
     "hub/css/navegacion.css",
     "hub/css/personalizacion.css",
     "hub/css/refinamiento-final.css",
-    "hub/css/roadmap.css?v=1.8.0",
+    "hub/css/roadmap.css?v=2.0.0",
     "hub/css/trabajos.css",
-    "hub/css/presentacion.css?v=1.8.0",
+    "hub/css/presentacion.css?v=2.0.0",
     "hub/css/proyectos.css?v=1.3.0",
     "hub/css/proyectos.css?v=1.2.2",
 
     "hub/js/actividad.js",
     "hub/js/combobox.js",
     "hub/js/offline.js",
-    "hub/js/actualizaciones.js?v=1.8.0",
-    "hub/js/sincronizacion.js?v=1.8.0",
+    "hub/js/actualizaciones.js?v=2.0.0",
+    "hub/js/sincronizacion.js?v=2.0.0",
     "hub/js/estadisticas.js",
     "hub/js/historial.js",
     "hub/js/hub.js?v=1.1.1",
     "hub/js/navegacion.js?v=1.1.1",
-    "hub/js/navegacion.js?v=1.8.0",
+    "hub/js/navegacion.js?v=2.0.0",
     "hub/js/navegacion.js?v=1.3.0",
     "hub/js/personalizacion.js?v=1.1.1",
-    "hub/js/personalizacion.js?v=1.8.0",
-    "hub/js/configuracion-portatil.js?v=1.8.0",
-    "hub/js/roadmap.js?v=1.8.0",
+    "hub/js/personalizacion.js?v=2.0.0",
+    "hub/js/configuracion-portatil.js?v=2.0.0",
+    "hub/js/roadmap.js?v=2.0.0",
     "hub/js/sincronizacion.js?v=1.1.1",
     "hub/js/sincronizacion.js?v=1.3.0",
     "hub/js/novedades.js?v=1.1.0",
     "hub/js/vistas-internas.js?v=1.1.1",
-    "hub/js/vistas-internas.js?v=1.8.0",
+    "hub/js/vistas-internas.js?v=2.0.0",
     "hub/js/vistas-internas.js?v=1.3.0",
     "hub/js/busqueda-global.js?v=1.2.0",
-    "hub/js/busqueda-global.js?v=1.8.0",
+    "hub/js/busqueda-global.js?v=2.0.0",
     "hub/js/trabajos.js",
-    "hub/js/presentacion.js?v=1.8.0",
+    "hub/js/presentacion.js?v=2.0.0",
     "hub/js/proyectos.js?v=1.2.1-c6",
     "hub/js/proyectos.js?v=1.3.0",
     "hub/js/proyectos.js?v=1.2.2",
@@ -152,6 +155,8 @@ const ARCHIVOS_SHELL = [
     "hub/assets/branding/favicon-16.png",
     "hub/assets/branding/favicon-32.png",
     "hub/assets/branding/favicon-192.png",
+    "hub/assets/branding/favicon-512.png",
+    "hub/assets/branding/pwa-maskable-512.png",
     "hub/assets/branding/isotipo-pwhub.png",
     "hub/assets/branding/logo-pwhub-horizontal.png",
 
@@ -293,6 +298,12 @@ self.addEventListener(
             evento.ports[0]?.postMessage({ version: VERSION_HUB, cache: VERSION_CACHE });
             return;
         }
+        if (datos?.tipo === "ESTADO_INSTALACION_HUB") {
+            if (evento.source?.url?.startsWith(self.registration.scope) && evento.ports[0]) {
+                evento.waitUntil(estadoCopiaInstalacionHub().then(info => evento.ports[0].postMessage(info)).catch(() => evento.ports[0].postMessage(null)));
+            }
+            return;
+        }
         if (datos?.tipo === "ACTIVAR_ACTUALIZACION_HUB") {
             evento.waitUntil(autorizarActivacionHub(evento));
             return;
@@ -317,6 +328,17 @@ self.addEventListener(
     }
 );
 
+
+// Comprueba exclusivamente las entradas obligatorias del shell de este worker.
+// CacheStorage.match con cacheName no crea cachés ni descarga recursos.
+async function estadoCopiaInstalacionHub() {
+    const rutas = ARCHIVOS_SHELL.filter(r => r.startsWith("hub/"));
+    const resultados = await Promise.all(rutas.map(async r => {
+        const respuesta = await caches.match(new URL(r, self.registration.scope), { cacheName: CACHE_SHELL });
+        return Boolean(respuesta?.ok);
+    }));
+    return { version: VERSION_HUB, total: rutas.length, presentes: resultados.filter(Boolean).length };
+}
 
 // Un cliente solicita activar el worker que está esperando, no el activo.
 // Evitamos cambiar el controlador de otras pestañas del portafolio a sus espaldas.

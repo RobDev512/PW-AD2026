@@ -1811,3 +1811,29 @@ Se publicó la mejora de accesibilidad y teclado con caché v111. El despliegue 
 **Fuente:** Alpha.1, Alpha.2, Alpha.2.1, Beta.1 y registros de PowerShell del autor
 
 El autor validó la exportación e importación de preferencias JSON (esquema 1), la ficha técnica y su acceso flotante izquierdo independiente. Aprobó Alpha.2.1 y Beta.1 (v115). Los registros de las cuatro etapas suman 847 respuestas HTTP 200 y cinco 304, sin respuestas HTTP de error registradas. El roadmap se reorganizó en 19 versiones enumeradas, sin descartar las funcionalidades previstas. El paquete definitivo utiliza caché v116 y conserva el comportamiento aprobado. Publicación y validación pública por comprobar después del push. No se alteran evidencias ni se incluyen preferencias personales en el repositorio.
+
+---
+
+### Publicación de PW Hub v1.8.0
+
+**Tipo:** Mejora
+**Estado:** Publicada
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día (hora local del despliegue)
+**Fuente:** GitHub (`36485f6`), Actions 49945624528 y registro de Git del autor
+
+Se publicó la configuración portátil e identidad técnica con caché v116. El despliegue terminó correctamente, con 14 archivos seleccionados, HEAD y origin/main coincidentes e integridad de Git con código 0. El autor confirmó el despliegue y la limpieza de los ZIP. Se conserva el workflow automático de GitHub Pages pese a la advertencia no bloqueante de Node.js 20.
+
+---
+
+### Validación local de PW Hub v2.0.0 y primera gran meta
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-16
+**Precisión:** Día de aprobación local
+**Fuente:** Capturas de instalación en Edge, Alpha.1, Alpha.2, Beta.1 y registros de PowerShell del autor
+
+El autor confirmó la instalación nativa en Edge y la apertura independiente en Alpha.1 (v117), aprobó Alpha.2 (v118) con instrucciones animadas, 13 etiquetas de tecnologías y comprobación de la copia local, y confirmó el funcionamiento general de Beta.1 (v119). Los registros suman 746 respuestas HTTP 200 y cinco 304, sin errores HTTP registrados. El paquete definitivo v2.0.0 utiliza caché v120 y conserva el comportamiento aprobado. Al publicarse culminará la primera generación (13/13 versiones, 13/19 del roadmap general). La publicación, el despliegue, la instalación móvil y la evidencia específica de reapertura offline, actualización instalada y reconexión se verifican por separado. No se modifican las evidencias originales.
