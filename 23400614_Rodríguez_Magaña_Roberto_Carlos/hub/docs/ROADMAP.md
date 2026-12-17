@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v131**
+**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v132**
 
-Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. La revisión documental usa caché v131 sin cambios funcionales.
+Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. El cierre documental (caché v131) se publicó en `40610a4` con GitHub Actions [50014124718](https://github.com/RobDev512/PW-AD2026/actions/runs/50014124718), exitoso. La validación posterior de la PWA se registra con caché v132 sin cambios funcionales.
 
 Base anterior: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y despliegue confirmados. El roadmap se reorganiza sin descartar funcionalidades.
 
@@ -469,7 +469,7 @@ Convertir opcionalmente la base web y offline existente en una PWA instalable, t
 - [x] revisar la estrategia offline y comprobar las entradas obligatorias de la interfaz;
 - [x] integrar el ciclo de actualización del Service Worker con la ventana instalada;
 - [x] validar instalación nativa local en escritorio (Edge, aprobación del autor);
-- [ ] validar instalación móvil en contexto HTTPS compatible;
+- [x] validar instalación móvil en contexto HTTPS compatible (confirmada posteriormente por el autor en v2.1.0);
 - [x] Alpha.1: conservar el funcionamiento normal desde navegador sin exigir instalación;
 - [x] Alpha.1: instalación nativa local en Edge aprobada por el autor;
 - [x] Alpha.2: mejorar desplegable de instalación y etiquetas de tecnologías;
@@ -479,12 +479,13 @@ Convertir opcionalmente la base web y offline existente en una PWA instalable, t
 - [x] Beta.1: revisar la advertencia de Node.js 20 del flujo automático de GitHub Pages; ejecución 49945624528 exitosa, sin workflow propio. Se mantiene el despliegue automático por decisión del autor;
 - [x] Beta.1: aceptación local general del autor (16 de diciembre de 2026);
 - [x] versión estable: consolidar el paquete v2.0.0, caché v120, sin cambios funcionales respecto a Beta.1;
-- [ ] comprobación específica de reapertura offline, actualización instalada y reconexión (evidencia individual pendiente);
-- [ ] versión estable: comprobar despliegue público y anotaciones de Actions.
+- [x] comprobación de reapertura offline (confirmada posteriormente por el autor en v2.1.0);
+- [ ] comprobación específica de actualización desde la ventana instalada y reconexión (sin detalle individual comunicado);
+- [x] versión estable: despliegue público confirmado en `37f341e` y Actions 49955133129 exitoso; la advertencia de Node.js 20 quedó documentada.
 
 ## Resultado esperado
 
-PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional. La instalación local en Edge fue validada. La primera generación se completó con el commit `37f341e` y Actions 49955133129 exitoso. Las pruebas móviles y la evidencia offline específica siguen pendientes.
+PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional. La instalación local en Edge fue validada. La primera generación se completó con el commit `37f341e` y Actions 49955133129 exitoso. La instalación móvil y la reapertura offline fueron confirmadas posteriormente por el autor en v2.1.0.
 
 ---
 
@@ -532,7 +533,7 @@ Ampliar la configuración portátil de v1.8.0 para gestionar varias configuracio
 - [x] aprobación local del paquete definitivo por el autor y comprobaciones de sintaxis, Git y carga HTTP;
 - [x] publicación estable en `01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso);
 - [x] consolidación documental del cierre (caché v131);
-- [ ] evidencia específica de instalación móvil, reapertura offline y compatibilidad entre navegadores.
+- [x] validación de instalación móvil, reapertura offline y compatibilidad entre navegadores (pruebas manuales confirmadas por el autor el 17 de diciembre de 2026).
 
 ## Resultado esperado
 
