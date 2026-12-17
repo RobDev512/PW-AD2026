@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v133**
+**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v134**
 
-Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. El cierre documental (caché v131) se publicó en `40610a4` con GitHub Actions [50014124718](https://github.com/RobDev512/PW-AD2026/actions/runs/50014124718), exitoso. La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). La ratificación de las pruebas restantes se distribuye con caché v133 sin cambios funcionales.
+Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. El cierre documental (caché v131) se publicó en `40610a4` con GitHub Actions [50014124718](https://github.com/RobDev512/PW-AD2026/actions/runs/50014124718), exitoso. La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). La ratificación de las pruebas restantes se distribuyó con caché v133 sin cambios funcionales. La consolidación de las validaciones (caché v133) se publicó en `73db8b4` (GitHub Actions [50017616435](https://github.com/RobDev512/PW-AD2026/actions/runs/50017616435), exitoso). La caché v134 corrige únicamente la etiqueta de versión actual del Roadmap: v2.0.0 queda como Publicada y v2.1.0 como Publicada · actual. Se mantienen todas las tareas validadas y el progreso 14/20 (70 %).
 
 Base anterior: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y despliegue confirmados. El roadmap se reorganiza sin descartar funcionalidades.
 
@@ -455,7 +455,7 @@ PW Hub contará con una identidad técnica propia y una referencia clara de su v
 
 # v2.0.0 - PW Hub instalable
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -497,7 +497,7 @@ PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar co
 
 # v2.1.0 - Exploración inteligente y perfiles
 
-**Estado:** Publicada
+**Estado:** Publicada · actual
 
 ## Objetivo
 

@@ -11,6 +11,8 @@
 - Validación posterior (17 de diciembre de 2026): El 17 de diciembre de 2026, el autor confirmó el funcionamiento de la instalación móvil, la reapertura sin conexión y la compatibilidad funcional entre los navegadores probados (Edge, Chrome, Firefox y Safari, según su confirmación de todas las pruebas propuestas). Validación manual comunicada por el autor; no se adjuntaron capturas ni versiones de navegador o dispositivo. No implica compatibilidad universal ni disponibilidad offline de todos los recursos. Caché v132 para distribuir el registro actualizado; sin cambios funcionales.
 - La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). En la revisión posterior del Roadmap, el autor ratificó que todas las pruebas funcionaban, incluyendo la actualización desde la ventana instalada y la reconexión; se registra su confirmación manual, sin evidencia individual adjunta. Caché v133 para distribuir la ratificación; sin cambios funcionales.
 
+- La consolidación de las validaciones (caché v133) se publicó en `73db8b4` (GitHub Actions [50017616435](https://github.com/RobDev512/PW-AD2026/actions/runs/50017616435), exitoso). La caché v134 corrige únicamente la etiqueta de versión actual del Roadmap: v2.0.0 queda como Publicada y v2.1.0 como Publicada · actual. Se mantienen todas las tareas validadas y el progreso 14/20 (70 %).
+
 ## 2.1.0-beta.6 - Acerca de en Configuración (candidato local, 2026-12-17)
 
 - Beta.5 aceptada visualmente por el autor: conserva legibilidad y motor Liquid Glass. Se elimina el botón flotante Acerca de y se traslada íntegra la ficha a una quinta categoría del Centro de configuración.
