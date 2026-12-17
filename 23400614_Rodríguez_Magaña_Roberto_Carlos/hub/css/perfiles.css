@@ -1,0 +1,29 @@
+/* Perfiles locales: superficie estable, contraste y foco compatibles con los materiales. */
+.pw-perfiles { min-width: 0; }
+.pw-perfiles [hidden] { display: none !important; }
+.pw-perfiles-nota, .pw-perfiles-estado, .pw-perfiles-contador { font-size: .79rem; line-height: 1.5; margin: 9px 0; overflow-wrap: anywhere; }
+.pw-perfiles-contador { font-weight: 700; }
+.pw-perfiles-estado:empty { margin: 0; }
+.pw-perfiles-lista { display: grid; gap: 9px; }
+.pw-perfil-tarjeta, .pw-perfil-editor { border: 1px solid #74899b; background: #0c151e; color: #f4f7fa; border-radius: 12px; padding: 12px; min-width: 0; }
+.pw-perfil-base { margin: 10px 0; border-color: #82a7b5; }
+.pw-perfil-editor { display: grid; gap: 8px; margin: 10px 0; }
+.pw-perfil-cabecera { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 7px; }
+.pw-perfil-cabecera h4 { margin: 0; font-size: .94rem; color: #f4f7fa; overflow-wrap: anywhere; min-width: 0; }
+.pw-perfil-insignia { font-size: .7rem; color: #c9f4fb; border: 1px solid #6995a8; border-radius: 999px; padding: 2px 8px; }
+.pw-perfil-tarjeta p, .pw-perfil-editor p, .pw-perfil-editor small { font-size: .78rem; line-height: 1.5; margin: 7px 0 10px; color: #c2d2df; overflow-wrap: anywhere; }
+.pw-perfil-editor small, .pw-perfil-editor p { margin: 0; }
+.pw-perfil-editor label { font-size: .82rem; font-weight: 700; color: #f4f7fa; }
+.pw-perfil-editor input[type=text] { box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; font: inherit; font-size: .85rem; color: #f4f7fa; background: #142331; border: 1px solid #74899b; border-radius: 9px; padding: 8px 10px; }
+.pw-perfil-editor input::placeholder { color: #b3c5d2; opacity: 1; }
+.pw-perfil-acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.pw-perfil-boton { font: inherit; font-size: .78rem; font-weight: 650; min-height: 42px; padding: 7px 8px; border: 1px solid #74899b; border-radius: 9px; background: #142331; color: #f4f7fa; cursor: pointer; overflow-wrap: anywhere; transition: background-color .16s, border-color .16s; }
+.pw-perfil-principal { background: #184454; border-color: #84c7d4; }
+.pw-perfil-boton:hover:not(:disabled) { background: #294759; border-color: #c9f4fb; }
+.pw-perfil-boton:disabled { opacity: .6; cursor: not-allowed; }
+.pw-perfil-boton[data-accion=eliminar] { color: #ffd2d2; border-color: #b98282; }
+.pw-perfil-tarjeta:focus-within { border-color: #b4c6d4; }
+@media (max-width: 360px) { .pw-perfil-acciones { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pw-perfil-boton { transition: none; } }
+html[data-movimiento="ninguno"] .pw-perfil-boton { transition: none; }
+@media (forced-colors: active) { .pw-perfil-boton, .pw-perfil-editor, .pw-perfil-tarjeta, .pw-perfil-insignia, .pw-perfil-editor input[type=text] { border: 1px solid ButtonText; } }

@@ -28,7 +28,7 @@
     if (typeof modo.addEventListener === "function") modo.addEventListener("change", mostrar);
     else if (typeof modo.addListener === "function") modo.addListener(mostrar);
     let revision = 0;
-    const VERSION_INSTALACION = "2.0.0";
+    const VERSION_INSTALACION = "2.1.0";
     async function comprobarCopia() {
         const id = ++revision;
         const conexion = document.getElementById("pw-pwa-conexion");

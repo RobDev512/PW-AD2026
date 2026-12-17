@@ -1,11 +1,70 @@
 # Changelog de PW Hub
 
+## v2.1.0 - Exploración inteligente y perfiles (paquete definitivo local, 2026-12-17)
+
+- Exploración por tecnologías, formatos y actividad; agrupación de recursos, metadatos complementarios, búsqueda por recursos, favoritos primero y filtros compartibles.
+- Perfiles locales con creación, aplicación, duplicación, renombrado, actualización, eliminación e importación/exportación individual; esquema 1 y preferencias existentes conservados.
+- Centro de configuración de cinco categorías, navegación adaptable y Acerca de integrado, sin botón flotante; accesos anteriores conservados. Liquid Glass con refracción geométrica y contraste aprobado en superficies seleccionadas; fallback CSS en móvil y motores sin refracción SVG.
+- Beta.6 (v129) aprobada localmente por el autor. El paquete definitivo usa caché v130; sustituye el paquete v126 no publicado. Sin nuevas funciones ni cambios académicos.
+- Publicación y comprobaciones integrales del paquete definitivo pendientes. Base publicada confirmada v2.0.0; 13/20 versiones (65 %), 14/20 (70 %) tras confirmar el despliegue de v2.1.0.
+
+## 2.1.0-beta.6 - Acerca de en Configuración (candidato local, 2026-12-17)
+
+- Beta.5 aceptada visualmente por el autor: conserva legibilidad y motor Liquid Glass. Se elimina el botón flotante Acerca de y se traslada íntegra la ficha a una quinta categoría del Centro de configuración.
+- Pie, búsqueda global y enlaces antiguos #acerca conservan acceso al modal; no se modifica el esquema de preferencias. Se corrigen tres líneas con espacios finales reportadas por Git.
+- Caché v129; aprobada localmente por el autor el 17 de diciembre de 2026. Validación integral y publicación del paquete definitivo pendientes.
+
+## 2.1.0-beta.5 - Liquid Glass legible y superficies flotantes (candidato local, 2026-12-17)
+
+- El autor confirma mejora de la barra en Beta.4 y solicita más contraste y extender el material. Tinte 60 % en escritorio, blur SVG 1.25 px y bisel hasta 16 px.
+- Mapas y reflejos geométricos independientes para desplegables, botones flotantes y popovers de combobox; fallback CSS, sin SVG en móvil. Se retira el filtro de ruido y las reglas antiguas de estas superficies.
+- Se conservan las tarjetas grandes, paleta de búsqueda y modal; caché v128, candidato pendiente de validación local.
+
+## 2.1.0-beta.4 - Configuración compacta y lente Liquid Glass (candidato local, 2026-12-17)
+
+- Beta.3 aprobada localmente; se reabre el cierre antes de publicar. General reúne cuatro bloques también en escritorio, sin añadir ajustes de relleno.
+- Piloto óptico limitado a la barra: mapa RG por geometría, tres desplazamientos RGB, reflejo y fallback CSS. Se retiran reglas anteriores de la barra, conservando las demás superficies.
+- Caché v127 (v126 reservada al paquete estable anterior no publicado); Acerca sincronizado. Candidato pendiente de validación local e integral.
+
+## 2.1.0-beta.3 - Configuración móvil compacta (candidato local, 2026-12-17)
+
+- Beta.2 aceptada por el autor con solicitud de integrar Actualizaciones en otra categoría. Hasta 680 px, General incorpora Actualizaciones como primer bloque y se mantienen cuatro categorías. En escritorio se conservan las siete categorías originales.
+- Se reutilizan los nodos originales y la navegación adaptable; Actualizaciones sigue a mano al abrir (General en móvil). No cambia la lógica de actualización, perfiles, preferencias ni instalación.
+- Caché v125; aceptada localmente por el autor, validación integral pendiente. GitHub Pages automático intacto.
+
+## 2.1.0-beta.2 - Configuración móvil agrupada (candidato local, 2026-12-17)
+
+- Beta.1 aceptada por el autor con solicitud de ajuste en móvil. Hasta 680 px, General reúne Movimiento y efectos, Configuración portátil e Instalación y offline. En escritorio se mantienen las siete categorías.
+- Se reutilizan los controles existentes y se adapta la navegación por teclado y el foco al cambiar de ancho. Se conservan preferencias, perfiles, JSON y lógica de instalación.
+- Caché v124; aceptación local con solicitud de ajuste adicional en móvil; validación integral pendiente. GitHub Pages automático intacto.
+
+## 2.1.0-beta.1 - Centro de configuración (candidato local, 2026-12-16)
+
+- Alpha.2 aprobada por el autor. Se reemplaza la barra lateral por un centro modal con categorías a la izquierda y contenido a la derecha; navegación horizontal adaptable en móvil.
+- Se conservan los controles originales, preferencias, perfiles, importación/exportación y actualizaciones. Navegación de categorías por teclado, foco contenido y movimiento reducido.
+- Caché v123; candidato local pendiente de aceptación. GitHub Pages automático intacto.
+
+## 2.1.0-alpha.2 - Perfiles personalizados (candidato local, 2026-12-16)
+
+- Alpha.1 aprobada localmente por el autor; se conserva la exploración y la revisión programada v3.1.0.
+- Perfiles locales de apariencia y contenido: guardar, aplicar, duplicar, renombrar, actualizar y eliminar con confirmación para reemplazar o borrar; máximo 12, nombres únicos. Perfil integrado recuperable y perfiles rápidos conservados.
+- Importación y exportación individual con el esquema de configuración portátil 1; importación de perfil sin aplicación automática. Validación compartida, almacenamiento separado y datos académicos intactos.
+- Caché v122, Alpha.2 aprobada localmente por el autor. Despliegue automático intacto.
+
+## 2.1.0-alpha.1 - Exploración inteligente (candidato local, 2026-12-16)
+
+- Base v2.0.0 publicada en `37f341e`, Actions 49955133129 exitoso y cierre confirmado por el autor.
+- Metadatos complementarios `data/hub.json` (esquema 1), agrupación de recursos existentes, filtros combinables de tecnología/actividad y búsqueda por nombres de recursos; clasificación editorial sin modificar evidencias.
+- Favoritos locales conservados, orden favoritos primero y filtros compartibles; caché v121. Perfiles visuales reservados para Alpha.2.
+- Una revisión de mantenimiento propuesta para v3.1.0 (16 de junio de 2027, posterior a v3.0.0). Después de ella, sin más versiones programadas. Roadmap 13/20 publicadas.
+- Aprobada localmente por el autor; GitHub Pages automático intacto.
+
 ## v2.0.0 - PW Hub instalable (paquete definitivo, 2026-12-16)
 
 - Primera gran meta: instalación voluntaria como PWA, manifiesto e iconos propios, modo independiente y acceso desde Configuración; instalación nativa local en Edge aprobada por el autor.
 - Instrucciones animadas, 13 etiquetas del curso, comprobación de solo lectura del shell activo (100 entradas previstas) y ciclo controlado de actualización con protección de otras ventanas.
 - Alpha.1, Alpha.2 y Beta.1 aprobadas localmente; registros con 746 respuestas HTTP 200 y cinco 304, sin errores HTTP registrados. Caché v120; se conserva el comportamiento aprobado y se consolida el versionado, la documentación y el historial.
-- Primera generación: 13/13 versiones al publicar; roadmap general 13/19. Base publicada v1.8.0 (`36485f6`, Actions 49945624528 exitoso). Publicación y despliegue de v2.0.0 por verificar después del push.
+- Primera generación: 13/13 versiones al publicar; roadmap general 13/19. Base publicada v1.8.0 (`36485f6`, Actions 49945624528 exitoso). Publicación y despliegue confirmados en `37f341e` y Actions 49955133129 exitoso.
 - Se conserva GitHub Pages automático y se documenta la advertencia de Node.js 20. Instalación móvil, evidencia individual de reapertura offline y reconexión, y comprobación de actualización instalada siguen pendientes. No se garantiza disponibilidad offline de todos los recursos ni compatibilidad universal. Sin modificaciones de evidencias académicas.
 
 ## v2.0.0-beta.1 - Consolidación de PW Hub instalable (candidato local)

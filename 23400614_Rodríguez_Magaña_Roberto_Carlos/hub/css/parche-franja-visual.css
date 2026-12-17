@@ -397,9 +397,9 @@ html[data-estilo]:not([data-estilo="normal"])
     /* Superficies grandes: sin blur en móvil. Los botones
        flotantes de Buscar y Configuración quedan excluidos para
        conservar el material escogido por el usuario. */
-    .navegacion-hub,
-    .navegacion-hub::before,
-    .nav-desplegable-menu,
+    :where(html:not([data-estilo="liquid"])) .navegacion-hub,
+    :where(html:not([data-estilo="liquid"])) .navegacion-hub::before,
+    :where(html:not([data-estilo="liquid"])) .nav-desplegable-menu,
     .pw-paleta,
     .pw-paleta-panel,
     .panel-personalizacion,
@@ -410,12 +410,12 @@ html[data-estilo]:not([data-estilo="normal"])
         -webkit-backdrop-filter: none !important;
     }
 
-    .navegacion-hub,
-    .navegacion-hub::before {
+    :where(html:not([data-estilo="liquid"])) .navegacion-hub,
+    :where(html:not([data-estilo="liquid"])) .navegacion-hub::before {
         background: rgba(7, 13, 18, 0.985) !important;
     }
 
-    .nav-desplegable-menu {
+    :where(html:not([data-estilo="liquid"])) .nav-desplegable-menu {
         background: rgba(12, 19, 26, 0.995) !important;
     }
 

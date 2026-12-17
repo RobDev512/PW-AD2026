@@ -16,7 +16,6 @@ const SECCIONES_NAVEGACION = [
     "historial",
     "roadmap",
     "diagnostico",
-    "acerca",
     "documentacion"
 ];
 
@@ -1530,8 +1529,8 @@ function actualizarSeccionActiva() {
 function marcarNavegacionActiva(
     idActivo
 ) {
-    document.querySelectorAll(".navegacion-hub a[aria-current], .acerca-pie[aria-current], #pw-acerca-flotante[aria-current]").forEach(e => e.removeAttribute("aria-current"));
-    document.querySelectorAll(`.navegacion-hub a[href="#${CSS.escape(idActivo)}"], .acerca-pie[href="#${CSS.escape(idActivo)}"], #pw-acerca-flotante[href="#${CSS.escape(idActivo)}"]`).forEach(e => e.setAttribute("aria-current", "location"));
+    document.querySelectorAll(".navegacion-hub a[aria-current]").forEach(e => e.removeAttribute("aria-current"));
+    document.querySelectorAll(`.navegacion-hub a[href="#${CSS.escape(idActivo)}"]`).forEach(e => e.setAttribute("aria-current", "location"));
     document
         .querySelectorAll(
             ".navegacion-hub .nav-activo"

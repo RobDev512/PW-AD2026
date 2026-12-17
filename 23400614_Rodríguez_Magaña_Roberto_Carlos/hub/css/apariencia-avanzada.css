@@ -433,7 +433,6 @@ html[data-estilo="liquid"] body {
 
 html[data-estilo="liquid"]
 :is(
-    .navegacion-hub,
     .panel-personalizacion,
     .trabajos-visor.trabajos-visor-modal,
     .visor-markdown,
@@ -507,19 +506,7 @@ html[data-estilo="liquid"]
 }
 
 
-html[data-estilo="liquid"]
-:is(
-    .configuracion-flotante,
-    .nav-desplegable-menu
-) {
-    backdrop-filter:
-        blur(22px)
-        saturate(145%);
 
-    -webkit-backdrop-filter:
-        blur(22px)
-        saturate(145%);
-}
 
 
 html[data-estilo="liquid"]
@@ -1205,10 +1192,7 @@ html[data-estilo="liquid"]
 
 html[data-estilo="liquid"]
 :is(
-    .navegacion-hub,
-    .panel-personalizacion,
-    .nav-desplegable-menu,
-    .configuracion-flotante
+    .panel-personalizacion
 ) {
     border:
         1px solid
@@ -1466,181 +1450,13 @@ html[data-estilo="liquid"]
    LIQUID GLASS V10 - RESTAURACIÓN REAL
    ========================================================= */
 
-/*
-   RESTAURACIÓN DE LA NAVBAR
-
-   Visualmente recupera el acabado V2:
-   - blur 30px;
-   - saturación 175%;
-   - bordes especulares;
-   - reflejo superior;
-   - mismo gradiente de vidrio.
-
-   La única diferencia es interna:
-   el backdrop-filter vive en ::before en lugar del elemento
-   padre. Esto permite que los dropdowns hijos puedan tener
-   su propio blur sin perder el efecto de la navbar.
-*/
-html[data-estilo="liquid"]
-.navegacion-hub {
-    background:
-        transparent
-        !important;
-
-    backdrop-filter:
-        none
-        !important;
-
-    -webkit-backdrop-filter:
-        none
-        !important;
-}
-
-
-html[data-estilo="liquid"]
-.navegacion-hub::before {
-    content:
-        "";
-
-    position:
-        absolute;
-
-    inset:
-        0;
-
-    z-index:
-        0;
-
-    pointer-events:
-        none;
-
-    border-radius:
-        inherit;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(
-                255,
-                255,
-                255,
-                0.115
-            ),
-            rgba(
-                255,
-                255,
-                255,
-                0.035
-            )
-        );
-
-    backdrop-filter:
-        blur(30px)
-        saturate(175%);
-
-    -webkit-backdrop-filter:
-        blur(30px)
-        saturate(175%);
-}
-
-
-/*
-   El contenido de navegación queda por encima de la capa
-   de vidrio. No cambia su geometría.
-*/
-html[data-estilo="liquid"]
-.navegacion-hub
-.navegacion-interior {
-    position:
-        relative;
-
-    z-index:
-        1;
-}
-
+/* La barra Liquid Glass se define ahora en liquid-glass.css. */
 
 /* =========================================================
    DROPDOWNS - AJUSTE INDEPENDIENTE
    ========================================================= */
 
-/*
-   Se dejan más sólidos que el vidrio general, con blur
-   moderado. El contenido posterior se percibe desenfocado,
-   pero el menú no se vuelve transparente.
-*/
-html[data-estilo="liquid"]
-.nav-desplegable-menu {
-    border:
-        1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.18
-        )
-        !important;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(
-                13,
-                27,
-                40,
-                0.80
-            ),
-            rgba(
-                7,
-                17,
-                28,
-                0.85
-            )
-        )
-        !important;
-
-    box-shadow:
-        inset 0 1px 0
-        rgba(
-            255,
-            255,
-            255,
-            0.26
-        ),
-        inset 1px 0 0
-        rgba(
-            255,
-            255,
-            255,
-            0.07
-        ),
-        inset 0 -1px 0
-        rgba(
-            0,
-            0,
-            0,
-            0.16
-        ),
-        0 20px 52px
-        rgba(
-            0,
-            0,
-            0,
-            0.36
-        )
-        !important;
-
-    backdrop-filter:
-        blur(18px)
-        saturate(150%)
-        contrast(104%);
-
-    -webkit-backdrop-filter:
-        blur(18px)
-        saturate(150%)
-        contrast(104%);
-}
-
-
+/* Se conservan los estados de interacción; el material está en liquid-glass.css. */
 html[data-estilo="liquid"]
 .nav-desplegable-menu
 :is(
@@ -1674,41 +1490,7 @@ html[data-estilo="liquid"]
 }
 
 
-/*
-   Móvil: mismo concepto, apenas menos blur.
-*/
-@media (max-width: 650px) {
-    html[data-estilo="liquid"]
-    .nav-desplegable-menu {
-        background:
-            linear-gradient(
-                145deg,
-                rgba(
-                    13,
-                    27,
-                    40,
-                    0.83
-                ),
-                rgba(
-                    7,
-                    17,
-                    28,
-                    0.88
-                )
-            )
-            !important;
 
-        backdrop-filter:
-            blur(16px)
-            saturate(145%)
-            contrast(103%);
-
-        -webkit-backdrop-filter:
-            blur(16px)
-            saturate(145%)
-            contrast(103%);
-    }
-}
 
 /* =========================================================
    LIQUID GLASS V11 - RIM ESPECULAR Y COLOR BLEED
@@ -1878,59 +1660,12 @@ html[data-estilo="liquid"]
 
 
 /* ---------------------------------------------------------
-   NAVBAR
-   Se mantiene el blur de V10, pero con más color bleed.
-   --------------------------------------------------------- */
-
-html[data-estilo="liquid"]
-.navegacion-hub::before {
-    background:
-        radial-gradient(
-            115% 180% at 10% -45%,
-            rgba(
-                255,
-                255,
-                255,
-                0.19
-            ),
-            transparent 48%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(
-                255,
-                255,
-                255,
-                0.10
-            ),
-            rgba(
-                255,
-                255,
-                255,
-                0.03
-            )
-        );
-
-    backdrop-filter:
-        blur(30px)
-        saturate(185%)
-        brightness(1.025);
-
-    -webkit-backdrop-filter:
-        blur(30px)
-        saturate(185%)
-        brightness(1.025);
-}
-
-
-/* ---------------------------------------------------------
    PANEL, MENÚS Y BOTÓN FLOTANTE
    --------------------------------------------------------- */
 
 html[data-estilo="liquid"]
 :is(
-    .panel-personalizacion,
-    .configuracion-flotante
+    .panel-personalizacion
 ) {
     border-top-color:
         rgba(
@@ -1982,86 +1717,7 @@ html[data-estilo="liquid"]
 }
 
 
-html[data-estilo="liquid"]
-.nav-desplegable-menu {
-    border-top-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.34
-        )
-        !important;
 
-    border-left-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.15
-        )
-        !important;
-
-    border-right-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.07
-        )
-        !important;
-
-    border-bottom-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.05
-        )
-        !important;
-
-    background:
-        radial-gradient(
-            125% 100% at 5% 0%,
-            rgba(
-                255,
-                255,
-                255,
-                0.09
-            ),
-            transparent 42%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(
-                13,
-                27,
-                40,
-                0.80
-            ),
-            rgba(
-                7,
-                17,
-                28,
-                0.86
-            )
-        )
-        !important;
-
-    backdrop-filter:
-        blur(16px)
-        saturate(168%)
-        brightness(1.02)
-        contrast(103%)
-        !important;
-
-    -webkit-backdrop-filter:
-        blur(16px)
-        saturate(168%)
-        brightness(1.02)
-        contrast(103%)
-        !important;
-}
 
 
 /* ---------------------------------------------------------
@@ -2076,10 +1732,7 @@ html[data-estilo="liquid"]
 ) {
     html[data-estilo="liquid"]
     :is(
-        .navegacion-hub,
-        .panel-personalizacion,
-        .nav-desplegable-menu,
-        .configuracion-flotante
+        .panel-personalizacion
     )::after {
         content:
             "";
@@ -2189,20 +1842,7 @@ html[data-estilo="liquid"]
     }
 
 
-    html[data-estilo="liquid"]
-    .nav-desplegable-menu {
-        backdrop-filter:
-            blur(15px)
-            saturate(160%)
-            brightness(1.015)
-            !important;
 
-        -webkit-backdrop-filter:
-            blur(15px)
-            saturate(160%)
-            brightness(1.015)
-            !important;
-    }
 }
 
 /* =========================================================
@@ -2618,16 +2258,10 @@ html[data-estilo="titanium"]
 
 
 /* =========================================================
-   LIQUID GLASS V12 - REFRACCIÓN PROGRESIVA
+   LIQUID GLASS V12 - SUPERFICIES DE CONTENIDO
    ========================================================= */
 
-/*
-   V12 mantiene la apariencia V10/V11 y agrega una refracción
-   ligera únicamente en superficies flotantes importantes.
-
-   El fallback sigue siendo blur + saturación + borde especular.
-   Chromium/Edge puede sumar feDisplacementMap.
-*/
+/* Tratamiento histórico de tarjetas grandes. La lente de controles flotantes se gestiona en liquid-glass.css. */
 
 html[data-estilo="liquid"]
 :is(
@@ -2685,42 +2319,6 @@ html[data-estilo="liquid"]
 }
 
 
-/*
-   Más transparencia en el centro, pero con bordes mucho más
-   definidos. El cambio es deliberadamente pequeño respecto V11.
-*/
-html[data-estilo="liquid"]
-.nav-desplegable-menu {
-    background:
-        radial-gradient(
-            120% 95% at 4% 0%,
-            rgba(
-                255,
-                255,
-                255,
-                0.11
-            ),
-            transparent 44%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(
-                13,
-                27,
-                40,
-                0.78
-            ),
-            rgba(
-                7,
-                17,
-                28,
-                0.85
-            )
-        )
-        !important;
-}
-
-
 .filtros-visuales-pwhub {
     position:
         fixed;
@@ -2738,50 +2336,8 @@ html[data-estilo="liquid"]
 }
 
 
-/*
-   La refracción real se limita a pocos elementos para evitar
-   gasto innecesario de GPU. Si el navegador no acepta filtros
-   SVG dentro de backdrop-filter, esta sección simplemente se
-   ignora.
-*/
-@supports (
-    backdrop-filter:
-        url("#pw-liquid-refract")
-) {
-    html[data-estilo="liquid"]
-    .navegacion-hub::before {
-        backdrop-filter:
-            blur(22px)
-            saturate(185%)
-            brightness(1.025)
-            url("#pw-liquid-refract");
-
-        -webkit-backdrop-filter:
-            blur(22px)
-            saturate(185%)
-            brightness(1.025);
-    }
 
 
-    html[data-estilo="liquid"]
-    :is(
-        .nav-desplegable-menu,
-        .configuracion-flotante
-    ) {
-        backdrop-filter:
-            blur(10px)
-            saturate(178%)
-            brightness(1.025)
-            url("#pw-liquid-refract")
-            !important;
-
-        -webkit-backdrop-filter:
-            blur(16px)
-            saturate(178%)
-            brightness(1.025)
-            !important;
-    }
-}
 
 
 @media (

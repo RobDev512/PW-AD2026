@@ -1,0 +1,213 @@
+{
+  "esquema": 1,
+  "trabajos": [
+    {
+      "ruta": "../Perfil.md",
+      "tecnologias": [
+        "Markdown",
+        "Git",
+        "GitHub"
+      ],
+      "actividad": "Documentación"
+    },
+    {
+      "ruta": "../Comandos_Git.md",
+      "tecnologias": [
+        "Markdown",
+        "Git",
+        "GitHub"
+      ],
+      "actividad": "Documentación"
+    },
+    {
+      "ruta": "../U1/catalogo-peliculas/README.md",
+      "tecnologias": [
+        "Markdown",
+        "Git",
+        "GitHub",
+        "TXT"
+      ],
+      "actividad": "Proyecto"
+    },
+    {
+      "ruta": "../U2/U2 Act 1 - Ejercicio1/Ejercicio1 - U2 Act 1.html",
+      "tecnologias": [
+        "HTML"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U2/U2 Act 2 - Ejercicio2/Ejercicio2 - U2 Act 2.html",
+      "tecnologias": [
+        "HTML"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U2/U2 Act 5 - Ejercicio5/Ejercicio5 - U2 Act 5.html",
+      "tecnologias": [
+        "HTML"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U3/Ej0CSS - U3A1.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U3/flex - U3A2.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U3/grid - U3A3.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U3/U3. A4 - Ej1/Ej1 - U3A4.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U3/U3. A5 - Ej2/Ej2 - U3A5.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U3/U3. A6 - Instagram/Perfil - U3A6.html",
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "Draw.io"
+      ],
+      "actividad": "Proyecto"
+    },
+    {
+      "ruta": "../U3/U3. A7 - Netflix/Netflix - U3A7.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Proyecto"
+    },
+    {
+      "ruta": "../U3/U3. A8 - Google/Google - U3A8.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Proyecto"
+    },
+    {
+      "ruta": "../U3/U3. A9 - Nexo/Nexo - U3A9.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Proyecto"
+    },
+    {
+      "ruta": "../U3/U3. A10 - Netflix 2/Netflix2 - U3A10.html",
+      "tecnologias": [
+        "HTML",
+        "CSS"
+      ],
+      "actividad": "Proyecto"
+    },
+    {
+      "ruta": "../U4/U4. A1. Tarea 1/U4. A1. Tarea 1.pdf",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "actividad": "Investigación"
+    },
+    {
+      "ruta": "../U4/U4. A2. Ejercicios.js",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U4/U4. A3. Ejercicios.js",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U4/U4. A4. Ejercicio.js",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "actividad": "Ejercicio"
+    },
+    {
+      "ruta": "../U4/U4 Examen Ej1.js",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "actividad": "Examen"
+    },
+    {
+      "ruta": "../U4/U4 Examen Ej2.js",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "actividad": "Examen"
+    },
+    {
+      "ruta": "../U5/proyectoBase/index.js",
+      "tecnologias": [
+        "JavaScript",
+        "Node.js",
+        "npm",
+        "Express",
+        "JSON"
+      ],
+      "actividad": "Práctica"
+    },
+    {
+      "ruta": "../U5/ApiPeliculas/index.js",
+      "tecnologias": [
+        "JavaScript",
+        "Node.js",
+        "npm",
+        "Express",
+        "JSON",
+        "API REST",
+        "Postman"
+      ],
+      "actividad": "Práctica"
+    },
+    {
+      "ruta": "../U5/ApiPeliculas/public/catalogo.html",
+      "tecnologias": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSON",
+        "API REST",
+        "Vercel"
+      ],
+      "actividad": "Proyecto"
+    }
+  ]
+}

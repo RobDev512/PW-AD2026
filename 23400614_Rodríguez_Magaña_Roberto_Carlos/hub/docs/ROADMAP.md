@@ -2,9 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.0.0 - PW Hub instalable · caché v120**
+**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v130**
 
-Base publicada actual: v1.8.0 (`36485f6`), caché v116, GitHub Pages 49945624528 exitoso y cierre confirmado por el autor el 16 de diciembre de 2026.
+Base publicada actual: v2.0.0 (`37f341e`), caché v120, GitHub Pages 49955133129 exitoso y cierre confirmado por el autor el 16 de diciembre de 2026. Primera generación completada. Alpha.1 de v2.1.0 fue aprobada por el autor. Alpha.2 aprobada localmente por el autor. Beta.1 incorpora el centro de configuración solicitado y fue aceptada con una solicitud de agrupación móvil. Beta.2 aceptada por el autor con solicitud de integrar Actualizaciones en móvil. Beta.3 aceptada localmente. Beta.4 reabre el cierre: configuración compacta también en escritorio y piloto óptico Liquid Glass. Beta.5 amplía el material y refuerza la legibilidad; aceptada visualmente por el autor. Beta.6 traslada Acerca de al Centro de configuración y fue aprobada localmente por el autor el 17 de diciembre de 2026. Paquete definitivo v2.1.0 (v130) preparado, pendiente de validación integral y publicación.
 
 Base anterior: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y despliegue confirmados. El roadmap se reorganiza sin descartar funcionalidades.
 
@@ -27,14 +27,14 @@ El proyecto utiliza un versionado simple inspirado en SemVer:
 - `v1.2.0` a `v1.8.0`: actualizaciones de la primera generación estable; se omite v1.9.0 por agrupación;
 - `v2.0.0`: primera gran meta del Hub;
 - `v2.1.0` a `v2.5.0` y `v3.0.0`: propuestas de segunda generación, opcionales y revisables;
-- `v3.1.0` en adelante: tercera generación abierta, sin versiones comprometidas;
+- `v3.1.0`: única revisión programada de mantenimiento; después, evolución eventual sin versiones planeadas;
 - `vX.Y.Z-alpha.N`: prueba de desarrollo local, agrupando cambios relacionados en una o dos alphas cuando sea viable;
 - `vX.Y.Z-beta.N`: validación previa al lanzamiento; si hay correcciones se incrementa N;
 - `vX.Y.Z`: el último número queda reservado para correcciones puntuales.
 
-Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. No existe una fecha obligatoria para estas actualizaciones. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
+Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. La única fecha de revisión programada es la de v3.1.0; es orientativa y depende de la publicación previa de v3.0.0. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
 
-Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas.
+Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas. Nueva planificación: 20 versiones enumeradas (13 + 6 + 1), 13 publicadas; 65 % general. Al confirmar la publicación de v2.1.0, serán 14/20 (70 %). La reducción de 68.42 % a 65 % se debe exclusivamente al nuevo denominador.
 
 ---
 
@@ -484,7 +484,7 @@ Convertir opcionalmente la base web y offline existente en una PWA instalable, t
 
 ## Resultado esperado
 
-PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional. La instalación local en Edge fue validada. El paquete definitivo culmina la primera generación al publicarse; las pruebas móviles, la evidencia offline específica y el resultado del despliegue se registran por separado. El estado «Publicada» de esta entrada corresponde a la distribución estable destinada a publicación, no acredita por sí solo un push o despliegue ya realizados.
+PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar como un portafolio web convencional. La instalación local en Edge fue validada. La primera generación se completó con el commit `37f341e` y Actions 49955133129 exitoso. Las pruebas móviles y la evidencia offline específica siguen pendientes.
 
 ---
 
@@ -496,7 +496,7 @@ PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar co
 
 # v2.1.0 - Exploración inteligente y perfiles
 
-**Estado:** Visión futura · propuesta
+**Estado:** En desarrollo · paquete definitivo local, a la espera del despliegue
 
 ## Objetivo
 
@@ -506,14 +506,31 @@ Ampliar la configuración portátil de v1.8.0 para gestionar varias configuracio
 
 ## Planeado
 
-- [ ] detectar puntos de entrada de proyectos existentes y agrupar recursos relacionados;
-- [ ] clasificar recursos por tecnología y tipo de actividad;
-- [ ] incorporar metadatos opcionales mediante hub.json sin sustituir el catálogo editorial;
-- [ ] ampliar los favoritos locales existentes y los filtros;
-- [ ] crear, duplicar, renombrar y eliminar perfiles locales;
-- [ ] conservar materiales, colores, movimiento y contenido visible por perfil;
-- [ ] importar y exportar perfiles validados;
-- [ ] mantener un perfil predeterminado recuperable;
+- [x] Alpha.1 (candidato local): detectar puntos de entrada de proyectos existentes y agrupar recursos relacionados;
+- [x] Alpha.1 (candidato local): clasificar recursos por tecnología y tipo de actividad;
+- [x] Alpha.1 (candidato local): incorporar metadatos opcionales mediante hub.json sin sustituir el catálogo editorial;
+- [x] Alpha.1 (candidato local): ampliar los favoritos locales existentes y los filtros;
+- [x] Alpha.2 (candidato local): crear, duplicar, renombrar y eliminar perfiles locales;
+- [x] Alpha.2 (candidato local): conservar materiales, colores, movimiento y contenido visible por perfil;
+- [x] Alpha.2 (candidato local): importar y exportar perfiles validados;
+- [x] Alpha.2 (candidato local): mantener un perfil predeterminado recuperable;
+- [x] Alpha.1: validación local del explorador y filtros aprobada por el autor;
+- [x] Alpha.2: perfiles visuales y configuración portátil aprobados localmente por el autor;
+- [x] Beta.1 (candidato local): centro de configuración modal por secciones, navegación adaptable y teclado;
+- [x] Beta.1: aceptación local del nuevo centro con solicitud de agrupar tres categorías en móvil;
+- [x] Beta.2 (candidato local): General agrupa Movimiento y efectos, Configuración portátil e Instalación y offline hasta 680 px; escritorio sin cambios;
+- [x] Beta.2: aceptación local con solicitud de integrar Actualizaciones en móvil;
+- [x] Beta.3 (candidato local): General incorpora Actualizaciones como primer bloque; cuatro categorías hasta 680 px y siete en escritorio;
+- [x] Beta.3: aceptación local del autor;
+- [x] Beta.4 (candidato local): General en todos los anchos y piloto Liquid Glass en navegación;
+- [x] Beta.4: mejora de la barra confirmada por el autor, con ajuste de contraste y extensión solicitados;
+- [x] Beta.5 (candidato local): lentes independientes para navegación, menús y botones flotantes, tinte reforzado;
+- [x] Beta.5: aceptación visual del material por el autor;
+- [x] Beta.6 (candidato local): Acerca de como quinta categoría, sin botón flotante;
+- [x] Beta.6: aceptación local del autor;
+- [x] v2.1.0: paquete definitivo local (caché v130), sin cambios funcionales;
+- [ ] validación integral del paquete definitivo;
+- [ ] publicación estable.
 
 ## Resultado esperado
 
@@ -657,4 +674,22 @@ Conservar el portafolio de Programación Web sin convertirlo en un Hub multiprop
 
 # Generación 3 - Mantenimiento y evolución eventual
 
-**Alcance:** v3.1.0 en adelante. Generación abierta, sin versiones ni funcionalidades comprometidas. Solo se incorporarán mejoras justificadas por necesidades reales. No se añaden otros portafolios ni proyectos de otras materias.
+**Alcance:** una revisión programada en v3.1.0 y mantenimiento posterior abierto. No se enumeran más versiones futuras; las que se realicen se incorporarán cuando existan. No se añaden otros portafolios ni proyectos de otras materias.
+
+# v3.1.0 - Mantenimiento programado
+
+**Estado:** Planeada · 16 de junio de 2027
+
+## Objetivo
+
+Realizar una revisión preventiva única de PW Hub después de v3.0.0, sin introducir nuevas funciones por obligación.
+
+## Planeado
+
+- [ ] revisar enlaces, dependencias externas, GitHub Pages y compatibilidad de instalación;
+- [ ] comprobar la integridad de la copia histórica, cachés y restauración de preferencias;
+- [ ] corregir únicamente problemas reproducibles y documentar el resultado.
+
+## Notas
+
+Fecha propuesta: 16 de junio de 2027, seis meses después de v2.0.0, condicionada a la publicación previa de v3.0.0. Si esta aún no se publica, se reprogramará la revisión. No es una actualización recurrente ni garantiza que existan cambios de código. Si no hay incidencias, se documentará la revisión sin fabricar una versión publicada. Las actualizaciones posteriores solo se añadirán al roadmap cuando se realicen.

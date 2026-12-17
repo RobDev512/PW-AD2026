@@ -5,6 +5,9 @@ let trabajosTipoActual = "todos";
 let trabajosBusquedaActual = "";
 let trabajosOrdenActual = "curso";
 let trabajosVistaActual = "todos";
+let trabajosTecnologiaActual = "todos";
+let trabajosActividadActual = "todos";
+let metadatosExploracion = new Map();
 let favoritosTrabajos = cargarFavoritos();
 let trabajoActualVisor = null;
 let tokenRenderVisor = 0;
@@ -14,6 +17,8 @@ const trabajosGrid = document.getElementById("trabajos-grid");
 const trabajosBusqueda = document.getElementById("trabajos-busqueda");
 const trabajosTipo = document.getElementById("trabajos-tipo");
 const trabajosOrden = document.getElementById("trabajos-orden");
+const trabajosTecnologia = document.getElementById("trabajos-tecnologia");
+const trabajosActividad = document.getElementById("trabajos-actividad");
 const trabajosLimpiar = document.getElementById("trabajos-limpiar");
 const trabajosResultados = document.getElementById("trabajos-resultados");
 const trabajosContexto = document.getElementById("trabajos-contexto");
@@ -30,11 +35,14 @@ async function cargarExploradorTrabajos() {
             throw new Error("No fue posible cargar unidades.json");
         }
         const datos = await respuesta.json();
+        const meta = await window.PWHubExploracion.cargar();
+        metadatosExploracion = window.PWHubExploracion.indexar(datos, meta);
         trabajosRegistrados = construirListaTrabajos(datos);
-        limpiarFavoritosInvalidos();
         construirFiltroTipos();
         crearFiltrosEspeciales();
+        construirFiltrosExploracion();
         configurarControlesTrabajos();
+        restaurarFiltrosExploracion();
         renderizarTrabajos();
     }
     catch (error) {
@@ -67,6 +75,7 @@ function construirListaTrabajos(datos) {
                 ruta: trabajo.ruta,
                 tipo,
                 destacado: Boolean(trabajo.destacado),
+                exploracion: metadatosExploracion.get(trabajo.ruta) || {recursos:[],tecnologias:[],actividad:"Sin clasificar"},
                 descripcion: trabajo.descripcion || "Sin descripci\u00F3n."
             });
         });
@@ -98,7 +107,7 @@ function cargarFavoritos() {
         if (!Array.isArray(datos)) {
             return new Set();
         }
-        return new Set(datos);
+        return new Set(datos.filter(id => typeof id === "string" && id.length <= 2048));
     }
     catch (error) {
         console.warn("No fue posible cargar los favoritos.", error);
@@ -115,14 +124,8 @@ function guardarFavoritos() {
         console.warn("No fue posible guardar los favoritos.", error);
     }
 }
-function limpiarFavoritosInvalidos() {
-    const idsValidos = new Set(trabajosRegistrados.map(trabajo => trabajo.id));
-    favoritosTrabajos = new Set([
-        ...favoritosTrabajos
-    ].filter(id => idsValidos.has(id)));
-    guardarFavoritos();
-}
 function alternarFavorito(id) {
+    if (!trabajosRegistrados.some(t => t.id === id)) return;
     if (favoritosTrabajos.has(id)) {
         favoritosTrabajos.delete(id);
     }
@@ -131,6 +134,9 @@ function alternarFavorito(id) {
     }
     guardarFavoritos();
     renderizarTrabajos();
+    // Al quitar un favorito de la vista filtrada, el botón ya no existe.
+    const nuevo = [...document.querySelectorAll("[data-trabajo-favorito]")].find(b => b.dataset.trabajoFavorito === id);
+    (nuevo || document.querySelector('[data-trabajos-vista="favoritos"]'))?.focus({preventScroll:true});
 }
 function construirFiltroTipos() {
     if (!trabajosTipo) {
@@ -146,6 +152,27 @@ function construirFiltroTipos() {
         opcion.textContent = formatearTipoTrabajo(tipo);
         trabajosTipo.appendChild(opcion);
     });
+}
+function construirFiltrosExploracion() {
+    for (const [select, valores] of [[trabajosTecnologia, trabajosRegistrados.flatMap(t=>t.exploracion.tecnologias)], [trabajosActividad, trabajosRegistrados.map(t=>t.exploracion.actividad)]]) {
+        if (!select) continue;
+        for (const valor of [...new Set(valores)].sort((a,b)=>a.localeCompare(b,"es"))) {
+            const opcion = document.createElement("option"); opcion.value=valor; opcion.textContent=valor; select.append(opcion);
+        }
+    }
+    window.actualizarComboboxesHub?.();
+}
+function restaurarFiltrosExploracion() {
+    const p = new URL(location.href).searchParams;
+    for (const [el, clave, evento] of [[trabajosBusqueda,"trabajos-q","input"],[trabajosTipo,"trabajos-tipo","change"],[trabajosOrden,"trabajos-orden","change"],[trabajosTecnologia,"trabajos-tecnologia","change"],[trabajosActividad,"trabajos-actividad","change"]]) {
+        const v = p.get(clave);
+        if (!el || v === null || (el.tagName === "SELECT" && ![...el.options].some(o=>o.value===v))) continue;
+        el.value=v; el.dispatchEvent(new Event(evento,{bubbles:true}));
+    }
+    for (const [sel, campo, clave] of [["[data-trabajos-unidad]","trabajosUnidad","trabajos-unidad"],["[data-trabajos-vista]","trabajosVista","trabajos-vista"]]) {
+        const v=p.get(clave); if (v) [...document.querySelectorAll(sel)].find(b=>b.dataset[campo]===v)?.click();
+    }
+    window.actualizarComboboxesHub?.();
 }
 function crearFiltrosEspeciales() {
     if (document.getElementById("trabajos-filtros-especiales")) {
@@ -219,6 +246,9 @@ function configurarControlesTrabajos() {
             renderizarTrabajos();
         });
     }
+    for (const [select, actualizar] of [[trabajosTecnologia, v => trabajosTecnologiaActual = v],[trabajosActividad,v => trabajosActividadActual = v]]) {
+        select?.addEventListener("change", () => { actualizar(select.value); renderizarTrabajos(); });
+    }
     if (trabajosOrden) {
         trabajosOrden.addEventListener("change", () => {
             trabajosOrdenActual = trabajosOrden.value;
@@ -239,6 +269,9 @@ function limpiarExploradorTrabajos() {
     trabajosBusquedaActual = "";
     trabajosOrdenActual = "curso";
     trabajosVistaActual = "todos";
+    trabajosTecnologiaActual = trabajosActividadActual = "todos";
+    if (trabajosTecnologia) trabajosTecnologia.value = "todos";
+    if (trabajosActividad) trabajosActividad.value = "todos";
     if (trabajosBusqueda) {
         trabajosBusqueda.value = "";
     }
@@ -255,6 +288,7 @@ function limpiarExploradorTrabajos() {
         boton.classList.toggle("activo", boton.dataset.trabajosVista === "todos");
     });
     cerrarVisorTrabajo();
+    window.actualizarComboboxesHub?.();
     renderizarTrabajos();
 }
 function obtenerTrabajosVisibles() {
@@ -267,10 +301,15 @@ function obtenerTrabajosVisibles() {
             trabajo.descripcion,
             trabajo.tipo,
             `U${trabajo.unidad}`,
-            trabajo.unidadTitulo
+            trabajo.unidadTitulo,
+            trabajo.exploracion.actividad,
+            ...trabajo.exploracion.tecnologias,
+            ...trabajo.exploracion.recursos.map(r=>r.nombre)
         ].join(" "));
-        const coincideBusqueda = trabajosBusquedaActual === "" || texto.includes(trabajosBusquedaActual);
-        return (coincideUnidad && coincideTipo && coincideVista && coincideBusqueda);
+        const coincideBusqueda = trabajosBusquedaActual.split(/\s+/).filter(Boolean).every(token => texto.includes(token));
+        const coincideTecnologia = trabajosTecnologiaActual === "todos" || trabajo.exploracion.tecnologias.includes(trabajosTecnologiaActual);
+        const coincideActividad = trabajosActividadActual === "todos" || trabajo.exploracion.actividad === trabajosActividadActual;
+        return (coincideUnidad && coincideTipo && coincideVista && coincideBusqueda && coincideTecnologia && coincideActividad);
     });
     return ordenarTrabajos(lista);
 }
@@ -279,6 +318,7 @@ function ordenarTrabajos(lista) {
         ...lista
     ];
     switch (trabajosOrdenActual) {
+        case "favoritos": return copia.sort((a,b) => Number(favoritosTrabajos.has(b.id))-Number(favoritosTrabajos.has(a.id)) || (a.ordenUnidad-b.ordenUnidad) || (a.ordenTrabajo-b.ordenTrabajo));
         case "az": return copia.sort((a, b) => a.nombre.localeCompare(b.nombre, "es", {
             sensitivity: "base"
         }));
@@ -365,10 +405,35 @@ function renderizarTrabajos() {
                 </a>
             </div>
         `;
+        agregarFichaExploracion(tarjeta, trabajo);
         trabajosGrid.appendChild(tarjeta);
     });
     configurarBotonesPreview();
     configurarBotonesFavorito();
+}
+function agregarFichaExploracion(tarjeta, trabajo) {
+    const e = trabajo.exploracion;
+    const ficha = document.createElement("div"); ficha.className="pw-exploracion-ficha";
+    const etiqueta = document.createElement("p"); etiqueta.className="pw-exploracion-clase"; etiqueta.textContent=e.actividad;
+    if(e.fuente === "formatos") etiqueta.textContent += " · clasificación por formato";
+    ficha.append(etiqueta);
+    const chips = document.createElement("div"); chips.className="pw-exploracion-chips";
+    for(const t of e.tecnologias) { const chip=document.createElement("span"); chip.textContent=t; chips.append(chip); }
+    ficha.append(chips);
+    if(e.recursos.length) {
+        const d=document.createElement("details");d.className="pw-exploracion-recursos";
+        const summary=document.createElement("summary");summary.textContent=`Recursos registrados · ${e.recursos.length}`;d.append(summary);
+        const ul=document.createElement("ul");
+        for(const r of e.recursos) {
+            const li=document.createElement("li"),a=document.createElement("a");
+            a.href=generarRutaVisorExterno(r);a.textContent=r.nombre;a.title=r.ruta;
+            li.append(a);
+            if(r.ruta===e.entrada) { const b=document.createElement("small");b.textContent="Entrada principal";li.append(b); }
+            ul.append(li);
+        }
+        d.append(ul);ficha.append(d);
+    }
+    tarjeta.querySelector(".trabajo-acciones")?.before(ficha);
 }
 function configurarBotonesFavorito() {
     document.querySelectorAll("[data-trabajo-favorito]").forEach(boton => {
@@ -381,7 +446,7 @@ function actualizarContadoresEspeciales() {
     const totalFavoritos = document.getElementById("trabajos-total-favoritos");
     const totalDestacados = document.getElementById("trabajos-total-destacados");
     if (totalFavoritos) {
-        totalFavoritos.textContent = favoritosTrabajos.size;
+        totalFavoritos.textContent = trabajosRegistrados.filter(t => favoritosTrabajos.has(t.id)).length;
     }
     if (totalDestacados) {
         totalDestacados.textContent = trabajosRegistrados.filter(trabajo => trabajo.destacado).length;
@@ -407,6 +472,8 @@ function actualizarEstadoTrabajos(trabajos) {
     if (trabajosVistaActual === "destacados") {
         filtrosActivos.push("destacados");
     }
+    if (trabajosTecnologiaActual !== "todos") filtrosActivos.push(trabajosTecnologiaActual);
+    if (trabajosActividadActual !== "todos") filtrosActivos.push(trabajosActividadActual);
     if (trabajosBusquedaActual) {
         filtrosActivos.push("b\u00FAsqueda activa");
     }

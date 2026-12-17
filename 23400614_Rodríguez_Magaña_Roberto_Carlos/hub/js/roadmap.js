@@ -5,7 +5,7 @@ let filtroRoadmapActual = "todos";
 const generacionesRoadmap = [
     { id: 1, titulo: "Construcción y consolidación", rango: "v1.0.0–v2.0.0", descripcion: "Primera gran meta: PW Hub instalable." },
     { id: 2, titulo: "Perfeccionamiento y preservación digital", rango: "v2.1.0–v3.0.0", descripcion: "Propuestas opcionales; no implican un compromiso de desarrollo." },
-    { id: 3, titulo: "Mantenimiento y evolución eventual", rango: "v3.1.0 en adelante", descripcion: "Generación abierta, sin versiones ni funciones comprometidas." }
+    { id: 3, titulo: "Mantenimiento y evolución eventual", rango: "v3.1.0 en adelante", descripcion: "Una revisión programada; después, mantenimiento según necesidad." }
 ];
 const estadoGeneracionesRoadmap = new Map([[1, true], [2, false], [3, false]]);
 

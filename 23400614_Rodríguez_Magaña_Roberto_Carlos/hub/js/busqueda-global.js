@@ -19,12 +19,12 @@
         { titulo: "Historial", detalle: "Cronología académica y técnica", destino: "historial", secciones: ["historial"] },
         { titulo: "Roadmap", detalle: "Versiones publicadas y planeadas", destino: "roadmap", secciones: ["roadmap"] },
         { titulo: "Diagnóstico", detalle: "Estado técnico, Service Worker, caché y rutas de evidencias", destino: "diagnostico", secciones: ["diagnostico"] },
-        { titulo: "Acerca de PW Hub", detalle: "Identidad técnica, versión, arquitectura, tecnologías y créditos", destino: "acerca", secciones: [] },
+        { titulo: "Acerca de PW Hub", detalle: "Configuración · identidad técnica, versión, arquitectura, tecnologías y créditos", destino: "acerca", secciones: [] },
         { titulo: "Documentación", detalle: "README, Historial y Roadmap Markdown", destino: "documentacion", secciones: ["documentacion"] }
     ];
 
     const PARAMETROS_CONTEXTO = {
-        trabajos: ["trabajos-q", "trabajos-unidad", "trabajos-tipo", "trabajos-orden"],
+        trabajos: ["trabajos-q", "trabajos-unidad", "trabajos-tipo", "trabajos-orden", "trabajos-tecnologia", "trabajos-actividad", "trabajos-vista"],
         historial: ["historial-q", "historial-unidad", "historial-tipo", "historial-vista"],
         roadmap: ["roadmap-filtro", "roadmap-vista", "roadmap-item"],
         documentacion: ["doc", "doc-seccion"]
@@ -836,7 +836,7 @@
     function navegar(destino) {
         if (window.PWHubVistasInternas?.navegar) {
             window.PWHubVistasInternas.navegar(destino);
-            if (navegacionTeclado) window.PWHubAccesibilidad?.enfocarDestino(document.body.dataset.hubDestino || destino);
+            if (navegacionTeclado && destino !== "acerca") window.PWHubAccesibilidad?.enfocarDestino(document.body.dataset.hubDestino || destino);
         } else {
             window.location.hash = `#${destino}`;
         }
@@ -893,20 +893,28 @@
             if (!elemento) return;
             elemento.addEventListener(evento, () => {
                 if (restaurando) return;
-                programarURL(parametro, elemento.value);
+                if (parametro.startsWith("trabajos-")) actualizarURL({parametros:{[parametro]:elemento.value}},false);
+                else programarURL(parametro, elemento.value);
             });
         };
 
         registrarInput("#trabajos-busqueda", "trabajos-q");
         registrarInput("#trabajos-tipo", "trabajos-tipo", "change");
         registrarInput("#trabajos-orden", "trabajos-orden", "change");
+        registrarInput("#trabajos-tecnologia", "trabajos-tecnologia", "change");
+        registrarInput("#trabajos-actividad", "trabajos-actividad", "change");
         registrarInput("#historial-busqueda", "historial-q");
         registrarInput("#historial-tipo", "historial-tipo", "change");
 
         document.addEventListener("click", (evento) => {
+            if (evento.target.closest("#trabajos-limpiar") && !restaurando) {
+                actualizarURL({parametros:Object.fromEntries(PARAMETROS_CONTEXTO.trabajos.map(k=>[k,null]))},false); return;
+            }
+            const trabajoVista = evento.target.closest("[data-trabajos-vista]");
+            if (trabajoVista && !restaurando) { actualizarURL({parametros:{"trabajos-vista":trabajoVista.dataset.trabajosVista}},false); return; }
             const trabajoUnidad = evento.target.closest("[data-trabajos-unidad]");
             if (trabajoUnidad && !restaurando) {
-                programarURL("trabajos-unidad", trabajoUnidad.dataset.trabajosUnidad);
+                actualizarURL({parametros:{"trabajos-unidad":trabajoUnidad.dataset.trabajosUnidad}},false);
                 return;
             }
 
@@ -966,6 +974,9 @@
             "trabajos-unidad": "todas",
             "trabajos-tipo": "todos",
             "trabajos-orden": "curso",
+            "trabajos-tecnologia": "todos",
+            "trabajos-actividad": "todos",
+            "trabajos-vista": "todos",
             "historial-unidad": "todas",
             "historial-tipo": "todos",
             "historial-vista": "cronologia",
@@ -980,10 +991,16 @@
         restaurando = true;
 
         try {
-            aplicarInput("#trabajos-busqueda", url.searchParams.get("trabajos-q"), "input");
-            aplicarInput("#trabajos-tipo", url.searchParams.get("trabajos-tipo"), "change");
-            aplicarInput("#trabajos-orden", url.searchParams.get("trabajos-orden"), "change");
-            aplicarBoton("[data-trabajos-unidad]", "trabajosUnidad", url.searchParams.get("trabajos-unidad"));
+            const enTrabajos = url.hash === "#trabajos";
+            const valorTrabajo = (clave, defecto) => url.searchParams.get(clave) ?? (enTrabajos ? defecto : null);
+            aplicarInput("#trabajos-busqueda", valorTrabajo("trabajos-q", ""), "input");
+            aplicarInput("#trabajos-tipo", valorTrabajo("trabajos-tipo", "todos"), "change");
+            aplicarInput("#trabajos-orden", valorTrabajo("trabajos-orden", "curso"), "change");
+            aplicarInput("#trabajos-tecnologia", valorTrabajo("trabajos-tecnologia", "todos"), "change");
+            aplicarInput("#trabajos-actividad", valorTrabajo("trabajos-actividad", "todos"), "change");
+            aplicarBoton("[data-trabajos-unidad]", "trabajosUnidad", valorTrabajo("trabajos-unidad", "todas"));
+            aplicarBoton("[data-trabajos-vista]", "trabajosVista", valorTrabajo("trabajos-vista", "todos"));
+            window.actualizarComboboxesHub?.();
 
             aplicarInput("#historial-busqueda", url.searchParams.get("historial-q"), "input");
             aplicarInput("#historial-tipo", url.searchParams.get("historial-tipo"), "change");

@@ -26,6 +26,25 @@
         return { tema:p.tema, estilo:p.estilo, acento:p.acento, densidad:p.densidad, movimiento:p.movimiento,
             efectos:p.efectos, animaciones:p.movimiento !== "ninguno", secciones:Object.fromEntries(claves.map(k => [k,p.secciones[k]])) };
     }
+    function envolver(p) {
+        return { formato:FORMATO, version:VERSION, preferencias:Object.fromEntries(campos.map(k => [k, k === "secciones" ? Object.fromEntries(Object.keys(CONFIGURACION_PREDETERMINADA.secciones).map(s => [s,p.secciones[s]])) : p[k]])) };
+    }
+    function aplicarValidada(p) {
+        localStorage.setItem(CLAVE_CONFIGURACION_HUB, JSON.stringify(p));
+        configuracionHub = p;
+        aplicarConfiguracionHub(false);
+    }
+    // Misma validación para respaldos y perfiles. No cambia el formato JSON 1.
+    window.PWHubPreferencias = Object.freeze({
+        capturar: () => envolver(validar(envolver(configuracionHub))),
+        predeterminada: () => envolver(validar(envolver(CONFIGURACION_PREDETERMINADA))),
+        validar: datos => envolver(validar(datos)),
+        aplicar: datos => aplicarValidada(validar(datos)),
+        describir: datos => {
+            const p = validar(datos);
+            return `${MATERIALES_APARIENCIA_HUB[p.estilo].nombre} · ${TEMAS_APARIENCIA_HUB[p.tema].nombre} · Acento ${p.acento} · Densidad ${p.densidad} · Movimiento ${p.movimiento} · Efectos ${p.efectos ? "activados" : "desactivados"} · ${Object.values(p.secciones).filter(Boolean).length}/${Object.keys(p.secciones).length} opciones visibles`;
+        }
+    });
     function serializar() {
         const preferencias = Object.fromEntries(campos.map(k => [k, k === "secciones" ? Object.fromEntries(Object.keys(CONFIGURACION_PREDETERMINADA.secciones).map(s => [s,configuracionHub.secciones[s]])) : configuracionHub[k]]));
         const datos = { formato:FORMATO, version:VERSION, preferencias };
@@ -73,10 +92,8 @@
         aplicar.addEventListener("click", () => {
             if (!candidato) return;
             // Persistir antes de cambiar la interfaz. Si el navegador bloquea el almacenamiento, no aplicar.
-            try { localStorage.setItem(CLAVE_CONFIGURACION_HUB, JSON.stringify(candidato)); }
+            try { aplicarValidada(candidato); }
             catch { mensaje("No se pudo guardar la configuración en este navegador. Tus preferencias no cambiaron."); return; }
-            configuracionHub = candidato;
-            aplicarConfiguracionHub(false);
             descartar(); importar.focus(); mensaje("Configuración importada y guardada correctamente.");
         });
         // Una revisión pendiente no debe sobrevivir al cierre del panel ni una lectura tardía.

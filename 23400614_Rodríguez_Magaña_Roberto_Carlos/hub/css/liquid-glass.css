@@ -1,0 +1,136 @@
+/* Liquid Glass · navegación y controles flotantes (Beta.5).
+   La capa óptica es independiente de los enlaces y de los menús hijos.
+   No aplicar filter/transform/overflow:hidden a la barra completa:
+   alteraría el posicionamiento de los desplegables. */
+html[data-estilo="liquid"] .navegacion-hub {
+    --pw-lente-tinte: rgba(7, 17, 27, .60);
+    background: transparent;
+    border-color: rgba(255,255,255,.20);
+    box-shadow: 0 8px 24px rgba(0,0,0,.24);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    filter: none;
+}
+html[data-estilo="liquid"] .navegacion-hub::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    /* Base opaca para motores que ni siquiera tienen backdrop-filter. */
+    background: rgba(9, 20, 30, .94);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.36),
+                inset 0 -2px 3px rgba(0,0,0,.35);
+}
+@supports ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    html[data-estilo="liquid"] .navegacion-hub::before {
+        /* Fallback óptico: centro claro, bisel direccional y poco desenfoque. */
+        background: linear-gradient(150deg, rgba(255,255,255,.09), transparent 34%, rgba(var(--acento-rgb),.06)), var(--pw-lente-tinte);
+        -webkit-backdrop-filter: blur(3px) saturate(125%) brightness(.78);
+        backdrop-filter: blur(3px) saturate(125%) brightness(.78);
+    }
+}
+html[data-estilo="liquid"] .navegacion-hub::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    /* Reflejo del bisel, simulado también cuando no hay refracción SVG. */
+    box-shadow: inset 1px 1px 1px rgba(255,255,255,.27),
+                inset -1px -1px 1px rgba(136,181,255,.18),
+                inset 0 -3px 5px rgba(0,0,0,.23);
+}
+html[data-estilo="liquid"] .navegacion-hub .navegacion-interior {
+    position: relative;
+    z-index: 1;
+}
+/* Solo cuando JS ha generado y cargado los mapas en Chromium de escritorio. */
+@media (min-width: 651px) {
+    html[data-estilo="liquid"] .navegacion-hub { border-radius: 12px; }
+    html[data-estilo="liquid"] .navegacion-hub[data-pw-lente="lista"]::before {
+        backdrop-filter: var(--pw-lente-filtro) saturate(125%) brightness(.78);
+    }
+}
+@media (max-width: 650px) {
+    /* Sin canvas ni tres pasadas SVG en móvil: solo una capa de fondo. */
+    html[data-estilo="liquid"] .navegacion-hub { --pw-lente-tinte: rgba(7,17,27,.68); }
+}
+/* Respuesta táctil discreta sobre los controles, no sobre su contenedor. */
+@media (prefers-reduced-motion: no-preference) {
+    html[data-estilo="liquid"][data-movimiento="dinamico"] body[data-efectos="on"]
+    .navegacion-hub :is(.navegacion-interior > a, .nav-desplegable-boton):active {
+        scale: .97 1.035;
+    }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    html[data-estilo="liquid"] .navegacion-hub::before,
+    html[data-estilo="liquid"] .navegacion-hub[data-pw-lente="lista"]::before {
+        background: var(--panel);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+    html[data-estilo="liquid"] .navegacion-hub::after { box-shadow: none; }
+}
+@media (forced-colors: active) {
+    html[data-estilo="liquid"] .navegacion-hub { border-color: CanvasText; box-shadow: none; }
+    html[data-estilo="liquid"] .navegacion-hub::before { background: Canvas; }
+}
+
+
+/* Superficies pequeñas: el filtro directo no modifica el texto ni los iconos.
+   No usar en tarjetas repetidas ni en el panel modal de lectura prolongada. */
+html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante) {
+    --pw-lente-tinte: rgba(7,17,27,.74);
+    background: #101d29;
+    border-color: rgba(255,255,255,.23);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.30),
+                inset 0 -2px 4px rgba(0,0,0,.27), 0 12px 32px rgba(0,0,0,.32);
+}
+html[data-estilo="liquid"] .configuracion-flotante { --pw-lente-tinte: rgba(7,17,27,.62); }
+@supports ((backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))) {
+    html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante) {
+        background: linear-gradient(150deg,rgba(255,255,255,.09),transparent 36%,rgba(var(--acento-rgb),.045)), var(--pw-lente-tinte);
+        -webkit-backdrop-filter: blur(4px) saturate(125%) brightness(.78);
+        backdrop-filter: blur(4px) saturate(125%) brightness(.78);
+    }
+}
+@media (min-width: 651px) {
+    html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante)[data-pw-lente="lista"] {
+        backdrop-filter: var(--pw-lente-filtro) saturate(125%) brightness(.78);
+    }
+}
+/* Controles internos: no añadir otro filtro encima de la lente padre.
+   La sombra protege los caracteres cuando la barra pasa sobre zonas claras. */
+html[data-estilo="liquid"] .navegacion-hub :is(.navegacion-interior > a, .nav-desplegable-boton, .pw-busqueda-nav) {
+    text-shadow: 0 1px 3px rgba(0,0,0,.85);
+}
+html[data-estilo="liquid"] .pwhub-combobox-trigger {
+    background: linear-gradient(145deg,rgba(255,255,255,.085),rgba(7,17,27,.62));
+    border-color: rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+@media (max-width: 650px) {
+    html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante) {
+        --pw-lente-tinte: rgba(7,17,27,.80);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html[data-estilo="liquid"][data-movimiento="dinamico"] body[data-efectos="on"] .configuracion-flotante:active { scale: .97 1.035; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante, .pwhub-combobox-trigger),
+    html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante)[data-pw-lente="lista"] {
+        background: var(--panel); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+    }
+}
+@media (forced-colors: active) {
+    html[data-estilo="liquid"] :is(.nav-desplegable-menu, .pwhub-combobox-popover, .configuracion-flotante, .pwhub-combobox-trigger) {
+        background: Canvas; color: CanvasText; border-color: CanvasText;
+    }
+}

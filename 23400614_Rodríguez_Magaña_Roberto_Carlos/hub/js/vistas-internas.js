@@ -35,7 +35,6 @@
         "historial",
         "roadmap",
         "diagnostico",
-        "acerca",
         "documentacion"
     ]);
 
@@ -50,7 +49,6 @@
         historial: "#historial",
         roadmap: "#roadmap",
         diagnostico: "#diagnostico",
-        acerca: "#acerca",
         documentacion: "#documentacion"
     };
 
@@ -212,6 +210,14 @@
                     normalizarDestino(
                         href.slice(1)
                     );
+
+                // Acerca ya no es una vista: conserva el acceso desde el pie.
+                if (destino === "acerca") {
+                    evento.preventDefault();
+                    evento.stopImmediatePropagation();
+                    abrirPanelPersonalizacion("acerca", enlace);
+                    return;
+                }
 
                 if (!DESTINOS.has(destino)) {
                     return;
@@ -417,6 +423,15 @@
                     .replace(/^#/, "")
             );
 
+        // Compatibilidad con marcadores de la antigua vista #acerca.
+        if (destino === "acerca") {
+            const base = resolverDestinoDisponible(destinoActual);
+            registrarHash(base, false);
+            mostrarVista(base, desplazar);
+            abrirPanelPersonalizacion("acerca");
+            return;
+        }
+
         if (!DESTINOS.has(destino)) {
             destino = "inicio";
         }
@@ -446,6 +461,11 @@
             normalizarDestino(
                 destino
             );
+
+        if (destino === "acerca") {
+            abrirPanelPersonalizacion("acerca");
+            return;
+        }
 
         if (!DESTINOS.has(destino)) {
             destino = "inicio";
@@ -615,8 +635,7 @@
                 "estadisticas",
                 "historial",
                 "roadmap",
-                "diagnostico",
-                "acerca"
+                "diagnostico"
             ].includes(
                 destino
             )
@@ -881,8 +900,6 @@
                 "Roadmap - PW Hub",
             diagnostico:
                 "Diagnóstico - PW Hub",
-            acerca:
-                "Acerca de PW Hub",
             documentacion:
                 "Documentación - PW Hub"
         };

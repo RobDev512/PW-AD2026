@@ -807,7 +807,9 @@ function configurarPanelPersonalizacion() {
     }
 }
 
-function abrirPanelPersonalizacion() {
+// Guardar el activador real permite regresar al pie, a búsqueda o al engranaje.
+let pwFocoAnteriorConfiguracion = null;
+function abrirPanelPersonalizacion(categoria = "general", activador = document.activeElement) {
     const boton = document.getElementById(
         "abrir-personalizacion"
     );
@@ -824,6 +826,13 @@ function abrirPanelPersonalizacion() {
         return;
     }
 
+    const yaAbierto = panel.classList.contains("abierto");
+    if (!yaAbierto) pwFocoAnteriorConfiguracion = activador;
+    const categoriaInicial = typeof categoria === "string" ? categoria : "general";
+    if (yaAbierto) {
+        window.PWHubCentroConfiguracion?.seleccionar(categoriaInicial, true);
+        return;
+    }
     capa.hidden = false;
 
     requestAnimationFrame(() => {
@@ -847,6 +856,12 @@ function abrirPanelPersonalizacion() {
         botonCerrar.focus();
     }
     window.PWHubAccesibilidad?.abrirConfiguracion();
+    window.PWHubCentroConfiguracion?.seleccionar(categoriaInicial);
+    if (categoriaInicial === "acerca") requestAnimationFrame(() => {
+        if (panel.classList.contains("abierto") && document.getElementById("pw-config-tab-acerca")?.getAttribute("aria-selected") === "true") {
+            document.getElementById("pw-config-tab-acerca").focus({preventScroll:true});
+        }
+    });
 }
 
 function cerrarPanelPersonalizacion() {
@@ -867,7 +882,10 @@ function cerrarPanelPersonalizacion() {
     }
 
     window.PWHubAccesibilidad?.cerrarConfiguracion();
-    boton.focus();
+    const anterior = pwFocoAnteriorConfiguracion;
+    pwFocoAnteriorConfiguracion = null;
+    const recuperable = anterior instanceof HTMLElement && anterior.isConnected && anterior.tabIndex >= 0 && !panel.contains(anterior) && !anterior.closest('[hidden], [inert], [aria-hidden="true"]') && anterior.getClientRects().length && getComputedStyle(anterior).visibility === "visible";
+    (recuperable ? anterior : boton).focus({preventScroll:true});
     panel.inert = true;
     panel.classList.remove("abierto");
     panel.setAttribute("aria-hidden", "true");

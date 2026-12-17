@@ -1,0 +1,19 @@
+/* Extensiones del explorador; los materiales y acentos usan los tokens del Hub. */
+.pw-exploracion-filtros{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px;border-top:1px solid var(--borde);min-width:0}
+.pw-exploracion-filtros>*{min-width:0}
+.pw-exploracion-ficha{display:grid;gap:9px;margin:8px 0 14px;min-width:0}
+.pw-exploracion-clase{margin:0;color:var(--texto-secundario);font-size:.78rem;font-weight:700;letter-spacing:.035em}
+.pw-exploracion-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.pw-exploracion-chips span{color:var(--texto);background:var(--panel);border:1px solid var(--borde);border-radius:999px;padding:4px 9px;font-size:.73rem;overflow-wrap:anywhere}
+.pw-exploracion-recursos{border:1px solid var(--borde);border-radius:10px;background:var(--panel);color:var(--texto);min-width:0}
+.pw-exploracion-recursos summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:9px 12px;font-size:.8rem;font-weight:700;list-style:none}
+.pw-exploracion-recursos summary::-webkit-details-marker{display:none}
+.pw-exploracion-recursos summary::after{content:"";width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+.pw-exploracion-recursos[open] summary::after{transform:rotate(225deg)}
+.pw-exploracion-recursos summary:hover{color:var(--azul-claro)}
+.pw-exploracion-recursos ul{margin:0;padding:0 14px 10px 30px;display:grid;gap:8px;max-height:15rem;overflow:auto}
+.pw-exploracion-recursos li{min-width:0;overflow-wrap:anywhere;font-size:.8rem}
+.pw-exploracion-recursos a{color:var(--texto);text-decoration:underline;text-underline-offset:3px}
+.pw-exploracion-recursos small{display:block;color:var(--texto-secundario);font-size:.72rem;margin-top:2px}
+@media(max-width:560px){.pw-exploracion-filtros{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pw-exploracion-recursos summary::after{transition:none}}

@@ -1837,3 +1837,38 @@ Se publicó la configuración portátil e identidad técnica con caché v116. El
 **Fuente:** Capturas de instalación en Edge, Alpha.1, Alpha.2, Beta.1 y registros de PowerShell del autor
 
 El autor confirmó la instalación nativa en Edge y la apertura independiente en Alpha.1 (v117), aprobó Alpha.2 (v118) con instrucciones animadas, 13 etiquetas de tecnologías y comprobación de la copia local, y confirmó el funcionamiento general de Beta.1 (v119). Los registros suman 746 respuestas HTTP 200 y cinco 304, sin errores HTTP registrados. El paquete definitivo v2.0.0 utiliza caché v120 y conserva el comportamiento aprobado. Al publicarse culminará la primera generación (13/13 versiones, 13/19 del roadmap general). La publicación, el despliegue, la instalación móvil y la evidencia específica de reapertura offline, actualización instalada y reconexión se verifican por separado. No se modifican las evidencias originales.
+
+---
+
+### Validación local de PW Hub v2.1.0
+
+**Tipo:** Mejora
+**Estado:** Validada localmente
+**Unidad:** General
+**Fecha:** 2026-12-17
+**Precisión:** Día de aprobación local
+**Fuente:** Alphas 1–2, Betas 1–3 y registro de PowerShell del autor
+
+El autor aprobó la exploración inteligente y los perfiles locales, aceptó el centro de configuración con dos ajustes de agrupación móvil y confirmó Beta.3 (v125). Su registro contiene 225 respuestas HTTP 200 y una 304, sin errores HTTP registrados. Se preparó un paquete definitivo local con caché v126, pero el autor decidió reabrir el cierre antes de publicar para compactar la configuración en escritorio y probar una lente Liquid Glass en la navegación. Beta.4 usa caché v127; su validación local e integral están pendientes. No se modifican evidencias académicas.
+
+
+### 17 de diciembre de 2026 · Beta.5 local
+
+El autor informó que Liquid Glass mejoró en la barra, pero pidió más contraste y extender el material a otras superficies. Se conserva la configuración compacta. Se prepara Beta.5 (v128), sin publicación ni cambios de evidencias.
+
+### 17 de diciembre de 2026 · Beta.6 local
+
+El autor aprobó el contraste y aspecto del Liquid Glass de Beta.5 (v128), con cuatro superficies listas en su captura de Edge. Solicita retirar el botón flotante Acerca de y trasladar su contenido a Configuración. Beta.6 (v129) incorpora la quinta categoría y conserva el acceso desde el pie, la búsqueda y los marcadores anteriores. Se mantiene intacto el motor óptico. Pendiente de validación local e integral; sin publicación ni cambios de evidencias.
+
+---
+
+### Cierre de desarrollo de PW Hub v2.1.0
+
+**Tipo:** Mejora
+**Estado:** Validada localmente (Beta.6); paquete definitivo preparado
+**Unidad:** General
+**Fecha:** 2026-12-17
+**Precisión:** Día de aprobación local
+**Fuente:** Aceptación del autor en la conversación de desarrollo
+
+El autor aprobó Beta.6 (v129) y autorizó cerrar el desarrollo de v2.1.0. Se prepara la distribución definitiva con caché v130, manteniendo el motor Liquid Glass y la configuración de cinco categorías. No se registran todavía un commit, un despliegue ni una validación integral del paquete definitivo. El progreso de publicación permanece en 13/20 versiones.
