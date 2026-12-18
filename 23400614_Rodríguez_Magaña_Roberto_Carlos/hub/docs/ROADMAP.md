@@ -1,3 +1,13 @@
+**v2.5.0 (v160), paquete estable:** Beta.1 aprobada por el autor tras las pruebas de regresión. Se conserva el comportamiento validado. Publicación pendiente; avance publicado 17/20 (85 %), objetivo tras despliegue 18/20 (90 %).
+
+**v2.5.0-beta.1 (v159):** Alpha.3 aceptada localmente por el autor el 18 de diciembre de 2026. Beta de regresión sin cambios funcionales; el autor confirmó la totalidad de las pruebas propuestas el 18 de diciembre de 2026. No se acreditan hashes de evidencias ni mejoras de rendimiento medidas.
+
+**v2.5.0-alpha.3 (v158):** estados visibles de perfiles rápidos y personalizados, contraste de navegación y muestras, ajustes móviles y movimiento reducido; sincronización de versión del cliente de almacenamiento con el worker. Alpha.2 aceptada en general. Alpha.3 aceptada localmente; sin afirmar mejoras de rendimiento medidas.
+
+**v2.5.0-alpha.2 (v157):** contraste del progreso claro e inventario bajo demanda mediante HEAD, tamaños declarados, errores y duración. Alpha.1 aceptada en general; validación visual y mediciones pendientes. No verifica hashes ni acredita mejoras de rendimiento todavía.
+
+**v2.5.0-alpha.1 (v156):** inicio de integridad y rendimiento; Tema, variantes claras de las 20 paletas con claves compatibles, adaptación inicial de materiales y alineación del historial de avisos. Pendiente de validación visual y funcional. Avance publicado: 17/20 (85 %).
+
 **Cierre documental v2.4.0 (caché v155):** primera generación 13/13, segunda 4/6, tercera 0/1. Consolidación del alcance publicado y planificación de v2.5.0. Sin cambios funcionales.
 
 **v2.4.0 (v154), 18 de diciembre de 2026 — estable publicada:** Beta.2 aceptada localmente por el autor. Preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección de contraste en perfiles claros. Publicación confirmada en `5570936627d2658a3b586d0aa0fbc27c926dc757`, [GitHub Actions 50259891172](https://github.com/RobDev512/PW-AD2026/actions/runs/50259891172) exitoso. Avance publicado: 17/20 (85 %).
@@ -32,7 +42,7 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.3.0-alpha.4 - Analítica académica y explorador de código · caché v145**
+**Versión de este paquete: 2.5.0 - Integridad y rendimiento · caché v160**
 
 **v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicada en `91ff60f`, despliegue exitoso en GitHub Actions 50230428247. Progreso publicado: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
 
@@ -676,25 +686,16 @@ Localizar evidencias por su contenido y apariencia sin alterar los archivos.
 
 # v2.5.0 - Integridad y rendimiento
 
-**Estado:** Visión futura · propuesta
+**Estado:** Estable · pendiente de publicación
 
-## Objetivo
+## Implementado y aceptado
 
-Consolidar la estabilidad y longevidad antes de la siguiente versión mayor.
-
-## Planeado
-
-- [ ] medir y optimizar JavaScript, CSS, imágenes, animaciones y caché;
-- [ ] revisar enlaces, accesibilidad y dependencias externas;
-- [ ] verificar evidencias mediante hashes de referencia de la colección académica;
-- [ ] preservar el contenido y comparar mediciones antes y después;
-- [ ] adaptar nombres, disponibilidad y funcionamiento de materiales y paletas compatibles a los modos claro y oscuro;
-- [ ] adaptar automáticamente las combinaciones al modo del sistema y conservar coherencia con perfiles y respaldos;
-- [ ] revisar contraste, navegación por teclado, migración de preferencias, consistencia de cachés y rendimiento móvil;
-
-## Resultado esperado
-
-Una base más eficiente y verificable, preparada para conservarse a largo plazo.
+- [x] Tema claro, oscuro y sistema; variantes de las 20 paletas y adaptación de materiales;
+- [x] alineación del historial de avisos y correcciones de contraste;
+- [x] indicadores de perfiles y compatibilidad de preferencias;
+- [x] inventario bajo demanda con tamaños declarados, errores y duración;
+- [x] ajustes móviles, movimiento reducido y sincronización del almacenamiento;
+- [x] pruebas de regresión propuestas, confirmadas por el autor.
 
 ---
 
@@ -710,7 +711,8 @@ Culminar la segunda generación con un archivo académico digital autónomo y du
 
 - [ ] exportar una copia navegable con recursos locales compatibles;
 - [ ] incorporar un modo archivo histórico de la materia concluida;
-- [ ] generar un manifiesto de integridad y verificar los archivos respaldados;
+- [ ] generar un manifiesto de integridad con hashes y verificar los archivos respaldados;
+- [ ] medir rendimiento comparativo y revisar enlaces, accesibilidad y dependencias externas;
 - [ ] permitir respaldar y recuperar documentación y configuración seleccionada;
 - [ ] reducir la dependencia de GitHub y otros servicios para consultar la copia;
 - [ ] documentar límites de funcionamiento de servicios externos y la restauración;

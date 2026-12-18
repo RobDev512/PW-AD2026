@@ -27,3 +27,21 @@
     }
     document.addEventListener("DOMContentLoaded",iniciar);
 })();
+
+(() => {
+    const id = x => document.getElementById('pw-integridad-'+x);
+    let catalogo=[], operacion=null;
+    window.addEventListener('pw-catalogo-recursos', e=>{catalogo=e.detail.filter(x=>{try{const u=new URL(x.url);return u.origin===location.origin && /^U[1-5]\//.test(decodeURIComponent(u.pathname.slice(new URL('../',document.baseURI).pathname.length))) && !/\/02 - Video\//i.test(decodeURIComponent(u.pathname));}catch{return false;}});});
+    document.addEventListener('DOMContentLoaded',()=>{
+        if(!id('iniciar'))return;
+        id('cancelar').onclick=()=>operacion?.abort();
+        id('iniciar').onclick=async()=>{
+            if(operacion)return;
+            if(!catalogo.length){id('estado').textContent='Catálogo aún no disponible.';return;}
+            const c=new AbortController();operacion=c; const lista=[...catalogo];let n=0,ok=0,errores=0,inciertos=0,bytes=0,desconocidos=0;const inicio=performance.now();
+            id('iniciar').disabled=true;id('cancelar').disabled=false;id('resultados').replaceChildren();id('progreso').max=lista.length;id('progreso').value=0;
+            const pintar=()=>{id('progreso').value=n;id('estado').textContent=`${n}/${lista.length} · ${ok} disponibles · ${errores} errores HTTP · ${inciertos} sin confirmar · ${(bytes/1048576).toFixed(2)} MiB declarados · ${desconocidos} sin tamaño · ${((performance.now()-inicio)/1000).toFixed(1)} s`;};
+            pintar();try{for(const x of lista){if(c.signal.aborted)break;let nota='';const t=new AbortController();const abort=()=>t.abort();c.signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,8000);try{const res=await fetch(x.url,{method:'HEAD',cache:'no-store',redirect:'error',signal:t.signal});if(res.ok){ok++;const l=res.headers.get('Content-Length');if(l!==null&&/^\d+$/.test(l)&&Number.isSafeInteger(Number(l)))bytes+=Number(l);else desconocidos++;}else{errores++;nota='HTTP '+res.status;}}catch{if(c.signal.aborted)break;inciertos++;nota='Sin confirmar';}finally{clearTimeout(timer);c.signal.removeEventListener('abort',abort);}n++;if(nota){const li=document.createElement('li');li.textContent=nota+' — '+new URL(x.url).pathname;id('resultados').append(li);}pintar();}}finally{if(c.signal.aborted)id('estado').textContent+=' · Cancelado';operacion=null;id('iniciar').disabled=false;id('cancelar').disabled=true;}
+        };
+    });
+})();

@@ -54,13 +54,37 @@
         const mensaje=t=>{estado.textContent=t;};
         const foco=(id,accion="aplicar")=>{const b=[...listaEl.querySelectorAll("button")].find(b=>b.dataset.id===id && b.dataset.accion===accion); (b||nombre).focus();};
         function limpiarEditor() { ++turno; modo=null; pendiente=null; seleccion=null; nombre.value=""; archivo.value=""; etiqueta.textContent="Nombre del nuevo perfil"; botonGuardar.textContent="Guardar actual"; importar.hidden=false; cancelar.hidden=true; confirmacion.hidden=true; pregunta.textContent=""; }
+        const claveActivo=CLAVE+"-activo";
+        let activo=null;try{activo=localStorage.getItem(claveActivo);}catch{}
+        function seleccionar(id){activo=id;try{localStorage.setItem(claveActivo,id);}catch{} actualizarSeleccion();}
+        function actualizarSeleccion(){
+            try{
+                const actual=JSON.stringify(api.capturar()), datos=leer();
+                const coincide=p=>JSON.stringify(p)===actual;
+                const baseIgual=coincide(api.predeterminada());
+                const elegido=datos.find(p=>p.id===activo);
+                const id=activo==="base"||elegido?activo:(baseIgual?"base":null);
+                for(const b of [base,...listaEl.querySelectorAll('button[data-accion="aplicar"]')]){
+                    const esBase=b===base, p=datos.find(x=>x.id===b.dataset.id);
+                    const igual=esBase?baseIgual:!!p&&coincide(p.configuracion);
+                    const seleccionado=id===(esBase?"base":b.dataset.id);
+                    const tarjeta=b.closest(".pw-perfil-tarjeta");
+                    tarjeta.dataset.estadoPerfil=seleccionado?(igual?"activo":"modificado"):(igual?"coincide":"");
+                    b.setAttribute("aria-pressed",String(seleccionado&&igual));
+                    let marca=tarjeta.querySelector(".pw-perfil-estado-visual");
+                    if(!marca){marca=document.createElement("span");marca.className="pw-perfil-estado-visual";tarjeta.querySelector(".pw-perfil-cabecera").append(marca);}
+                    marca.textContent=seleccionado?(igual?"✓ Aplicado":"Modificado"):(igual?"Coincide con actual":"");marca.hidden=!marca.textContent;
+                }
+            }catch{}
+        }
+        window.addEventListener("pw-preferencias-cambio",actualizarSeleccion);
         function render() {
             listaEl.replaceChildren();
             let lista;
             try { lista=leer(); } catch { contador.textContent="Perfiles no disponibles"; botonGuardar.disabled=true; importar.disabled=true; mensaje("No se pudo leer la colección de perfiles. Los datos guardados no se modificarán."); return; }
             botonGuardar.disabled=false; importar.disabled=false;
             contador.textContent=`${lista.length}/${MAX} perfiles guardados`;
-            if (!lista.length) { const p=document.createElement("p");p.className="pw-perfiles-nota";p.textContent="Todavía no tienes perfiles personalizados.";listaEl.append(p);return; }
+            if (!lista.length) { const p=document.createElement("p");p.className="pw-perfiles-nota";p.textContent="Todavía no tienes perfiles personalizados.";listaEl.append(p);actualizarSeleccion();return; }
             for (const p of lista) {
                 const tarjeta=document.createElement("article"); tarjeta.className="pw-perfil-tarjeta";
                 const cab=document.createElement("div");cab.className="pw-perfil-cabecera";
@@ -72,6 +96,7 @@
                 }
                 tarjeta.append(cab,resumen,acciones);listaEl.append(tarjeta);
             }
+            actualizarSeleccion();
         }
         function operar(fn) { try { fn(); } catch(e) { mensaje(e instanceof Error ? e.message : "No se pudo completar la operación."); } }
         function exportar(p) {
@@ -95,7 +120,7 @@
             const p=leer().find(p=>p.id===b.dataset.id);exigir(p,"El perfil ya no está disponible.");
             const a=b.dataset.accion;
             limpiarEditor();
-            if(a==="aplicar") {api.aplicar(p.configuracion);mensaje(`Perfil «${p.nombre}» aplicado y guardado.`);window.PWHubNotificaciones?.accion("Perfiles",`Perfil «${p.nombre}» aplicado y guardado.`);return;}
+            if(a==="aplicar") {api.aplicar(p.configuracion);seleccionar(p.id);mensaje(`Perfil «${p.nombre}» aplicado y guardado.`);window.PWHubNotificaciones?.accion("Perfiles",`Perfil «${p.nombre}» aplicado y guardado.`);return;}
             if(a==="exportar") {exportar(p);return;}
             if(a==="duplicar"||a==="renombrar") {
                 modo={accion:a,perfil:p};etiqueta.textContent=a==="duplicar"?"Nombre de la copia":"Nuevo nombre del perfil";
@@ -114,7 +139,7 @@
         });});
         function anular() {const p=modo||pendiente;limpiarEditor();if(p)foco(p.perfil.id,p.accion);else nombre.focus();mensaje("Operación cancelada. No se modificaron los perfiles.");}
         cancelar.addEventListener("click",anular);no.addEventListener("click",anular);
-        base.addEventListener("click",()=>operar(()=>{api.aplicar(api.predeterminada());mensaje("Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");window.PWHubNotificaciones?.accion("Perfiles","Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");}));
+        base.addEventListener("click",()=>operar(()=>{api.aplicar(api.predeterminada());seleccionar("base");mensaje("Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");window.PWHubNotificaciones?.accion("Perfiles","Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");}));
         importar.addEventListener("click",()=>operar(()=>{
             const n=nombreValido(nombre.value), datos=leer();exigir(datos.length<MAX,"Has alcanzado el máximo de 12 perfiles.");comprobarNombre(datos,n);++turno;seleccion={nombre:n,turno};archivo.value="";archivo.click();
         }));

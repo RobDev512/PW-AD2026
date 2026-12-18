@@ -1,3 +1,13 @@
+**v2.5.0 (v160), paquete estable:** Beta.1 aprobada por el autor tras las pruebas de regresión. Se conserva el comportamiento validado. Publicación pendiente; avance publicado 17/20 (85 %), objetivo tras despliegue 18/20 (90 %).
+
+**v2.5.0-beta.1 (v159):** Alpha.3 aceptada localmente por el autor el 18 de diciembre de 2026. Beta de regresión sin cambios funcionales; el autor confirmó la totalidad de las pruebas propuestas el 18 de diciembre de 2026. No se acreditan hashes de evidencias ni mejoras de rendimiento medidas.
+
+**v2.5.0-alpha.3 (v158):** estados visibles de perfiles rápidos y personalizados, contraste de navegación y muestras, ajustes móviles y movimiento reducido; sincronización de versión del cliente de almacenamiento con el worker. Alpha.2 aceptada en general. Alpha.3 aceptada localmente; sin afirmar mejoras de rendimiento medidas.
+
+**v2.5.0-alpha.2 (v157):** contraste del progreso claro e inventario bajo demanda mediante HEAD, tamaños declarados, errores y duración. Alpha.1 aceptada en general; validación visual y mediciones pendientes. No verifica hashes ni acredita mejoras de rendimiento todavía.
+
+**v2.5.0-alpha.1 (v156):** inicio de integridad y rendimiento; Tema, variantes claras de las 20 paletas con claves compatibles, adaptación inicial de materiales y alineación del historial de avisos. Pendiente de validación visual y funcional. Avance publicado: 17/20 (85 %).
+
 **Cierre documental v2.4.0 (caché v155):** primera generación 13/13, segunda 4/6, tercera 0/1. Consolidación del alcance publicado y planificación de v2.5.0. Sin cambios funcionales.
 
 **v2.4.0 (v154), 18 de diciembre de 2026 — estable publicada:** Beta.2 aceptada localmente por el autor. Preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección de contraste en perfiles claros. Publicación confirmada en `5570936627d2658a3b586d0aa0fbc27c926dc757`, [GitHub Actions 50259891172](https://github.com/RobDev512/PW-AD2026/actions/runs/50259891172) exitoso. Avance publicado: 17/20 (85 %).

@@ -1119,6 +1119,7 @@ function sincronizarControlesPersonalizacion() {
     }
 
     actualizarEstadoPerfiles();
+    window.dispatchEvent(new Event("pw-preferencias-cambio"));
 
     if (
         typeof window
@@ -1156,6 +1157,9 @@ function normalizarAparienciaCompatibleHub(
     }
 }
 
+
+const PALETAS_CLARAS_HUB = {"pw-dark": ["PW Claro", "#eaf2f8", "#006b91"], "obsidiana": ["Porcelana", "#f1f0ee", "#535c68"], "azul-profundo": ["Azul celeste", "#e4f2fb", "#155c94"], "grafito": ["Grafito claro", "#ebedf0", "#475569"], "oled": ["Blanco puro", "#ffffff", "#404040"], "carbono": ["Carbono claro", "#ededed", "#525252"], "medianoche": ["Amanecer", "#e8effb", "#385a91"], "indigo": ["Lavanda", "#f0ecfc", "#5944a0"], "pizarra": ["Pizarra clara", "#e8eef2", "#456477"], "bosque-nocturno": ["Bosque diurno", "#e7f3e9", "#27643d"], "esmeralda-negra": ["Esmeralda clara", "#e3f5ee", "#08745b"], "vino-oscuro": ["Rosa vino", "#faeaf0", "#983858"], "ciruela": ["Ciruela clara", "#f5eaf8", "#81458c"], "cobre-nocturno": ["Cobre claro", "#faeee5", "#965025"], "ambar-oscuro": ["Ámbar claro", "#fff3d9", "#805500"], "acero": ["Acero claro", "#e9eff3", "#496779"], "tormenta": ["Nube", "#e9edf7", "#4a5d89"], "eclipse": ["Luna", "#f1edf8", "#655080"], "terminal": ["Terminal claro", "#e5f5eb", "#17623b"], "cobalto": ["Cobalto claro", "#e4edff", "#2458a8"]};
+function datosPaletaHub(clave){const base=TEMAS_APARIENCIA_HUB[clave];const clara=PALETAS_CLARAS_HUB[clave];return document.documentElement.dataset.modoColor==="claro"&&clara?{nombre:clara[0],color:clara[1]}:base;}
 
 function actualizarTemasCompatiblesHub(
     cambiarTemaSiHaceFalta = true
@@ -1195,7 +1199,7 @@ function actualizarTemasCompatiblesHub(
     }
 
     const firma =
-        material.temas.join("|");
+        material.temas.join("|")+"|"+document.documentElement.dataset.modoColor;
 
     if (
         selector.dataset
@@ -1207,9 +1211,7 @@ function actualizarTemasCompatiblesHub(
         material.temas.forEach(
             (claveTema) => {
                 const datosTema =
-                    TEMAS_APARIENCIA_HUB[
-                        claveTema
-                    ];
+                    datosPaletaHub(claveTema);
 
                 if (!datosTema) {
                     return;
@@ -1271,9 +1273,7 @@ function actualizarResumenAparienciaHub() {
         ];
 
     const tema =
-        TEMAS_APARIENCIA_HUB[
-            configuracionHub.tema
-        ];
+        datosPaletaHub(configuracionHub.tema);
 
     const resumen =
         document.getElementById(
