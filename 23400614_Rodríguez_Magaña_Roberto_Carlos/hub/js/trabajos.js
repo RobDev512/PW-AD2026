@@ -307,7 +307,7 @@ function obtenerTrabajosVisibles() {
             ...trabajo.exploracion.tecnologias,
             ...trabajo.exploracion.recursos.map(r=>r.nombre)
         ].join(" "));
-        const coincideBusqueda = trabajosBusquedaActual.split(/\s+/).filter(Boolean).every(token => texto.includes(token));
+        const coincideBusqueda = coincideConsultaTrabajo(texto + " " + normalizarTextoTrabajo(trabajo.ruta), trabajosBusquedaActual);
         const coincideTecnologia = trabajosTecnologiaActual === "todos" || trabajo.exploracion.tecnologias.includes(trabajosTecnologiaActual);
         const coincideActividad = trabajosActividadActual === "todos" || trabajo.exploracion.actividad === trabajosActividadActual;
         return (coincideUnidad && coincideTipo && coincideVista && coincideBusqueda && coincideTecnologia && coincideActividad);
@@ -319,6 +319,8 @@ function ordenarTrabajos(lista) {
         ...lista
     ];
     switch (trabajosOrdenActual) {
+        case "recursos": return copia.sort((a,b) => b.exploracion.recursos.length-a.exploracion.recursos.length || a.ordenUnidad-b.ordenUnidad || a.ordenTrabajo-b.ordenTrabajo);
+        case "destacados": return copia.sort((a,b) => Number(b.destacado)-Number(a.destacado) || a.ordenUnidad-b.ordenUnidad || a.ordenTrabajo-b.ordenTrabajo);
         case "favoritos": return copia.sort((a,b) => Number(favoritosTrabajos.has(b.id))-Number(favoritosTrabajos.has(a.id)) || (a.ordenUnidad-b.ordenUnidad) || (a.ordenTrabajo-b.ordenTrabajo));
         case "az": return copia.sort((a, b) => a.nombre.localeCompare(b.nombre, "es", {
             sensitivity: "base"
@@ -424,15 +426,19 @@ function agregarFichaExploracion(tarjeta, trabajo) {
     if(e.recursos.length) {
         const d=document.createElement("details");d.className="pw-exploracion-recursos";
         const summary=document.createElement("summary");summary.textContent=`Recursos registrados · ${e.recursos.length}`;d.append(summary);
+        const filtro=document.createElement("input"); filtro.type="search"; filtro.placeholder="Filtrar recursos por nombre o ruta"; filtro.setAttribute("aria-label","Filtrar recursos de "+trabajo.nombre); d.append(filtro);
+        const estado=document.createElement("small"); estado.setAttribute("role","status"); d.append(estado);
         const ul=document.createElement("ul");
         for(const r of e.recursos) {
             const li=document.createElement("li"),a=document.createElement("a");
             a.href=generarRutaVisorExterno(r);a.textContent=r.nombre;a.title=r.ruta;
             li.append(a);
             if(r.ruta===e.entrada) { const b=document.createElement("small");b.textContent="Entrada principal";li.append(b); }
-            ul.append(li);
+            li.dataset.busquedaRecurso=normalizarTextoTrabajo(r.nombre+" "+r.ruta); ul.append(li);
         }
         d.append(ul);ficha.append(d);
+        const actualizar=()=>{let n=0; for(const li of ul.children){li.hidden=!coincideConsultaTrabajo(li.dataset.busquedaRecurso,normalizarTextoTrabajo(filtro.value)); if(!li.hidden)n++;} estado.textContent=`${n} de ${e.recursos.length} recursos`;};
+        filtro.addEventListener("input",actualizar); actualizar();
     }
     tarjeta.querySelector(".trabajo-acciones")?.before(ficha);
 }
@@ -814,6 +820,14 @@ function formatearTipoTrabajo(tipo) {
         case "json": return "JSON";
         default: return (valor.charAt(0).toUpperCase() + valor.slice(1));
     }
+}
+function coincideConsultaTrabajo(texto, consulta) {
+    const tokens = consulta.match(/-?"[^"]+"|-?[^\s"]+/g) || [];
+    return tokens.every(token => {
+        const excluir = token.startsWith("-") && token.length > 1;
+        const termino = (excluir ? token.slice(1) : token).replace(/^"|"$/g, "");
+        return !termino || (excluir ? !texto.includes(termino) : texto.includes(termino));
+    });
 }
 function normalizarTextoTrabajo(texto) {
     return String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();

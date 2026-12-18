@@ -2,16 +2,20 @@
 (() => {
     "use strict";
     const FORMATO = "pw-hub-configuracion";
-    const VERSION = 1;
+    const VERSION = 2;
     const MAX_BYTES = 64 * 1024;
-    const campos = ["tema", "estilo", "acento", "densidad", "movimiento", "efectos", "secciones"];
+    const campos = ["modoColor", "tipografia", "geometria", "tema", "estilo", "acento", "densidad", "movimiento", "efectos", "secciones"];
     const objeto = x => x !== null && typeof x === "object" && !Array.isArray(x) && Object.getPrototypeOf(x) === Object.prototype;
     const exacto = (x, claves) => objeto(x) && Object.keys(x).length === claves.length && claves.every(k => Object.hasOwn(x, k));
     const exigir = (condicion, mensaje) => { if (!condicion) throw new Error(mensaje); };
     function validar(datos) {
         exigir(exacto(datos, ["formato", "version", "preferencias"]) && datos.formato === FORMATO, "El archivo no tiene el formato de configuración de PW Hub.");
-        exigir(datos.version === VERSION, "Versión del formato no compatible.");
-        const p = datos.preferencias;
+        exigir([1, VERSION].includes(datos.version), "Versión del formato no compatible.");
+        const original = datos.preferencias;
+        const nuevos = {modoColor:"oscuro",tipografia:"normal",geometria:"original"};
+        exigir(exacto(original, datos.version===1 ? campos.filter(k=>!Object.hasOwn(nuevos,k)) : campos), "Campos de configuración incompatibles.");
+        const p = datos.version===1 ? {...original,...nuevos} : original;
+        exigir(["oscuro","claro","sistema"].includes(p.modoColor) && ["normal","grande","muy-grande"].includes(p.tipografia) && ["original","suave","recta"].includes(p.geometria), "Preferencias visuales no compatibles.");
         exigir(exacto(p, campos), "La configuración contiene campos desconocidos o incompletos.");
         exigir(typeof p.estilo === "string" && Object.hasOwn(MATERIALES_APARIENCIA_HUB, p.estilo), "Material visual no compatible.");
         exigir(typeof p.tema === "string" && Object.hasOwn(TEMAS_APARIENCIA_HUB, p.tema) && MATERIALES_APARIENCIA_HUB[p.estilo].temas.includes(p.tema), "Paleta no compatible con el material.");
@@ -23,7 +27,7 @@
         exigir(exacto(p.secciones, claves) && claves.every(k => typeof p.secciones[k] === "boolean"), "Secciones desconocidas, incompletas o con valores incorrectos.");
         exigir(p.secciones.resumen === true, "El Resumen académico debe permanecer visible.");
         // Reconstruir exclusivamente campos permitidos; nunca mezclar objetos del archivo con el estado.
-        return { tema:p.tema, estilo:p.estilo, acento:p.acento, densidad:p.densidad, movimiento:p.movimiento,
+        return { modoColor:p.modoColor, tipografia:p.tipografia, geometria:p.geometria, tema:p.tema, estilo:p.estilo, acento:p.acento, densidad:p.densidad, movimiento:p.movimiento,
             efectos:p.efectos, animaciones:p.movimiento !== "ninguno", secciones:Object.fromEntries(claves.map(k => [k,p.secciones[k]])) };
     }
     function envolver(p) {
@@ -34,7 +38,7 @@
         configuracionHub = p;
         aplicarConfiguracionHub(false);
     }
-    // Misma validación para respaldos y perfiles. No cambia el formato JSON 1.
+    // Misma validación para respaldos y perfiles. Formato 2; lectura compatible con formato 1.
     window.PWHubPreferencias = Object.freeze({
         capturar: () => envolver(validar(envolver(configuracionHub))),
         predeterminada: () => envolver(validar(envolver(CONFIGURACION_PREDETERMINADA))),
@@ -42,7 +46,7 @@
         aplicar: datos => aplicarValidada(validar(datos)),
         describir: datos => {
             const p = validar(datos);
-            return `${MATERIALES_APARIENCIA_HUB[p.estilo].nombre} · ${TEMAS_APARIENCIA_HUB[p.tema].nombre} · Acento ${p.acento} · Densidad ${p.densidad} · Movimiento ${p.movimiento} · Efectos ${p.efectos ? "activados" : "desactivados"} · ${Object.values(p.secciones).filter(Boolean).length}/${Object.keys(p.secciones).length} opciones visibles`;
+            return `${MATERIALES_APARIENCIA_HUB[p.estilo].nombre} · ${TEMAS_APARIENCIA_HUB[p.tema].nombre} · Modo ${p.modoColor} · Tipografía ${p.tipografia} · Geometría ${p.geometria} · Acento ${p.acento} · Densidad ${p.densidad} · Movimiento ${p.movimiento} · Efectos ${p.efectos ? "activados" : "desactivados"} · ${Object.values(p.secciones).filter(Boolean).length}/${Object.keys(p.secciones).length} opciones visibles`;
         }
     });
     function serializar() {
@@ -82,7 +86,7 @@
                 try { datos = JSON.parse(texto); } catch { throw new Error("El archivo no contiene JSON válido."); }
                 candidato = validar(datos);
                 const visibles = Object.values(candidato.secciones).filter(Boolean).length;
-                resumen.textContent = `${MATERIALES_APARIENCIA_HUB[candidato.estilo].nombre} · ${TEMAS_APARIENCIA_HUB[candidato.tema].nombre} · Acento ${candidato.acento} · Densidad ${candidato.densidad} · Movimiento ${candidato.movimiento} · Efectos ${candidato.efectos ? "activados" : "desactivados"} · ${visibles}/${Object.keys(candidato.secciones).length} opciones de contenido visibles.`;
+                resumen.textContent = `${MATERIALES_APARIENCIA_HUB[candidato.estilo].nombre} · ${TEMAS_APARIENCIA_HUB[candidato.tema].nombre} · Modo ${candidato.modoColor} · Tipografía ${candidato.tipografia} · Geometría ${candidato.geometria} · Acento ${candidato.acento} · Densidad ${candidato.densidad} · Movimiento ${candidato.movimiento} · Efectos ${candidato.efectos ? "activados" : "desactivados"} · ${visibles}/${Object.keys(candidato.secciones).length} opciones de contenido visibles.`;
                 revision.hidden = false;
                 mensaje("Archivo compatible. Revisa y confirma para aplicar la configuración.");
             } catch (error) { if (actual === turno) { descartar(); mensaje(error.message || "No se pudo leer el archivo."); } }

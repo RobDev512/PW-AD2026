@@ -1,3 +1,15 @@
+**v2.4.0 (v154), 18 de diciembre de 2026 — estable:** Beta.2 aceptada localmente por el autor. Cierre del alcance implementado: preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección final de contraste en perfiles claros. Publicación pendiente; objetivo 17/20 (85 %). No se declara validación exhaustiva de contraste, migración o rendimiento. La búsqueda PDF y la personalización adicional quedan como propuestas futuras.
+
+**v2.4.0-beta.2 (v153):** refinamiento del explorador y galería, controles coherentes, visor oculto sin archivo y transiciones respetuosas del movimiento reducido. Beta.1 aceptada en general; Beta.2 aceptada localmente por el autor.
+
+**v2.4.0-beta.1 (v152):** centrado adaptable de la vista previa de imágenes y cursor de interacción en botones habilitados. Alpha.3 aceptada de forma general; Beta.1 pendiente de validación visual y regresión. Avance publicado: 16/20 (80 %).
+
+**v2.4.0-alpha.3 (v151):** galería visual bajo demanda y búsqueda de contenido textual con filtros, cancelación y límites de 40 archivos y 256 KiB por archivo. Alpha.2 aceptada de forma general; Alpha.3 aceptada de forma general por el autor, con ajustes visuales solicitados.
+
+**v2.4.0-alpha.2 (v150):** búsqueda por frases y exclusiones, orden por recursos y destacados, filtro de recursos por trabajo y etiquetas de versión corregidas. Alpha.1 aceptada de forma general por el autor; validación de Alpha.2 pendiente.
+
+**v2.4.0-alpha.1 (v149), 18 de diciembre de 2026:** modo de color integrado en preferencias, perfiles y respaldos JSON v2 compatibles con lectura v1; escala de texto y geometría acotada de tarjetas. Validación local pendiente. Avance publicado 16/20 (80 %).
+
 **Cierre documental v2.3.0 (caché v148):** publicación estable confirmada en `51e69bd83fbd876de0ac3e346ef0669cf99f542f`, con [GitHub Actions 50247073664](https://github.com/RobDev512/PW-AD2026/actions/runs/50247073664) exitoso el 18 de diciembre de 2026 (UTC). Avance publicado: 16/20 (80 %); primera generación 13/13, segunda 3/6, tercera 0/1. Se cierra el alcance aceptado por el autor; las mejoras no implementadas se conservan como propuestas futuras, sin atribuirles validaciones inexistentes. Sin cambios funcionales.
 
 **v2.3.0 (v147), paquete estable:** Alpha.5 aceptada localmente por el autor el 18 de diciembre de 2026. Se conservan las funciones aprobadas y se cierra el alcance implementado. Publicación confirmada en `51e69bd`, Actions 50247073664 exitoso. Tamaños verificables, visor histórico, comparación de versiones e integración completa del modo de color con perfiles se conservan como mejoras futuras, no implementadas ni validadas. Progreso publicado: 16/20 (80 %).
@@ -629,20 +641,12 @@ Comprender mejor los trabajos y la evolución histórica de PW Hub.
 
 Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
 
-## Mejoras diferidas fuera del alcance cerrado
-
-- tamaños verificables de archivos;
-- incorporar un visor de evolución con capturas históricas disponibles;
-- comparar versiones disponibles en GitHub cuando sea posible;
-- integración completa del modo de color con perfiles;
-
-Estas propuestas no están implementadas ni se contabilizan como tareas completadas.
 
 ---
 
 # v2.4.0 - Personalización y exploración avanzada
 
-**Estado:** Visión futura · propuesta
+**Estado:** Estable · pendiente de publicación
 
 ## Objetivo
 
@@ -650,16 +654,18 @@ Ampliar las opciones de personalización visual existentes.
 
 Facilitar la exploración visual y textual de las evidencias originales.
 
-## Planeado
+## Implementado
 
-- [ ] editar paletas, materiales, fondos y geometría dentro de límites seguros;
-- [ ] ajustar tipografía, densidad, tarjetas y movimiento;
-- [ ] previsualizar y cancelar cambios antes de aplicarlos;
-- [ ] validar contraste, movimiento reducido y rendimiento móvil;
-- [ ] reunir imágenes, diseños, capturas y presentaciones en una galería;
-- [ ] indexar contenido compatible de HTML, CSS, JavaScript, Markdown, TXT y JSON;
-- [ ] buscar texto extraíble de PDF cuando sea viable;
-- [ ] combinar filtros y distinguir archivos no indexables;
+- [x] modo de color en perfiles y respaldos JSON, escala de texto y geometría acotada;
+- [x] búsqueda por frases y exclusiones, filtros y orden de recursos;
+- [x] galería de imágenes bajo demanda y vista previa centrada;
+- [x] búsqueda textual compatible, con límites y cancelación;
+- [x] refinamiento del explorador, controles y movimiento reducido;
+- [x] aceptación local general de Beta.2.
+
+## Notas
+
+Pendientes fuera del alcance cerrado: búsqueda de PDF, edición adicional de paletas y materiales, previsualización reversible y auditoría exhaustiva de accesibilidad, migración y rendimiento móvil. La corrección final de perfiles claros requiere comprobación visual.
 
 ## Resultado esperado
 

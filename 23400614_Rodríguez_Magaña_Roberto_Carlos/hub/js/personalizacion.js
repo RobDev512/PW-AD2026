@@ -6,6 +6,9 @@ const CLAVES_CONFIGURACION_ANTERIORES = [
 ];
 
 const CONFIGURACION_PREDETERMINADA = {
+    modoColor: "oscuro",
+    tipografia: "normal",
+    geometria: "original",
     tema: "pw-dark",
     estilo: "normal",
     acento: "cian",
@@ -513,6 +516,7 @@ function cargarConfiguracionHub() {
             }
         };
 
+        if (!Object.hasOwn(datos,"modoColor")) { configuracion.modoColor = localStorage.getItem("pw-hub-modo-color") || "oscuro"; }
         // Resumen académico forma parte fija de Inicio desde v1.1.1.
         configuracion.secciones.resumen = true;
 
@@ -948,6 +952,12 @@ function aplicarPerfilHub(perfil) {
 }
 
 function aplicarConfiguracionHub(guardar = true) {
+    window.PWHubModoColor?.aplicar(configuracionHub.modoColor);
+    for (const [k, opciones] of Object.entries({tipografia:["normal","grande","muy-grande"],geometria:["original","suave","recta"]})) {
+        if (!opciones.includes(configuracionHub[k])) configuracionHub[k]=opciones[0];
+        document.documentElement.dataset[k]=configuracionHub[k];
+        const el=document.getElementById("pw-"+k); if(el) el.value=configuracionHub[k];
+    }
     // Inicio siempre conserva el Resumen académico.
     configuracionHub.secciones.resumen = true;
 
