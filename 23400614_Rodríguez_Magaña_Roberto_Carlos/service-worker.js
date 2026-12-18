@@ -14,7 +14,7 @@
 
 const VERSION_HUB = "2.4.0";
 const VERSION_CACHE =
-    "pw-hub-offline-v154";
+    "pw-hub-offline-v155";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;

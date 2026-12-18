@@ -1,4 +1,6 @@
-**v2.4.0 (v154), 18 de diciembre de 2026 — estable:** Beta.2 aceptada localmente por el autor. Cierre del alcance implementado: preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección final de contraste en perfiles claros. Publicación pendiente; objetivo 17/20 (85 %). No se declara validación exhaustiva de contraste, migración o rendimiento. La búsqueda PDF y la personalización adicional quedan como propuestas futuras.
+**Cierre documental v2.4.0 (caché v155):** primera generación 13/13, segunda 4/6, tercera 0/1. Consolidación del alcance publicado y planificación de v2.5.0. Sin cambios funcionales.
+
+**v2.4.0 (v154), 18 de diciembre de 2026 — estable publicada:** Beta.2 aceptada localmente por el autor. Preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección de contraste en perfiles claros. Publicación confirmada en `5570936627d2658a3b586d0aa0fbc27c926dc757`, [GitHub Actions 50259891172](https://github.com/RobDev512/PW-AD2026/actions/runs/50259891172) exitoso. Avance publicado: 17/20 (85 %).
 
 **v2.4.0-beta.2 (v153):** refinamiento del explorador y galería, controles coherentes, visor oculto sin archivo y transiciones respetuosas del movimiento reducido. Beta.1 aceptada en general; Beta.2 aceptada localmente por el autor.
 
@@ -612,7 +614,7 @@ Administrar el espacio local sin perder la interfaz esencial ni las preferencias
 
 # v2.3.0 - Analítica académica y explorador de código
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -646,7 +648,7 @@ Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
 
 # v2.4.0 - Personalización y exploración avanzada
 
-**Estado:** Estable · pendiente de publicación
+**Estado:** Publicada · actual
 
 ## Objetivo
 
@@ -661,11 +663,8 @@ Facilitar la exploración visual y textual de las evidencias originales.
 - [x] galería de imágenes bajo demanda y vista previa centrada;
 - [x] búsqueda textual compatible, con límites y cancelación;
 - [x] refinamiento del explorador, controles y movimiento reducido;
-- [x] aceptación local general de Beta.2.
-
-## Notas
-
-Pendientes fuera del alcance cerrado: búsqueda de PDF, edición adicional de paletas y materiales, previsualización reversible y auditoría exhaustiva de accesibilidad, migración y rendimiento móvil. La corrección final de perfiles claros requiere comprobación visual.
+- [x] aceptación local general de Beta.2;
+- [x] publicación estable confirmada en GitHub Actions.
 
 ## Resultado esperado
 
@@ -689,6 +688,9 @@ Consolidar la estabilidad y longevidad antes de la siguiente versión mayor.
 - [ ] revisar enlaces, accesibilidad y dependencias externas;
 - [ ] verificar evidencias mediante hashes de referencia de la colección académica;
 - [ ] preservar el contenido y comparar mediciones antes y después;
+- [ ] adaptar nombres, disponibilidad y funcionamiento de materiales y paletas compatibles a los modos claro y oscuro;
+- [ ] adaptar automáticamente las combinaciones al modo del sistema y conservar coherencia con perfiles y respaldos;
+- [ ] revisar contraste, navegación por teclado, migración de preferencias, consistencia de cachés y rendimiento móvil;
 
 ## Resultado esperado
 

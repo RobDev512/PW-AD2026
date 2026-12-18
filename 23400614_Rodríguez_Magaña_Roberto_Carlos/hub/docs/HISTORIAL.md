@@ -1,4 +1,6 @@
-**v2.4.0 (v154), 18 de diciembre de 2026 — estable:** Beta.2 aceptada localmente por el autor. Cierre del alcance implementado: preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección final de contraste en perfiles claros. Publicación pendiente; objetivo 17/20 (85 %). No se declara validación exhaustiva de contraste, migración o rendimiento. La búsqueda PDF y la personalización adicional quedan como propuestas futuras.
+**Cierre documental v2.4.0 (caché v155):** primera generación 13/13, segunda 4/6, tercera 0/1. Consolidación del alcance publicado y planificación de v2.5.0. Sin cambios funcionales.
+
+**v2.4.0 (v154), 18 de diciembre de 2026 — estable publicada:** Beta.2 aceptada localmente por el autor. Preferencias y perfiles, exploración avanzada, galería y búsqueda textual acotada; corrección de contraste en perfiles claros. Publicación confirmada en `5570936627d2658a3b586d0aa0fbc27c926dc757`, [GitHub Actions 50259891172](https://github.com/RobDev512/PW-AD2026/actions/runs/50259891172) exitoso. Avance publicado: 17/20 (85 %).
 
 **v2.4.0-beta.2 (v153):** refinamiento del explorador y galería, controles coherentes, visor oculto sin archivo y transiciones respetuosas del movimiento reducido. Beta.1 aceptada en general; Beta.2 aceptada localmente por el autor.
 
