@@ -1,4 +1,6 @@
-**v2.3.0 (v147), paquete estable:** Alpha.5 aceptada localmente por el autor el 18 de diciembre de 2026. Se conservan las funciones aprobadas y se cierra el alcance implementado. Publicación pendiente. Tamaños verificables, visor histórico, comparación de versiones e integración completa del modo de color con perfiles quedan pendientes; no se declaran validados. Objetivo tras publicación: 16/20 (80 %).
+**Cierre documental v2.3.0 (caché v148):** publicación estable confirmada en `51e69bd83fbd876de0ac3e346ef0669cf99f542f`, con [GitHub Actions 50247073664](https://github.com/RobDev512/PW-AD2026/actions/runs/50247073664) exitoso el 18 de diciembre de 2026 (UTC). Avance publicado: 16/20 (80 %); primera generación 13/13, segunda 3/6, tercera 0/1. Se cierra el alcance aceptado por el autor; las mejoras no implementadas se conservan como propuestas futuras, sin atribuirles validaciones inexistentes. Sin cambios funcionales.
+
+**v2.3.0 (v147), paquete estable:** Alpha.5 aceptada localmente por el autor el 18 de diciembre de 2026. Se conservan las funciones aprobadas y se cierra el alcance implementado. Publicación confirmada en `51e69bd`, Actions 50247073664 exitoso. Tamaños verificables, visor histórico, comparación de versiones e integración completa del modo de color con perfiles se conservan como mejoras futuras, no implementadas ni validadas. Progreso publicado: 16/20 (80 %).
 
 **v2.3.0-alpha.5 (v146):** contornos de tarjetas en modo claro, árbol de rutas, hasta ocho pestañas, filtro de archivos, tamaño de fuente y copia de líneas coincidentes. Aceptación general comunicada por el autor.
 
@@ -283,17 +285,17 @@ C1–C5 y la copia web del video fueron aprobados localmente por el autor. El pa
 
 ## Notas
 
-Las propuestas originalmente asignadas a «Proyectos inteligentes y GitHub» quedan como mejoras futuras sin versión comprometida. Se conservan íntegramente, sin afirmar que ya fueron implementadas:
+Las propuestas originalmente asignadas a «Proyectos inteligentes y GitHub» quedan como mejoras futuras sin versión comprometida. Se conservan íntegramente como propuestas fuera del alcance cerrado, sin afirmar que ya fueron implementadas:
 
-- [ ] añadir la acción `Ver en GitHub` a los trabajos compatibles;
-- [ ] generar enlaces a archivos o carpetas reales del repositorio;
-- [ ] reconocer `index.html` como posible punto de entrada de un proyecto;
-- [ ] evitar registrar CSS, JS, imágenes y recursos internos como trabajos separados;
-- [ ] conservar compatibilidad con HTML, PDF y Markdown individuales;
-- [ ] definir reglas para proyectos anidados;
-- [ ] permitir un archivo opcional como `hub.json` dentro de un proyecto;
-- [ ] aceptar nombre, descripción, tecnologías y destacado desde esos metadatos;
-- [ ] conservar `unidades.json` como catálogo base y fallback.
+- añadir la acción `Ver en GitHub` a los trabajos compatibles;
+- generar enlaces a archivos o carpetas reales del repositorio;
+- reconocer `index.html` como posible punto de entrada de un proyecto;
+- evitar registrar CSS, JS, imágenes y recursos internos como trabajos separados;
+- conservar compatibilidad con HTML, PDF y Markdown individuales;
+- definir reglas para proyectos anidados;
+- permitir un archivo opcional como `hub.json` dentro de un proyecto;
+- aceptar nombre, descripción, tecnologías y destacado desde esos metadatos;
+- conservar `unidades.json` como catálogo base y fallback.
 
 El objetivo original era que subir una carpeta de proyecto bastara para detectarla, agruparla y presentarla con menor mantenimiento. Las versiones v1.4.0–v2.0.0 no cambian de objetivo.
 
@@ -562,7 +564,7 @@ Cambiar de apariencia sin reconstruir manualmente las preferencias ni requerir c
 
 # v2.2.0 - Notificaciones y almacenamiento
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -586,7 +588,7 @@ Complementar la PWA de v2.0.0 con control selectivo de recursos offline.
 - [x] aceptación general de Beta.1 por el autor;
 - [x] Beta.2: avisos emergentes y entrega nativa opcional con permisos y preferencias;
 - [x] validar Beta.2 y ambas modalidades de avisos (confirmación del autor);
-- [ ] comprobar específicamente preparación, liberación y reapertura offline (sin confirmación individual);
+- [x] cerrar la validación general de almacenamiento según la aceptación del autor; las pruebas offline específicas no cuentan con confirmación individual documentada;
 
 ## Resultado esperado
 
@@ -598,7 +600,7 @@ Administrar el espacio local sin perder la interfaz esencial ni las preferencias
 
 # v2.3.0 - Analítica académica y explorador de código
 
-**Estado:** Estable · pendiente de publicación
+**Estado:** Publicada · actual
 
 ## Objetivo
 
@@ -608,20 +610,17 @@ Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
 
 ## Planeado
 
-- [ ] analizar lenguajes, extensiones, tamaños y distribución de evidencias;
+- [x] analizar lenguajes, extensiones y distribución de rutas del catálogo (sin tamaños verificables);
 - [x] Alpha.1: inventario por unidad, formatos y lenguajes inferidos por extensión, sin alterar datos de cierre;
 - [x] Alpha.1: distinguir inventario académico de estadísticas del repositorio y no rastrear visitantes;
 - [x] Alpha.1: renombrar y agrupar controles de comprobación de avisos;
 - [x] validar Alpha.1 localmente;
-- [ ] incorporar un visor de evolución con capturas históricas disponibles;
 - [x] distinguir estadísticas del repositorio de datos académicos; no rastrear visitantes;
 - [x] incorporar resaltado de sintaxis y números de línea;
 - [x] permitir buscar y copiar fragmentos, ajustar fuente y tamaño;
 - [x] navegar mediante árbol de archivos y pestañas;
-- [ ] comparar versiones disponibles en GitHub cuando sea posible;
 - [x] modo claro, oscuro y sistema; refinamiento de tarjetas y notificaciones;
 - [x] aceptación general de Alpha.5 por el autor;
-- [ ] integración completa del modo de color con perfiles;
 - [x] mantener el código académico original sin cambios;
 
 ## Resultado esperado
@@ -629,6 +628,15 @@ Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
 Comprender mejor los trabajos y la evolución histórica de PW Hub.
 
 Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
+
+## Mejoras diferidas fuera del alcance cerrado
+
+- tamaños verificables de archivos;
+- incorporar un visor de evolución con capturas históricas disponibles;
+- comparar versiones disponibles en GitHub cuando sea posible;
+- integración completa del modo de color con perfiles;
+
+Estas propuestas no están implementadas ni se contabilizan como tareas completadas.
 
 ---
 
