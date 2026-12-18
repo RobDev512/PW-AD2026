@@ -1,8 +1,24 @@
+**v2.3.0 (v147), paquete estable:** Alpha.5 aceptada localmente por el autor el 18 de diciembre de 2026. Se conservan las funciones aprobadas y se cierra el alcance implementado. Publicación pendiente. Tamaños verificables, visor histórico, comparación de versiones e integración completa del modo de color con perfiles quedan pendientes; no se declaran validados. Objetivo tras publicación: 16/20 (80 %).
+
+**v2.3.0-alpha.5 (v146):** contornos de tarjetas en modo claro, árbol de rutas, hasta ocho pestañas, filtro de archivos, tamaño de fuente y copia de líneas coincidentes. Aceptación general comunicada por el autor.
+
+**v2.3.0-alpha.4 (v145):** avisos de acciones, conexión, importación, novedades del catálogo y confirmación de actualización; contraste de unidades, tarjetas y CinePass en modo claro. Validación interactiva pendiente.
+
+**v2.3.0-alpha.3.1 (v144):** ajuste de contraste del centro de configuración, editor decorativo, tarjetas, tonalidades claras agrupadas y recuperación de la lente SDF de navegación. Selectores de avisos personalizados. Validación visual pendiente; Alpha.4 se reserva para nuevas fuentes de avisos.
+
+**v2.3.0-alpha.3 (v143):** revisión de superficies claras y selector personalizado de modo de color. Validación visual pendiente; ampliación de avisos reservada para Alpha.4.
+
+**v2.3.0-alpha.2 (v142):** vista inicial de código, modo claro y sistema experimental, separación y animación de inventario, barra temporal de avisos. El autor confirmó ambas pruebas de notificaciones de Alpha.1.1. Validación visual pendiente.
+
+**v2.3.0-alpha.1.1 (v141), corrección local:** se habilita la interacción accesible con avisos emergentes durante la configuración, se mejora la comprobación nativa y se integra el selector académico con el combobox del Hub. Validación interactiva pendiente.
+
 # Changelog de PW Hub
+
+**v2.3.0-alpha.1 (v140), candidata local:** inventario académico por unidad, formatos y lenguajes inferidos por extensión, rutas únicas del catálogo y controles de comprobación de avisos renombrados. Tamaños y evolución histórica pendientes. Base publicada `91ff60f`; sin cambios en evidencias. Validación local pendiente.
 
 ## v2.2.0 - Notificaciones y almacenamiento
 
-**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicación y despliegue pendientes de confirmación. Objetivo al publicar: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
+**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicada en `91ff60f`, despliegue exitoso en GitHub Actions 50230428247. Progreso publicado: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
 
 ## v2.2.0-beta.2 - Entrega de avisos (candidato local)
 

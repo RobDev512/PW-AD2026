@@ -41,7 +41,7 @@
         if (!configuracion) return;
         for (const el of document.body.children) {
             // El selector personalizado y el aviso de actualización se dibujan fuera del panel.
-            if (el === panel || el.matches('#personalizacion-capa, #pw-upd-aviso, #pw-upd-respuesta, .pwhub-combobox-popover, script, style, svg')) continue;
+            if (el === panel || el.matches('#personalizacion-capa, #pw-upd-aviso, #pw-upd-respuesta, .pwhub-combobox-popover, .pw-notif-toasts, script, style, svg')) continue;
             if (!el.inert) { el.inert = true; bloqueados.add(el); }
         }
     }
@@ -52,7 +52,7 @@
         observador = new MutationObserver(bloquearFondo);
         observador.observe(document.body, {childList:true});
         const enfocar = () => {
-            if (configuracion && !panel.contains(document.activeElement) && !avisoActivo()?.contains(document.activeElement)) $('cerrar-personalizacion')?.focus({preventScroll:true});
+            if (configuracion && !panel.contains(document.activeElement) && !avisoActivo()?.contains(document.activeElement) && !document.activeElement?.closest(".pw-notif-toasts")) $('cerrar-personalizacion')?.focus({preventScroll:true});
         };
         requestAnimationFrame(enfocar);
         setTimeout(enfocar, 340);
@@ -75,7 +75,7 @@
         if (e.key !== 'Tab') return;
         // Tab cierra la lista emergente y continúa desde su control, no desde el final del documento.
         if (combo) cerrarComboboxHub(true);
-        const items = [...visibles(panel), ...visibles(avisoActivo())];
+        const items = [...visibles(panel), ...visibles(avisoActivo()), ...visibles(document.querySelector(".pw-notif-toasts"))];
         if (!items.length) return;
         e.preventDefault();
         const actual = items.indexOf(document.activeElement);
@@ -83,7 +83,7 @@
         items[i].focus();
     }, true);
     document.addEventListener('focusin', e => {
-        if (!configuracion || panel.contains(e.target) || avisoActivo()?.contains(e.target) || e.target.closest('.pwhub-combobox-popover')) return;
+        if (!configuracion || panel.contains(e.target) || avisoActivo()?.contains(e.target) || e.target.closest('.pwhub-combobox-popover, .pw-notif-toasts')) return;
         (visibles(panel)[0] || panel).focus();
     });
     // El enlace es el primer control del DOM. Fuera de los diálogos dejamos

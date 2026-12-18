@@ -802,6 +802,7 @@ function configurarPanelPersonalizacion() {
                     clonarConfiguracionPredeterminada();
 
                 aplicarConfiguracionHub();
+                window.PWHubNotificaciones?.accion("Configuración restablecida","Preferencias predeterminadas aplicadas.");
             }
         );
     }

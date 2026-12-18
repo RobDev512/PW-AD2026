@@ -31,3 +31,6 @@
 @keyframes pw-notif-entrada { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 @media(prefers-reduced-motion:reduce) { .pw-notif-toast { animation:none; } }
 @media(max-height:600px) { .pw-notif-toasts { max-height:calc(100dvh - 100px); overflow:auto; } }
+
+.pw-notif-tiempo{height:4px;position:absolute;bottom:0;left:12px;right:12px;background:var(--borde);border-radius:4px;overflow:hidden}.pw-notif-tiempo-relleno{height:100%;background:var(--azul-claro);transform-origin:left}
+@media(prefers-reduced-motion:reduce){.pw-notif-tiempo{display:none}}

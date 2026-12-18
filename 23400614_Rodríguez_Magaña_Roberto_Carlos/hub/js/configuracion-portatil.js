@@ -64,7 +64,7 @@
                 url = URL.createObjectURL(new Blob([serializar()], {type:"application/json"}));
                 const enlace = document.createElement("a"); enlace.href = url; enlace.download = "PW-Hub-configuracion.json";
                 document.body.append(enlace); enlace.click(); enlace.remove();
-                mensaje("Archivo de configuración generado. Revisa las descargas del navegador.");
+                mensaje("Archivo de configuración generado. Revisa las descargas del navegador.");window.PWHubNotificaciones?.accion("Configuración exportada","Revisa las descargas del navegador.");
             } catch { mensaje("No se pudo generar el respaldo. Comprueba las preferencias actuales."); }
             finally { if (url) setTimeout(() => URL.revokeObjectURL(url), 1000); }
         });
@@ -94,7 +94,7 @@
             // Persistir antes de cambiar la interfaz. Si el navegador bloquea el almacenamiento, no aplicar.
             try { aplicarValidada(candidato); }
             catch { mensaje("No se pudo guardar la configuración en este navegador. Tus preferencias no cambiaron."); return; }
-            descartar(); importar.focus(); mensaje("Configuración importada y guardada correctamente.");
+            descartar(); importar.focus(); mensaje("Configuración importada y guardada correctamente.");window.PWHubNotificaciones?.registrar({clave:"importacion:"+Date.now(),categoria:"acciones",titulo:"Configuración importada",detalle:"Preferencias guardadas correctamente."});
         });
         // Una revisión pendiente no debe sobrevivir al cierre del panel ni una lectura tardía.
         const panel = document.getElementById("panel-personalizacion");

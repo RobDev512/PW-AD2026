@@ -1,12 +1,26 @@
+**v2.3.0 (v147), paquete estable:** Alpha.5 aceptada localmente por el autor el 18 de diciembre de 2026. Se conservan las funciones aprobadas y se cierra el alcance implementado. Publicación pendiente. Tamaños verificables, visor histórico, comparación de versiones e integración completa del modo de color con perfiles quedan pendientes; no se declaran validados. Objetivo tras publicación: 16/20 (80 %).
+
+**v2.3.0-alpha.5 (v146):** contornos de tarjetas en modo claro, árbol de rutas, hasta ocho pestañas, filtro de archivos, tamaño de fuente y copia de líneas coincidentes. Aceptación general comunicada por el autor.
+
+**v2.3.0-alpha.4 (v145):** avisos de acciones, conexión, importación, novedades del catálogo y confirmación de actualización; contraste de unidades, tarjetas y CinePass en modo claro. Validación interactiva pendiente.
+
+**v2.3.0-alpha.3.1 (v144):** ajuste de contraste del centro de configuración, editor decorativo, tarjetas, tonalidades claras agrupadas y recuperación de la lente SDF de navegación. Selectores de avisos personalizados. Validación visual pendiente; Alpha.4 se reserva para nuevas fuentes de avisos.
+
+**v2.3.0-alpha.3 (v143):** revisión de superficies claras y selector personalizado de modo de color. Validación visual pendiente; ampliación de avisos reservada para Alpha.4.
+
+**v2.3.0-alpha.2 (v142):** vista inicial de código, modo claro y sistema experimental, separación y animación de inventario, barra temporal de avisos. El autor confirmó ambas pruebas de notificaciones de Alpha.1.1. Validación visual pendiente.
+
+**v2.3.0-alpha.1.1 (v141), corrección local:** se habilita la interacción accesible con avisos emergentes durante la configuración, se mejora la comprobación nativa y se integra el selector académico con el combobox del Hub. Validación interactiva pendiente.
+
 # Roadmap de actualizaciones de PW Hub
 
 ## Estado general
 
-**Versión de este paquete: 2.2.0 - Notificaciones y almacenamiento · caché v139**
+**Versión de este paquete: 2.3.0-alpha.4 - Analítica académica y explorador de código · caché v145**
 
-**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicación y despliegue pendientes de confirmación. Objetivo al publicar: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
+**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicada en `91ff60f`, despliegue exitoso en GitHub Actions 50230428247. Progreso publicado: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
 
-Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. El cierre documental (caché v131) se publicó en `40610a4` con GitHub Actions [50014124718](https://github.com/RobDev512/PW-AD2026/actions/runs/50014124718), exitoso. La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). La ratificación de las pruebas restantes se distribuyó con caché v133 sin cambios funcionales. La consolidación de las validaciones (caché v133) se publicó en `73db8b4` (GitHub Actions [50017616435](https://github.com/RobDev512/PW-AD2026/actions/runs/50017616435), exitoso). La caché v134 corrige únicamente la etiqueta de versión actual del Roadmap: v2.0.0 queda como Publicada y v2.1.0 como Publicada · actual. Se mantienen todas las tareas validadas y el progreso 14/20 (70 %).
+Base publicada anterior: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. El cierre documental (caché v131) se publicó en `40610a4` con GitHub Actions [50014124718](https://github.com/RobDev512/PW-AD2026/actions/runs/50014124718), exitoso. La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). La ratificación de las pruebas restantes se distribuyó con caché v133 sin cambios funcionales. La consolidación de las validaciones (caché v133) se publicó en `73db8b4` (GitHub Actions [50017616435](https://github.com/RobDev512/PW-AD2026/actions/runs/50017616435), exitoso). La caché v134 corrige únicamente la etiqueta de versión actual del Roadmap: v2.0.0 queda como Publicada y v2.1.0 como Publicada · actual. Se mantienen todas las tareas validadas y el progreso 14/20 (70 %).
 
 Base anterior: v1.7.0 (`811c160`), caché v111, despliegue GitHub Actions 49935240005 exitoso el 16 de diciembre de 2026. Alpha.1, Alpha.2 y Alpha.2.1 fueron validadas localmente por el autor (Alpha.2 con ajuste de acceso resuelto en Alpha.2.1); Beta.1 (v115) fue aprobada localmente por el autor el 16 de diciembre de 2026. El paquete definitivo v1.8.0 (v116) conserva el comportamiento aprobado; publicación y despliegue confirmados. El roadmap se reorganiza sin descartar funcionalidades.
 
@@ -499,7 +513,7 @@ PW Hub puede instalarse opcionalmente como aplicación sin dejar de funcionar co
 
 # v2.1.0 - Exploración inteligente y perfiles
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -548,7 +562,7 @@ Cambiar de apariencia sin reconstruir manualmente las preferencias ni requerir c
 
 # v2.2.0 - Notificaciones y almacenamiento
 
-**Estado:** Estable · pendiente de publicación
+**Estado:** Publicada · actual
 
 ## Objetivo
 
@@ -584,7 +598,7 @@ Administrar el espacio local sin perder la interfaz esencial ni las preferencias
 
 # v2.3.0 - Analítica académica y explorador de código
 
-**Estado:** Visión futura · propuesta
+**Estado:** Estable · pendiente de publicación
 
 ## Objetivo
 
@@ -595,14 +609,20 @@ Enriquecer la consulta de archivos fuente mediante un visor de solo lectura.
 ## Planeado
 
 - [ ] analizar lenguajes, extensiones, tamaños y distribución de evidencias;
-- [ ] mostrar estadísticas académicas sin alterar los datos de cierre;
+- [x] Alpha.1: inventario por unidad, formatos y lenguajes inferidos por extensión, sin alterar datos de cierre;
+- [x] Alpha.1: distinguir inventario académico de estadísticas del repositorio y no rastrear visitantes;
+- [x] Alpha.1: renombrar y agrupar controles de comprobación de avisos;
+- [x] validar Alpha.1 localmente;
 - [ ] incorporar un visor de evolución con capturas históricas disponibles;
-- [ ] distinguir estadísticas del repositorio de datos académicos; no rastrear visitantes;
-- [ ] incorporar resaltado de sintaxis y números de línea;
-- [ ] permitir buscar y copiar fragmentos, ajustar fuente y tamaño;
-- [ ] navegar mediante árbol de archivos y pestañas;
+- [x] distinguir estadísticas del repositorio de datos académicos; no rastrear visitantes;
+- [x] incorporar resaltado de sintaxis y números de línea;
+- [x] permitir buscar y copiar fragmentos, ajustar fuente y tamaño;
+- [x] navegar mediante árbol de archivos y pestañas;
 - [ ] comparar versiones disponibles en GitHub cuando sea posible;
-- [ ] mantener el código académico original sin cambios;
+- [x] modo claro, oscuro y sistema; refinamiento de tarjetas y notificaciones;
+- [x] aceptación general de Alpha.5 por el autor;
+- [ ] integración completa del modo de color con perfiles;
+- [x] mantener el código académico original sin cambios;
 
 ## Resultado esperado
 

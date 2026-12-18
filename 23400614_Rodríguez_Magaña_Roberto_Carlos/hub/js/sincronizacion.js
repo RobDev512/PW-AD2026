@@ -1447,6 +1447,8 @@ function actualizarNovedadesTrabajosHub(
         return;
     }
 
+    const nuevasRutas=[...actuales].filter(ruta=>!conocidos.has(ruta));
+    if(nuevasRutas.length) window.PWHubNotificaciones?.registrar({clave:"novedades:"+nuevasRutas.slice().sort().join("|").slice(0,175),categoria:"novedades",titulo:"Nuevos trabajos detectados",detalle:`${nuevasRutas.length} rutas de trabajos nuevas en el catálogo.`});
     actuales.forEach(
         (ruta) => {
             if (!conocidos.has(ruta)) {

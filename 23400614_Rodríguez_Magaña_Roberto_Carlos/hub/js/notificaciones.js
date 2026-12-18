@@ -3,7 +3,7 @@
     "use strict";
     const CLAVE = "pw-hub-notificaciones-v1";
     const MAX = 60, MAX_VISTOS = 120;
-    const categorias = {actualizaciones:"Actualizaciones", sincronizacion:"Sincronización", diagnostico:"Diagnóstico", almacenamiento:"Almacenamiento"};
+    const categorias = {actualizaciones:"Actualizaciones", sincronizacion:"Sincronización", diagnostico:"Diagnóstico", almacenamiento:"Almacenamiento", acciones:"Acciones del Hub", novedades:"Novedades académicas"};
     const $ = id => document.getElementById(id);
     const lista = $("pw-notif-lista");
     if (!lista) return;
@@ -17,7 +17,7 @@
             const obj = JSON.parse(raw);
             if (obj?.esquema !== 1) return base();
             return {esquema:1, habilitado:obj.habilitado !== false,
-                entrega:{toast:obj.entrega?.toast!==false,native:obj.entrega?.native===true,duracion:[0,5,10].includes(obj.entrega?.duracion)?obj.entrega.duracion:5,categorias:Array.isArray(obj.entrega?.categorias)?Object.keys(categorias).filter(k=>obj.entrega.categorias.includes(k)):Object.keys(categorias)},
+                entrega:{categoriasMigradas:true,toast:obj.entrega?.toast!==false,native:obj.entrega?.native===true,duracion:[0,5,10].includes(obj.entrega?.duracion)?obj.entrega.duracion:5,categorias:Array.isArray(obj.entrega?.categorias)?Object.keys(categorias).filter(k=>obj.entrega.categorias.includes(k)||(!obj.entrega.categoriasMigradas && ["acciones","novedades"].includes(k))):Object.keys(categorias)},
                 avisos:(Array.isArray(obj.avisos) ? obj.avisos : []).filter(a => a && Object.hasOwn(categorias,a.categoria) && typeof a.id === "string" && typeof a.titulo === "string" && typeof a.detalle === "string" && Number.isFinite(a.fecha)).slice(0,MAX).map(a => ({id:cadena(a.id,200),categoria:a.categoria,titulo:cadena(a.titulo,120),detalle:cadena(a.detalle,400),fecha:a.fecha,leido:a.leido===true})),
                 vistos:(Array.isArray(obj.vistos) ? obj.vistos : []).filter(a => a && typeof a.clave === "string" && Number.isFinite(a.fecha)).slice(0,MAX_VISTOS).map(a=>({clave:cadena(a.clave,200),fecha:a.fecha})),
                 estados:Object.fromEntries(["sync","shell"].filter(k=>typeof obj.estados?.[k] === "string").map(k=>[k,cadena(obj.estados[k],40)]))};
@@ -35,7 +35,7 @@
     // Una clave representa un hecho real. Se limita el historial y se evita repetir
     // el mismo aviso durante consultas automáticas o después de limpiar la lista.
     function agregar(aviso, ahora = Date.now()) {
-        if (!datos.habilitado || !aviso || !Object.hasOwn(categorias,aviso.categoria)) return false;
+        if (!aviso || !Object.hasOwn(categorias,aviso.categoria)) return false;
         const clave = cadena(aviso.clave,200), titulo = cadena(aviso.titulo,120), detalle = cadena(aviso.detalle,400);
         if (!clave || !titulo) return false;
         const anterior = datos.vistos.find(v=>v.clave===clave);
@@ -46,7 +46,8 @@
         datos.avisos = datos.avisos.slice(0,MAX);
         return true;
     }
-    function registrar(aviso) { refrescar(); if (agregar(aviso)) {guardar(); entregar(datos.avisos[0]);} }
+    function registrar(aviso) { refrescar(); if (!aviso || !Object.hasOwn(categorias,aviso.categoria)) return; if (datos.habilitado) {if (agregar(aviso)) {guardar(); entregar(datos.avisos[0]);}} else {const clave=aviso.clave; if(!clave || datos.vistos.some(v=>v.clave===clave && Date.now()-v.fecha<(aviso.unica?Infinity:1800000)))return; datos.vistos=[{clave,fecha:Date.now()},...datos.vistos].slice(0,MAX_VISTOS);guardar();entregar({...aviso,id:String(Date.now())});} }
+    function accion(titulo,detalle){refrescar();if(datos.entrega.toast && datos.entrega.categorias.includes("acciones") && document.visibilityState==="visible")toast({categoria:"acciones",titulo,detalle,efimero:true});}
     // Solo se registra una recuperación si antes hubo un fallo real observado.
     function transicion(clave, estado, aviso, inicial = false) {
         if (!["sync","shell"].includes(clave)) return;
@@ -57,7 +58,7 @@
         if ((anterior || inicial) && aviso) {
             // Un nuevo cambio de estado es un episodio diferente, no un duplicado.
             datos.vistos = datos.vistos.filter(v=>v.clave!==aviso.clave);
-            if (agregar(aviso)) {guardar(); entregar(datos.avisos[0]); return;}
+            registrar(aviso); datos.estados[clave]=estado; guardar(); return;
         }
         guardar();
     }
@@ -104,30 +105,32 @@
     const permiso=()=>typeof Notification!=="undefined" && navigator.serviceWorker && window.isSecureContext ? Notification.permission : "no disponible";
     function pintarEntrega() {
         const p=permiso(); $("pw-notif-toast").checked=datos.entrega.toast; $("pw-notif-native").checked=datos.entrega.native;
-        $("pw-notif-duracion").value=String(datos.entrega.duracion);
+        $("pw-notif-duracion").value=String(datos.entrega.duracion); window.actualizarComboboxesHub?.();
         opciones.querySelectorAll("input").forEach(i=>i.checked=datos.entrega.categorias.includes(i.value));
         $("pw-notif-permiso").textContent="Permiso del sistema: "+({granted:"concedido",denied:"bloqueado (cámbialo en el navegador)",default:"sin solicitar"}[p]||p);
-        $("pw-notif-permitir").disabled=p!=="default"; $("pw-notif-prueba").disabled=p!=="granted";
+        $("pw-notif-permitir").disabled=p!=="default"; $("pw-notif-prueba").disabled=p==="denied"||p==="no disponible";
         $("pw-notif-native").disabled=p!=="granted";
     }
     function toast(a) {
         const tarjeta=crear("article",null,"pw-notif-toast");
         const cerrar=crear("button","×","pw-notif-cerrar"); cerrar.type="button"; cerrar.setAttribute("aria-label","Cerrar aviso");
         const ver=crear("button","Ver historial"); ver.type="button";
-        let timer, restante=datos.entrega.duracion*1000, inicio;
-        const quitar=()=>{clearTimeout(timer); if(tarjeta.contains(document.activeElement)) $("abrir-personalizacion").focus(); tarjeta.remove();};
-        const pausa=()=>{if(timer){clearTimeout(timer);timer=null;restante=Math.max(0,restante-(performance.now()-inicio));}};
-        const seguir=()=>{if(!datos.entrega.duracion||timer||tarjeta.matches(":hover")||tarjeta.contains(document.activeElement))return; inicio=performance.now();timer=setTimeout(quitar,restante);};
+        const total=datos.entrega.duracion*1000; let timer, restante=total, inicio;
+        const pista=crear("div",null,"pw-notif-tiempo"), relleno=crear("div",null,"pw-notif-tiempo-relleno"); pista.setAttribute("aria-hidden","true"); pista.append(relleno); let animacion;
+        const quitar=()=>{clearTimeout(timer); if(tarjeta.contains(document.activeElement)) ($("panel-personalizacion").classList.contains("abierto") ? $("pw-notif-prueba-toast") : $("abrir-personalizacion")).focus(); tarjeta.remove();};
+        const pausa=()=>{if(timer){clearTimeout(timer);animacion?.pause();timer=null;restante=Math.max(0,restante-(performance.now()-inicio));}};
+        const seguir=()=>{if(!total||timer||tarjeta.matches(":hover")||tarjeta.contains(document.activeElement))return; inicio=performance.now(); if(!animacion && relleno.animate) animacion=relleno.animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:total,fill:"forwards",easing:"linear"}); else animacion?.play(); timer=setTimeout(quitar,restante);};
         cerrar.onclick=quitar; ver.onclick=()=>{quitar(); if(typeof abrirPanelPersonalizacion==="function") abrirPanelPersonalizacion("notificaciones",$("abrir-personalizacion"));};
-        tarjeta.append(cerrar,crear("small",categorias[a.categoria]),crear("strong",a.titulo),crear("p",a.detalle),ver);
+        tarjeta.append(cerrar,crear("small",categorias[a.categoria]),crear("strong",a.titulo),crear("p",a.detalle)); if(!a.efimero) tarjeta.append(ver);
+        if(total) tarjeta.append(pista);
         const prev=zona.querySelectorAll("article"); if(prev.length>=3){const libre=[...prev].find(t=>!t.contains(document.activeElement)&&!t.matches(":hover"));if(!libre)return;libre.querySelector(".pw-notif-cerrar").click();}
         zona.append(tarjeta); anuncio.textContent=a.titulo+". "+a.detalle;
         tarjeta.addEventListener("mouseenter",pausa);tarjeta.addEventListener("mouseleave",seguir);tarjeta.addEventListener("focusin",pausa);tarjeta.addEventListener("focusout",()=>setTimeout(seguir,0)); seguir();
     }
     async function nativa(a) {
         if(permiso()!=="granted") throw Error("Permiso no concedido");
-        const reg=await navigator.serviceWorker.getRegistration(); if(!reg?.active) throw Error("Service Worker no activo");
-        await reg.showNotification(a.titulo,{body:a.detalle,icon:new URL("assets/branding/favicon-192.png",document.baseURI).href,tag:"pw-hub-"+a.id,data:{pwHub:true}});
+        const reg=await navigator.serviceWorker.getRegistration(new URL("../",document.baseURI).href); if(!reg?.active) throw Error("Service Worker no activo");
+        await reg.showNotification(a.titulo,{body:a.detalle,icon:new URL("assets/branding/favicon-192.png",document.baseURI).href,tag:"pw-hub-"+a.id,renotify:false,data:{pwHub:true}});
     }
     function entregar(a) {
         if(!datos.entrega.categorias.includes(a.categoria))return;
@@ -136,8 +139,8 @@
     }
     for(const [id,k] of [["pw-notif-toast","toast"],["pw-notif-native","native"],["pw-notif-duracion","duracion"]]) $(id).addEventListener("change",e=>{refrescar();datos.entrega[k]=k==="duracion"?Number(e.target.value):e.target.checked;guardar();});
     $("pw-notif-permitir").onclick=async()=>{try{await Notification.requestPermission();}catch{} pintarEntrega();};
-    const prueba=()=>({id:"prueba",categoria:"diagnostico",titulo:"PW Hub · Aviso de prueba",detalle:"La entrega de notificaciones está disponible."});
-    $("pw-notif-prueba").onclick=async()=>{try{await nativa(prueba());$("pw-notif-permiso").textContent="Aviso de prueba enviado al sistema.";}catch(e){$("pw-notif-permiso").textContent="No se pudo enviar: "+e.message;}};
+    const prueba=()=>({id:"prueba-"+Date.now(),categoria:"diagnostico",titulo:"PW Hub · Aviso de prueba",detalle:"La entrega de notificaciones está disponible."});
+    $("pw-notif-prueba").onclick=async()=>{try{if(permiso()==="default") await Notification.requestPermission(); pintarEntrega(); await nativa(prueba());$("pw-notif-resultado").textContent="Aviso entregado al sistema. Si no aparece, revisa los avisos del navegador y No molestar.";}catch(e){$("pw-notif-resultado").textContent="No se pudo enviar: "+e.message;}};
     $("pw-notif-prueba-toast").onclick=()=>toast(prueba());
     window.addEventListener("focus",pintarEntrega);
     function abrirDesdeAviso(){if(typeof abrirPanelPersonalizacion==="function") abrirPanelPersonalizacion("notificaciones",$("abrir-personalizacion"));}
@@ -150,6 +153,8 @@
     $("pw-notif-limpiar").addEventListener("click",()=>{if(!confirm("¿Eliminar el historial de avisos técnicos? No se borrarán preferencias, perfiles ni archivos.")) return;refrescar();datos.avisos=[];guardar();$("pw-notif-sin-leer").focus();});
     $("pw-notif-acceso").addEventListener("click",()=>window.PWHubCentroConfiguracion?.seleccionar("notificaciones",true));
     window.addEventListener("storage",e=>{if(e.key===CLAVE || e.key===null){datos=leer();pintar();}});
-    window.PWHubNotificaciones = {registrar,transicion};
+    window.PWHubNotificaciones = {registrar,transicion,accion};
+    window.addEventListener("offline",()=>registrar({clave:"red:offline:"+Date.now(),categoria:"sincronizacion",titulo:"Conexión perdida",detalle:"Puedes seguir usando los recursos disponibles sin conexión."}));
+    window.addEventListener("online",()=>accion("Conexión recuperada","El Hub vuelve a tener acceso a la red."));
     pintar();
 })();

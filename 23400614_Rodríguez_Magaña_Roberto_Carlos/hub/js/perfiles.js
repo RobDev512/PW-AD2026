@@ -89,13 +89,13 @@
             else if(modo?.accion==="duplicar") {const original=vigente(datos,modo.perfil);p=agregar(datos,n,original.configuracion);}
             else {p=agregar(datos,n,api.capturar());}
             const texto=modo?.accion==="renombrar"?"renombrado":modo?.accion==="duplicar"?"duplicado":"guardado";
-            limpiarEditor();render();foco(p.id);mensaje(`Perfil «${p.nombre}» ${texto}.`);
+            limpiarEditor();render();foco(p.id);mensaje(`Perfil «${p.nombre}» ${texto}.`);window.PWHubNotificaciones?.accion("Perfiles",`Perfil «${p.nombre}» ${texto}.`);
         });});
         listaEl.addEventListener("click",e=>{const b=e.target.closest("button[data-accion]");if(!b||!listaEl.contains(b))return;operar(()=>{
             const p=leer().find(p=>p.id===b.dataset.id);exigir(p,"El perfil ya no está disponible.");
             const a=b.dataset.accion;
             limpiarEditor();
-            if(a==="aplicar") {api.aplicar(p.configuracion);mensaje(`Perfil «${p.nombre}» aplicado y guardado.`);return;}
+            if(a==="aplicar") {api.aplicar(p.configuracion);mensaje(`Perfil «${p.nombre}» aplicado y guardado.`);window.PWHubNotificaciones?.accion("Perfiles",`Perfil «${p.nombre}» aplicado y guardado.`);return;}
             if(a==="exportar") {exportar(p);return;}
             if(a==="duplicar"||a==="renombrar") {
                 modo={accion:a,perfil:p};etiqueta.textContent=a==="duplicar"?"Nombre de la copia":"Nuevo nombre del perfil";
@@ -110,11 +110,11 @@
         confirmar.addEventListener("click",()=>{if(!pendiente)return;operar(()=>{
             const {accion,perfil,configuracion}=pendiente, datos=leer(), p=vigente(datos,perfil);
             if(accion==="eliminar") guardar(datos.filter(x=>x.id!==p.id));else{p.configuracion=api.validar(configuracion);guardar(datos);}
-            limpiarEditor();render();foco(accion==="eliminar"?null:p.id);mensaje(`Perfil «${p.nombre}» ${accion==="eliminar"?"eliminado":"actualizado"}.`);
+            limpiarEditor();render();foco(accion==="eliminar"?null:p.id);mensaje(`Perfil «${p.nombre}» ${accion==="eliminar"?"eliminado":"actualizado"}.`);window.PWHubNotificaciones?.accion("Perfiles",`Perfil «${p.nombre}» ${accion==="eliminar"?"eliminado":"actualizado"}.`);
         });});
         function anular() {const p=modo||pendiente;limpiarEditor();if(p)foco(p.perfil.id,p.accion);else nombre.focus();mensaje("Operación cancelada. No se modificaron los perfiles.");}
         cancelar.addEventListener("click",anular);no.addEventListener("click",anular);
-        base.addEventListener("click",()=>operar(()=>{api.aplicar(api.predeterminada());mensaje("Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");}));
+        base.addEventListener("click",()=>operar(()=>{api.aplicar(api.predeterminada());mensaje("Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");window.PWHubNotificaciones?.accion("Perfiles","Preferencias predeterminadas restauradas. Tus perfiles siguen guardados.");}));
         importar.addEventListener("click",()=>operar(()=>{
             const n=nombreValido(nombre.value), datos=leer();exigir(datos.length<MAX,"Has alcanzado el máximo de 12 perfiles.");comprobarNombre(datos,n);++turno;seleccion={nombre:n,turno};archivo.value="";archivo.click();
         }));

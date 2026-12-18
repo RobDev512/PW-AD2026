@@ -133,6 +133,7 @@ function alternarFavorito(id) {
         favoritosTrabajos.add(id);
     }
     guardarFavoritos();
+    window.PWHubNotificaciones?.accion(favoritosTrabajos.has(id)?"Favorito añadido":"Favorito retirado","Lista de favoritos actualizada en esta sesión.");
     renderizarTrabajos();
     // Al quitar un favorito de la vista filtrada, el botón ya no existe.
     const nuevo = [...document.querySelectorAll("[data-trabajo-favorito]")].find(b => b.dataset.trabajoFavorito === id);

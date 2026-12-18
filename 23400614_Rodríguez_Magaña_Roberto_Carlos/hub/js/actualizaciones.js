@@ -1,7 +1,7 @@
 /* PW Hub · actualizaciones controladas. No modifica preferencias ni datos académicos. */
 (() => {
     "use strict";
-    const VERSION_PAGINA = "2.2.0";
+    const VERSION_PAGINA = "2.3.0";
     const sw = navigator.serviceWorker;
     const $ = id => document.getElementById(`pw-upd-${id}`);
     const ui = { buscar: $("buscar"), estado: $("estado"), aviso: $("aviso"), titulo: $("titulo"), detalle: $("detalle"), aplicar: $("aplicar"), posponer: $("posponer") };
@@ -130,6 +130,7 @@
         const info = await mensaje(actual, "VERSION_HUB");
         if (actual !== controlador || recargando) return;
         versionControlador = info?.version || null;
+        if(versionControlador===VERSION_PAGINA){try{const anterior=sessionStorage.getItem("pw-hub-actualizacion-pendiente");if(anterior && anterior!==VERSION_PAGINA && window.PWHubNotificaciones){sessionStorage.removeItem("pw-hub-actualizacion-pendiente");window.PWHubNotificaciones.registrar({clave:"instalada:"+VERSION_PAGINA,categoria:"actualizaciones",titulo:"Actualización instalada",detalle:"PW Hub v"+VERSION_PAGINA+" está activo.",unica:true});}}catch{}}
         if (versionControlador && versionControlador !== VERSION_PAGINA && !solicitado) {
             recargaPendiente = true;
             estado("Recarga pendiente");
@@ -166,6 +167,7 @@
     function recargar() {
         if (recargando) return;
         recargando = true;
+        try {sessionStorage.setItem("pw-hub-actualizacion-pendiente",VERSION_PAGINA);} catch {}
         window.location.reload();
     }
     ui.buscar.addEventListener("click", () => buscar(true));
