@@ -499,6 +499,7 @@ async function sincronizarTrabajosGitHub(
             archivosCache
         );
 
+        window.PWHubNotificaciones?.transicion("sync", "ok", {clave:"sync:recuperada",categoria:"sincronizacion",titulo:"Sincronización recuperada",detalle:"El catálogo volvió a sincronizarse con GitHub."});
         actualizarEstadoSincronizacionHub(
             "sincronizado",
             {
@@ -517,6 +518,7 @@ async function sincronizarTrabajosGitHub(
             }
         );
     } catch (error) {
+        if (navigator.onLine !== false) window.PWHubNotificaciones?.transicion("sync", "fallo", {clave:"sync:fallo",categoria:"sincronizacion",titulo:"No se pudo sincronizar",detalle:snapshot ? "Se conserva la última copia del catálogo de GitHub." : "Se conserva el catálogo editorial local."}, true);
         console.warn(
             "PW Hub: no fue posible sincronizar " +
             "el catálogo con GitHub.",
@@ -1855,46 +1857,7 @@ async function registrarModoOfflineHub() {
 }
 
 
-function prepararCacheOfflineHub(
-    rutas
-) {
-    if (
-        !Array.isArray(rutas) ||
-        rutas.length === 0 ||
-        !(
-            "serviceWorker" in
-            navigator
-        )
-    ) {
-        return;
-    }
-
-    navigator
-        .serviceWorker
-        .ready
-        .then(
-            (registro) => {
-                const worker =
-                    registro.active ||
-                    registro.waiting ||
-                    registro.installing;
-
-                if (!worker) {
-                    return;
-                }
-
-                worker.postMessage({
-                    tipo:
-                        "CACHEAR_PORTAFOLIO",
-
-                    rutas:
-                        rutas.filter(ruta => !/^U5\/CinePass\//i.test(normalizarRutaTrabajoHub(ruta)))
-                });
-            }
-        )
-        .catch(
-            () => {
-                // No bloqueamos el Hub si no hay Service Worker.
-            }
-        );
+function prepararCacheOfflineHub() {
+    // Desde Alpha.2 las descargas masivas son voluntarias. El catálogo sigue
+    // sincronizándose y el Service Worker conserva los recursos visitados.
 }

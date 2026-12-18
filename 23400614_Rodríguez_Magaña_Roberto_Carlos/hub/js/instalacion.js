@@ -28,7 +28,7 @@
     if (typeof modo.addEventListener === "function") modo.addEventListener("change", mostrar);
     else if (typeof modo.addListener === "function") modo.addListener(mostrar);
     let revision = 0;
-    const VERSION_INSTALACION = "2.1.0";
+    const VERSION_INSTALACION = "2.2.0";
     async function comprobarCopia() {
         const id = ++revision;
         const conexion = document.getElementById("pw-pwa-conexion");
@@ -52,6 +52,10 @@
         if (controlador !== navigator.serviceWorker?.controller || !info || info.version !== VERSION_INSTALACION || !Number.isInteger(info.total) || !Number.isInteger(info.presentes) || info.total <= 0 || info.presentes < 0 || info.presentes > info.total) {
             copia.textContent = "Copia local no comprobada para esta versión. Consulta Diagnóstico."; return;
         }
+        const completa = info.presentes === info.total;
+        window.PWHubNotificaciones?.transicion("shell", completa ? "ok" : "incompleta", completa
+            ? {clave:"shell:recuperada",categoria:"almacenamiento",titulo:"Copia de interfaz completa",detalle:`${info.presentes}/${info.total} entradas comprobadas.`}
+            : {clave:"shell:incompleta",categoria:"almacenamiento",titulo:"Copia de interfaz incompleta",detalle:`${info.presentes}/${info.total} entradas comprobadas. Consulta Diagnóstico.`}, !completa);
         copia.textContent = info.presentes === info.total ? `Interfaz guardada · ${info.presentes}/${info.total} entradas de esta versión.` : `Copia incompleta · ${info.presentes}/${info.total} entradas. Consulta Diagnóstico.`;
     }
     function iniciar() {

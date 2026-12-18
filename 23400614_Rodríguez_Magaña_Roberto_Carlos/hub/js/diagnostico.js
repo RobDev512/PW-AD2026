@@ -141,7 +141,14 @@
             await Promise.all(Array.from({length:Math.min(4,rutas.length)},lote));
             resultados = ordenados.filter(Boolean); pintar();
             texto("diag-estado",control.signal.aborted ? `Cancelado · ${terminadas} de ${rutas.length} rutas comprobadas.` : `Comprobación terminada · ${terminadas} rutas · ${fecha(new Date().toISOString())}.`);
-        } catch { texto("diag-estado",control.signal.aborted ? "Comprobación cancelada." : "No se pudo leer el catálogo. No se han confirmado las rutas."); }
+            if (!control.signal.aborted) {
+                const ok = resultados.filter(r=>r.estado==="ok").length, error = resultados.filter(r=>r.estado==="error").length, incierto = resultados.filter(r=>r.estado==="incierto").length;
+                window.PWHubNotificaciones?.registrar({clave:`diagnostico:${ok}:${error}:${incierto}`,categoria:"diagnostico",titulo:"Diagnóstico terminado",detalle:`${ok} rutas correctas · ${error} con error HTTP · ${incierto} sin confirmación. Consulta Diagnóstico para los detalles.`});
+            }
+        } catch {
+            texto("diag-estado",control.signal.aborted ? "Comprobación cancelada." : "No se pudo leer el catálogo. No se han confirmado las rutas.");
+            if (!control.signal.aborted) window.PWHubNotificaciones?.registrar({clave:"diagnostico:catalogo",categoria:"diagnostico",titulo:"Diagnóstico no disponible",detalle:"No se pudo leer el catálogo. No se han confirmado las rutas."});
+        }
         finally { if (control.signal.aborted && !resultados.length) texto("diag-estado","Comprobación cancelada."); ejecucion=null; $("diag-ejecutar").disabled=false; $("diag-cancelar").disabled=true; }
     }
     $("diag-ejecutar").addEventListener("click",ejecutar);

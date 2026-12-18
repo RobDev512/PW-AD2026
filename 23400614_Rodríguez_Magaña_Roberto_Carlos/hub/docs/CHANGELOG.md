@@ -1,5 +1,27 @@
 # Changelog de PW Hub
 
+## v2.2.0 - Notificaciones y almacenamiento
+
+**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicación y despliegue pendientes de confirmación. Objetivo al publicar: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
+
+## v2.2.0-beta.2 - Entrega de avisos (candidato local)
+
+- Beta.2 local (v138): avisos emergentes inferiores, entrega nativa opcional en segundo plano, permisos explícitos, filtros de entrega, duración y pruebas sin historial. Sin Web Push. Beta.1 aceptada de forma general por el autor; entrega emergente y nativa confirmada por el autor; comprobaciones específicas offline no documentadas individualmente.
+
+## v2.2.0-beta.1 - Integración y claridad (candidato local, 2026-12-17)
+
+- Beta.1 local (v137): ayuda contextual, barras de disponibilidad por unidad, distinción de catálogo no disponible, avisos de operación identificados por unidad y registro de errores. Se refuerza la comprobación de respuestas completas en preparación y reparación. Alpha.2 recibió aceptación inicial del autor; las pruebas específicas offline y de liberación siguen pendientes.
+
+## v2.2.0-alpha.2 - Almacenamiento selectivo (candidato local, 2026-12-17)
+
+- Alpha.2 local (v136): inventario de cachés activas con tamaños parciales por cabecera, preparación voluntaria por unidad, liberación de copias runtime no protegidas y reparación de entradas faltantes del shell si coincide la versión de red. Se suspende la precarga masiva automática; las visitas normales siguen guardando recursos. No se descargan videos mediante el administrador. Alpha.1 aprobada por el autor; Alpha.2 pendiente de validación local.
+
+## v2.2.0-alpha.1 - Centro de notificaciones (candidato local, 2026-12-17)
+
+- Centro de configuración → Notificaciones. Registra avisos técnicos reales de actualizaciones disponibles o fallidas, fallo/recuperación de sincronización, diagnóstico solicitado y copia local incompleta/recuperada. Historial local de hasta 60 avisos, leído/no leído, filtros, contador, pausa y limpieza con confirmación. Repeticiones limitadas por clave; una actualización se identifica por su caché. No solicita permisos del sistema ni modifica el mecanismo de actualización, perfiles o evidencias. Base estable v2.1.0 (`9354669`, v134); progreso publicado 14/20 (70 %). Alpha.1 aprobada localmente por el autor.
+- Los avisos se guardan bajo `pw-hub-notificaciones-v1`, separados de preferencias; se conserva un índice acotado de deduplicación incluso al limpiar el historial. El registro no sustituye el aviso de actualización ni el diagnóstico original. Si localStorage no está disponible, se conserva el historial solo en memoria.
+- Caché v135; nuevos recursos del shell `notificaciones.css` y `notificaciones.js`. No se publicará la candidata sin autorización.
+
 ## v2.1.0 - Exploración inteligente y perfiles (publicada, 2026-12-17)
 
 - Exploración por tecnologías, formatos y actividad; agrupación de recursos, metadatos complementarios, búsqueda por recursos, favoritos primero y filtros compartibles.

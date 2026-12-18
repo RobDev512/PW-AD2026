@@ -1,0 +1,33 @@
+/* Notificaciones técnicas: integrado en el Centro de configuración. */
+.pw-notif-contador { display:inline-grid; place-items:center; min-width:23px; height:23px; padding-inline:5px; border:1px solid var(--azul-claro); border-radius:999px; font-size:.72rem; color:var(--texto); background:var(--panel); font-variant-numeric:tabular-nums; }
+.pw-notif-contador[hidden] { display:none; }
+#pw-notif-tab-contador { margin-inline-start:auto; }
+#pw-notif-flotante-contador { position:absolute; bottom:-4px; left:-4px; pointer-events:none; z-index:1; }
+.pw-notif-controles { display:grid; gap:12px; margin-block:12px; padding:14px; background:var(--panel-suave); border:1px solid var(--borde); border-radius:12px; }
+.pw-notif-filtros,.pw-notif-acciones { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.pw-notif-controles label { display:flex; align-items:center; gap:8px; min-width:0; font-size:.83rem; }
+.pw-notif-controles input { accent-color:var(--azul-claro); width:18px; height:18px; flex:none; }
+.pw-notif-controles select,.pw-notif-acciones button,.pw-notif-item button,#pw-notif-acceso { min-height:44px; border:1px solid var(--borde); border-radius:9px; padding:8px 12px; color:var(--texto); background:var(--panel); font:inherit; font-size:.8rem; }
+.pw-notif-acciones button,.pw-notif-item button,#pw-notif-acceso { cursor:pointer; }
+.pw-notif-acciones button:disabled { opacity:.55; cursor:default; }
+.pw-notif-acciones button:not(:disabled):hover,.pw-notif-item button:hover,#pw-notif-acceso:hover { border-color:var(--azul-claro); }
+.pw-notif-lista { display:grid; gap:10px; padding:0; list-style:none; margin-block:14px; }
+.pw-notif-item { padding:14px; border:1px solid var(--borde); border-radius:12px; background:var(--panel-suave); }
+.pw-notif-item[data-leido="false"] { border-inline-start:3px solid var(--azul-claro); }
+.pw-notif-item h4 { margin:5px 0; font-size:.95rem; }
+.pw-notif-meta,.pw-notif-vacio,#pw-notif-persistencia { font-size:.78rem; color:var(--texto-secundario); }
+.pw-notif-detalle { margin:6px 0 10px; font-size:.85rem; }
+#pw-notif-resumen { color:var(--texto); font-weight:600; font-size:.85rem; }
+#pw-config-notificaciones :is(button,input,select):focus-visible,#pw-notif-acceso:focus-visible { outline:2px solid var(--azul-claro); outline-offset:2px; }
+@media(max-width:680px) { .pw-notif-controles { padding:10px; } .pw-notif-acciones button { flex:1 1 auto; } .pw-notif-filtros label { flex-wrap:wrap; } }
+@media(forced-colors:active) { .pw-notif-item[data-leido="false"],.pw-notif-contador { border-color:Highlight; } }
+
+#pw-notif-categorias { display:flex; flex-wrap:wrap; gap:12px; border:1px solid var(--borde); border-radius:9px; padding:10px; }
+.pw-notif-toasts { position:fixed; z-index:3100; right:max(16px,env(safe-area-inset-right)); bottom:calc(84px + env(safe-area-inset-bottom)); width:min(360px,calc(100vw - 32px)); display:grid; gap:8px; pointer-events:none; }
+.pw-notif-toast { pointer-events:auto; position:relative; padding:14px 44px 14px 16px; border:1px solid var(--borde); border-inline-start:3px solid var(--azul-claro); border-radius:16px; background:var(--panel); color:var(--texto); box-shadow:0 8px 28px #0004; backdrop-filter:blur(18px); animation:pw-notif-entrada .2s ease-out; overflow-wrap:anywhere; }
+.pw-notif-toast strong,.pw-notif-toast small { display:block; } .pw-notif-toast p { margin:6px 0; font-size:.85rem; } .pw-notif-toast small { color:var(--texto-secundario); }
+.pw-notif-toast button { min-height:44px; color:var(--texto); background:var(--panel-suave); border:1px solid var(--borde); border-radius:8px; cursor:pointer; padding:6px 10px; } .pw-notif-toast button:focus-visible { outline:2px solid var(--azul-claro); }
+.pw-notif-cerrar { position:absolute; top:5px; right:5px; min-width:44px; } .pw-notif-anuncio { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@keyframes pw-notif-entrada { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { .pw-notif-toast { animation:none; } }
+@media(max-height:600px) { .pw-notif-toasts { max-height:calc(100dvh - 100px); overflow:auto; } }

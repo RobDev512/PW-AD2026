@@ -1902,3 +1902,50 @@ El 17 de diciembre de 2026, el autor confirmó el funcionamiento de la instalaci
 La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). En la revisión posterior del Roadmap, el autor ratificó que todas las pruebas funcionaban, incluyendo la actualización desde la ventana instalada y la reconexión; se registra su confirmación manual, sin evidencia individual adjunta. Se distribuye la ratificación con caché v133 sin cambios funcionales.
 
 La consolidación de las validaciones (caché v133) se publicó en `73db8b4` (GitHub Actions [50017616435](https://github.com/RobDev512/PW-AD2026/actions/runs/50017616435), exitoso). La caché v134 corrige únicamente la etiqueta de versión actual del Roadmap: v2.0.0 queda como Publicada y v2.1.0 como Publicada · actual. Se mantienen todas las tareas validadas y el progreso 14/20 (70 %).
+
+---
+
+### Inicio de v2.2.0: centro de notificaciones
+
+**Tipo:** Mejora
+**Estado:** En desarrollo
+**Unidad:** General
+**Fecha:** 2026-12-17
+**Precisión:** Día de preparación local
+**Fuente:** Código de Alpha.1 y conversación de desarrollo
+
+**v2.2.0 Alpha.1 — candidato local (17 de diciembre de 2026):** Centro de configuración → Notificaciones. Registra avisos técnicos reales de actualizaciones disponibles o fallidas, fallo/recuperación de sincronización, diagnóstico solicitado y copia local incompleta/recuperada. Historial local de hasta 60 avisos, leído/no leído, filtros, contador, pausa y limpieza con confirmación. Repeticiones limitadas por clave; una actualización se identifica por su caché. No solicita permisos del sistema ni modifica el mecanismo de actualización, perfiles o evidencias. Base estable v2.1.0 (`9354669`, v134); progreso publicado 14/20 (70 %). Alpha.1 aprobada localmente por el autor.
+
+
+---
+
+### Alpha.2: almacenamiento selectivo
+
+**Tipo:** Mejora
+**Estado:** En desarrollo
+**Unidad:** General
+**Fecha:** 2026-12-17
+**Fuente:** Código y conversación de desarrollo
+
+Alpha.2 local (v136): inventario de cachés activas con tamaños parciales por cabecera, preparación voluntaria por unidad, liberación de copias runtime no protegidas y reparación de entradas faltantes del shell si coincide la versión de red. Se suspende la precarga masiva automática; las visitas normales siguen guardando recursos. No se descargan videos mediante el administrador. Alpha.1 aprobada por el autor; Alpha.2 pendiente de validación local.
+
+---
+
+### Beta.1: integración y claridad
+
+**Tipo:** Mejora
+**Estado:** En desarrollo
+**Unidad:** General
+**Fecha:** 2026-12-17
+**Fuente:** Código y conversación de desarrollo
+
+Beta.1 local (v137): ayuda contextual, barras de disponibilidad por unidad, distinción de catálogo no disponible, avisos de operación identificados por unidad y registro de errores. Se refuerza la comprobación de respuestas completas en preparación y reparación. Alpha.2 recibió aceptación inicial del autor; las pruebas específicas offline y de liberación siguen pendientes.
+
+
+Beta.2 local (v138): avisos emergentes inferiores, entrega nativa opcional en segundo plano, permisos explícitos, filtros de entrega, duración y pruebas sin historial. Sin Web Push. Beta.1 aceptada de forma general por el autor; entrega emergente y nativa confirmada por el autor; comprobaciones específicas offline no documentadas individualmente.
+
+---
+
+### Cierre estable de v2.2.0
+
+**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicación y despliegue pendientes de confirmación. Objetivo al publicar: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.

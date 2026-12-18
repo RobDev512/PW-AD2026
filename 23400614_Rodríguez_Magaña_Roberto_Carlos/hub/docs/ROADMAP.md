@@ -2,7 +2,9 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.1.0 - Exploración inteligente y perfiles · caché v134**
+**Versión de este paquete: 2.2.0 - Notificaciones y almacenamiento · caché v139**
+
+**v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicación y despliegue pendientes de confirmación. Objetivo al publicar: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
 
 Base publicada actual: v2.1.0 (`01d4393` (GitHub Actions [50013123579](https://github.com/RobDev512/PW-AD2026/actions/runs/50013123579), exitoso)), caché v130 en su lanzamiento. Primera generación completada. Las alphas 1–2 y las betas 1–6 fueron aprobadas o aceptadas por el autor durante el desarrollo; el paquete definitivo fue aprobado localmente el 17 de diciembre de 2026. El cierre documental (caché v131) se publicó en `40610a4` con GitHub Actions [50014124718](https://github.com/RobDev512/PW-AD2026/actions/runs/50014124718), exitoso. La validación v132 se publicó en `f219cb2` (GitHub Actions [50016378564](https://github.com/RobDev512/PW-AD2026/actions/runs/50016378564), exitoso). La ratificación de las pruebas restantes se distribuyó con caché v133 sin cambios funcionales. La consolidación de las validaciones (caché v133) se publicó en `73db8b4` (GitHub Actions [50017616435](https://github.com/RobDev512/PW-AD2026/actions/runs/50017616435), exitoso). La caché v134 corrige únicamente la etiqueta de versión actual del Roadmap: v2.0.0 queda como Publicada y v2.1.0 como Publicada · actual. Se mantienen todas las tareas validadas y el progreso 14/20 (70 %).
 
@@ -546,7 +548,7 @@ Cambiar de apariencia sin reconstruir manualmente las preferencias ni requerir c
 
 # v2.2.0 - Notificaciones y almacenamiento
 
-**Estado:** Visión futura · propuesta
+**Estado:** Estable · pendiente de publicación
 
 ## Objetivo
 
@@ -556,14 +558,21 @@ Complementar la PWA de v2.0.0 con control selectivo de recursos offline.
 
 ## Planeado
 
-- [ ] centralizar avisos de actualización, sincronización, diagnóstico y almacenamiento;
-- [ ] guardar un historial local acotado con estado leído/no leído;
-- [ ] permitir controlar y limpiar los avisos;
-- [ ] evitar avisos académicos artificiales y duplicados;
-- [ ] inventariar cachés propias y estimar tamaños por categoría;
-- [ ] permitir preparar unidades para consulta offline y comprobar su disponibilidad;
-- [ ] liberar recursos no esenciales de forma selectiva;
-- [ ] proteger el shell y las preferencias; reparar recursos faltantes cuando haya red;
+- [x] Alpha.1: centralizar avisos de actualización, sincronización, diagnóstico y estado de la copia local;
+- [x] Alpha.1: guardar un historial local acotado (60 avisos) con estado leído/no leído;
+- [x] Alpha.1: permitir filtrar, pausar, marcar y limpiar los avisos;
+- [x] Alpha.1: no generar avisos académicos artificiales y limitar duplicados;
+- [x] validar Alpha.1 localmente con el autor;
+- [x] inventariar cachés propias y estimar tamaños por categoría;
+- [x] permitir preparar unidades para consulta offline y comprobar su disponibilidad;
+- [x] liberar recursos no esenciales de forma selectiva;
+- [x] proteger el shell y las preferencias; reparar recursos faltantes cuando haya red;
+- [x] aceptación funcional inicial de Alpha.2 comunicada por el autor;
+- [x] Beta.1: aclarar controles, disponibilidad y resultados de almacenamiento;
+- [x] aceptación general de Beta.1 por el autor;
+- [x] Beta.2: avisos emergentes y entrega nativa opcional con permisos y preferencias;
+- [x] validar Beta.2 y ambas modalidades de avisos (confirmación del autor);
+- [ ] comprobar específicamente preparación, liberación y reapertura offline (sin confirmación individual);
 
 ## Resultado esperado
 

@@ -1,7 +1,7 @@
 /* PW Hub · actualizaciones controladas. No modifica preferencias ni datos académicos. */
 (() => {
     "use strict";
-    const VERSION_PAGINA = "2.1.0";
+    const VERSION_PAGINA = "2.2.0";
     const sw = navigator.serviceWorker;
     const $ = id => document.getElementById(`pw-upd-${id}`);
     const ui = { buscar: $("buscar"), estado: $("estado"), aviso: $("aviso"), titulo: $("titulo"), detalle: $("detalle"), aplicar: $("aplicar"), posponer: $("posponer") };
@@ -80,6 +80,10 @@
         if (turno !== consultaAnuncio || pendiente !== worker || solicitado || recargaPendiente || (pospuesto === worker && !forzar)) return;
         infoPendiente = info;
         if (registro?.waiting !== worker) { revisar(); return; }
+        if (info?.version && info?.cache) window.PWHubNotificaciones?.registrar({
+            clave:`actualizacion:${info.cache}`, categoria:"actualizaciones", unica:true,
+            titulo:"Actualización disponible", detalle:`PW Hub v${info.version} está listo (${info.cache.replace("pw-hub-offline-", "")}). Puedes activarlo desde General.`
+        });
         actualizarVersiones(info);
         mostrar("Actualización disponible", `${info?.version ? `PW Hub v${info.version} está listo.` : "Una versión nueva está lista."} Puedes continuar y actualizar cuando termines.`);
     }
@@ -102,6 +106,7 @@
         worker.addEventListener("statechange", () => {
             if (worker.state === "redundant" && !registro.waiting && !solicitado && !recargaPendiente) {
                 falloInstalacion = true;
+                window.PWHubNotificaciones?.registrar({clave:"actualizacion:fallo",categoria:"actualizaciones",titulo:"Preparación de actualización fallida",detalle:"El navegador no pudo preparar una copia nueva. Puedes reintentar desde General."});
                 estado("No se pudo preparar la actualización. Puedes reintentar.");
                 if (respuestaManual && !respuestaManual.hidden) feedback(ui.estado.textContent);
                 return;
@@ -145,7 +150,9 @@
         if (manual) { estado("Buscando actualizaciones…"); feedback(ui.estado.textContent); }
         ui.buscar.setAttribute("aria-busy", "true");
         try { await registro.update(); registrarConsulta(); revisar(manual); }
-        catch { estado("No se pudo consultar la actualización. Reintenta más tarde."); }
+        catch { estado("No se pudo consultar la actualización. Reintenta más tarde.");
+            if (manual) window.PWHubNotificaciones?.registrar({clave:"actualizacion:consulta",categoria:"actualizaciones",titulo:"Consulta de actualización fallida",detalle:"No se pudo consultar el Service Worker. Reintenta cuando haya conexión."});
+        }
         finally {
             comprobando = false; ui.buscar.disabled = false;
             ui.buscar.removeAttribute("aria-busy");
