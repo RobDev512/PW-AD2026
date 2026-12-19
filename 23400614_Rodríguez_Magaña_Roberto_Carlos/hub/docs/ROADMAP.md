@@ -746,6 +746,8 @@ Portafolio conservado, con 19/19 versiones de desarrollo al publicar y mantenimi
 
 Sin versiones comprometidas ni porcentaje de desarrollo. Las versiones 3.x.y se registrarán cuando se publiquen; no se contempla v4.0.0. Se conservan las revisiones preventivas de enlaces, integridad, compatibilidad y restauración según necesidad.
 
+**Próximo mantenimiento preventivo previsto: junio de 2027.** Revisión de enlaces, integridad de evidencias, compatibilidad y funcionamiento general. No implica una nueva versión comprometida ni modifica el avance técnico del 100 %.
+
 
 ### v3.0.0-beta.1.1 — Ajustes visuales
 
