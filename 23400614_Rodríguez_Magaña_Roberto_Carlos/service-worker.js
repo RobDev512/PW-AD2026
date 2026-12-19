@@ -12,9 +12,9 @@
     Comparte su ciclo offline con la instalación opcional de PW Hub.
 */
 
-const VERSION_HUB = "2.5.0";
+const VERSION_HUB = "3.0.0";
 const VERSION_CACHE =
-    "pw-hub-offline-v160";
+    "pw-hub-offline-v169";
 
 const CACHE_SHELL =
     `${VERSION_CACHE}-shell`;
@@ -30,36 +30,42 @@ const URL_MARKED =
 
 
 const ARCHIVOS_SHELL = [
-    "hub/css/alpha2.css?v=2.5.0",
-    "hub/js/modo-color.js?v=2.5.0",
-    "hub/js/explorador-codigo.js?v=2.5.0",
-    "hub/css/almacenamiento.css?v=2.5.0",
-    "hub/js/almacenamiento.js?v=2.5.0",
+    "hub/js/preservacion.js?v=3.0.0",
+    "hub/css/preservacion.css?v=3.0.0",
+    "hub/css/movimiento-final.css?v=3.0.0",
+    "hub/js/movimiento-final.js?v=3.0.0",
+    "hub/js/documentos-pdf.js?v=3.0.0",
+    "hub/data/indice-pdf.json",
+    "hub/css/alpha2.css?v=3.0.0",
+    "hub/js/modo-color.js?v=3.0.0",
+    "hub/js/explorador-codigo.js?v=3.0.0",
+    "hub/css/almacenamiento.css?v=3.0.0",
+    "hub/js/almacenamiento.js?v=3.0.0",
     "hub/",
     "hub/index.html",
     "hub/vistas/offline.html",
     "hub/manifest.webmanifest",
-    "hub/css/instalacion.css?v=2.5.0",
-    "hub/js/instalacion.js?v=2.5.0",
+    "hub/css/instalacion.css?v=3.0.0",
+    "hub/js/instalacion.js?v=3.0.0",
 
-    "hub/css/accesibilidad.css?v=2.5.0",
-    "hub/css/configuracion-portatil.css?v=2.5.0",
-    "hub/css/acerca.css?v=2.5.0",
-    "hub/js/accesibilidad.js?v=2.5.0",
+    "hub/css/accesibilidad.css?v=3.0.0",
+    "hub/css/configuracion-portatil.css?v=3.0.0",
+    "hub/css/acerca.css?v=3.0.0",
+    "hub/js/accesibilidad.js?v=3.0.0",
     "hub/css/actividad.css",
-    "hub/css/apariencia-avanzada.css?v=19",
-    "hub/css/apariencia-avanzada.css?v=2.5.0",
-    "hub/css/combobox.css?v=2.5.0",
+
+    "hub/css/apariencia-avanzada.css?v=3.0.0",
+    "hub/css/combobox.css?v=3.0.0",
     "hub/css/offline.css",
-    "hub/css/actualizaciones.css?v=2.5.0",
-    "hub/css/parche-franja-visual.css?v=1.2.0",
-    "hub/css/parche-franja-visual.css?v=2.5.0",
+    "hub/css/actualizaciones.css?v=3.0.0",
+
+    "hub/css/parche-franja-visual.css?v=3.0.0",
     "hub/css/busqueda-global.css?v=1.2.0",
     "hub/css/microinteracciones.css?v=1.2.0",
     "hub/css/estadisticas.css",
-    "hub/css/diagnostico.css?v=2.5.0",
-    "hub/js/diagnostico.js?v=2.5.0",
-    "hub/js/actividad-repo.js?v=2.5.0",
+    "hub/css/diagnostico.css?v=3.0.0",
+    "hub/js/diagnostico.js?v=3.0.0",
+    "hub/js/actividad-repo.js?v=3.0.0",
     "hub/css/estilos.css",
     "hub/css/hero-codigo.css?v=18",
     "hub/css/hero-movil-fix.css",
@@ -70,54 +76,50 @@ const ARCHIVOS_SHELL = [
     "hub/css/navegacion.css",
     "hub/css/personalizacion.css",
     "hub/css/refinamiento-final.css",
-    "hub/css/roadmap.css?v=2.5.0",
+    "hub/css/roadmap.css?v=3.0.0",
     "hub/css/trabajos.css",
-    "hub/css/presentacion.css?v=2.5.0",
-    "hub/css/proyectos.css?v=1.3.0",
-    "hub/css/proyectos.css?v=2.5.0",
-    "hub/css/proyectos.css?v=1.2.2",
+    "hub/css/presentacion.css?v=3.0.0",
+
+    "hub/css/proyectos.css?v=3.0.0",
+
 
     "hub/js/actividad.js",
     "hub/js/combobox.js",
     "hub/js/offline.js",
-    "hub/js/actualizaciones.js?v=2.5.0",
-    "hub/js/sincronizacion.js?v=2.5.0",
+    "hub/js/actualizaciones.js?v=3.0.0",
+    "hub/js/sincronizacion.js?v=3.0.0",
     "hub/js/estadisticas.js",
-    "hub/js/analitica.js?v=2.5.0",
-    "hub/js/recursos-avanzados.js?v=2.5.0",
+    "hub/js/analitica.js?v=3.0.0",
+    "hub/js/recursos-avanzados.js?v=3.0.0",
     "hub/js/historial.js",
     "hub/js/hub.js?v=1.1.1",
-    "hub/js/navegacion.js?v=1.1.1",
-    "hub/js/navegacion.js?v=2.5.0",
-    "hub/js/navegacion.js?v=1.3.0",
-    "hub/js/personalizacion.js?v=1.1.1",
-    "hub/js/personalizacion.js?v=2.5.0",
-    "hub/js/centro-configuracion.js?v=2.5.0",
-    "hub/css/centro-configuracion.css?v=2.5.0",
-    "hub/css/notificaciones.css?v=2.5.0",
-    "hub/js/notificaciones.js?v=2.5.0",
-    "hub/css/liquid-glass.css?v=2.5.0",
-    "hub/js/liquid-glass.js?v=2.5.0",
-    "hub/js/configuracion-portatil.js?v=2.5.0",
-    "hub/js/perfiles.js?v=2.5.0",
-    "hub/css/perfiles.css?v=2.5.0",
-    "hub/js/roadmap.js?v=2.5.0",
-    "hub/js/sincronizacion.js?v=1.1.1",
-    "hub/js/sincronizacion.js?v=1.3.0",
+
+    "hub/js/navegacion.js?v=3.0.0",
+
+    "hub/js/personalizacion.js?v=3.0.0",
+    "hub/js/centro-configuracion.js?v=3.0.0",
+    "hub/css/centro-configuracion.css?v=3.0.0",
+    "hub/css/notificaciones.css?v=3.0.0",
+    "hub/js/notificaciones.js?v=3.0.0",
+    "hub/css/liquid-glass.css?v=3.0.0",
+    "hub/js/liquid-glass.js?v=3.0.0",
+    "hub/js/configuracion-portatil.js?v=3.0.0",
+    "hub/js/perfiles.js?v=3.0.0",
+    "hub/css/perfiles.css?v=3.0.0",
+    "hub/js/roadmap.js?v=3.0.0",
+
     "hub/js/novedades.js?v=1.1.0",
-    "hub/js/vistas-internas.js?v=1.1.1",
-    "hub/js/vistas-internas.js?v=2.5.0",
-    "hub/js/vistas-internas.js?v=1.3.0",
-    "hub/js/busqueda-global.js?v=1.2.0",
-    "hub/js/busqueda-global.js?v=2.5.0",
-    "hub/js/trabajos.js",
-    "hub/js/trabajos.js?v=2.5.0",
-    "hub/js/exploracion.js?v=2.5.0",
-    "hub/css/exploracion.css?v=2.5.0",
-    "hub/js/presentacion.js?v=2.5.0",
+
+    "hub/js/vistas-internas.js?v=3.0.0",
+
+    "hub/js/busqueda-global.js?v=3.0.0",
+
+    "hub/js/trabajos.js?v=3.0.0",
+    "hub/js/exploracion.js?v=3.0.0",
+    "hub/css/exploracion.css?v=3.0.0",
+    "hub/js/presentacion.js?v=3.0.0",
     "hub/js/proyectos.js?v=1.2.1-c6",
-    "hub/js/proyectos.js?v=1.3.0",
-    "hub/js/proyectos.js?v=1.2.2",
+
     "hub/js/visor-pptx.js",
     "hub/js/visor-pptx-ooxml.js",
 
@@ -227,6 +229,9 @@ self.addEventListener(
             new URL(
                 peticion.url
             );
+
+        // Verificación explícita: no sustituir bytes de red por copias offline.
+        if (url.origin === self.location.origin && url.href.startsWith(self.registration.scope) && url.searchParams.get("pw-verificar") === "1") return;
 
         // Compatibilidad con enlaces antiguos de U5 y búsqueda global.
         // Solo se redirigen los recursos conocidos de los laboratorios U5.
@@ -404,6 +409,11 @@ function obtenerRutaShellVersionHub(url) {
     if (!url.href.startsWith(scope)) return null;
     const exacta = ARCHIVOS_SHELL.find(r => new URL(r, scope).href === url.href && r.startsWith("hub/"));
     if (exacta) return new URL(exacta, scope);
+    // Alias de versiones anteriores: solo recursos estáticos conocidos y parámetro v.
+    if ([...url.searchParams.keys()].every(k => k === "v")) {
+        const recurso = ARCHIVOS_SHELL.find(r => /^hub\/(?:js|css)\/.*\.(?:js|css)(?:\?|$)/.test(r) && new URL(r, scope).pathname === url.pathname);
+        if (recurso) return new URL(recurso, scope);
+    }
     // Los visores y el índice usan parámetros de navegación que no cambian su HTML.
     const html = ARCHIVOS_SHELL.find(r => r.startsWith("hub/") && (r.endsWith(".html") || r === "hub/") && new URL(r, scope).pathname === url.pathname);
     return html ? new URL(html, scope) : null;
@@ -435,8 +445,10 @@ async function instalarCacheHub() {
             CACHE_SHELL
         );
 
-    const resultados = await Promise.allSettled(
-        ARCHIVOS_SHELL.map(
+    const resultados = [];
+    for (let i = 0; i < ARCHIVOS_SHELL.length; i += 8) {
+        resultados.push(...await Promise.allSettled(
+        ARCHIVOS_SHELL.slice(i, i + 8).map(
             async (ruta) => {
                 const url =
                     new URL(
@@ -463,7 +475,8 @@ async function instalarCacheHub() {
                 await cache.put(url, respuesta);
             }
         )
-    );
+    ));
+    }
     // Una versión incompleta de la interfaz no debe desplazar a la anterior.
     const faltantes = ARCHIVOS_SHELL.filter((ruta, i) => ruta.startsWith("hub/") && resultados[i].status === "rejected");
     if (faltantes.length) {

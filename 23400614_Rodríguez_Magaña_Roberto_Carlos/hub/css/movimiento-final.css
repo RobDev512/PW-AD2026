@@ -1,0 +1,53 @@
+/* Indicadores pasivos: no heredan interacción de controles. */
+:is(#pw-integridad-progreso,#pw-hash-progreso,#diag-progreso){appearance:none!important;-webkit-appearance:none!important;display:block;width:100%;height:.6rem;border:0!important;border-radius:999px;overflow:hidden;background:var(--borde)!important;cursor:default!important;pointer-events:none!important;transform:none!important;scale:1!important;filter:none!important;box-shadow:none!important;animation:none!important;transition:none!important;color:var(--azul-claro);accent-color:var(--azul-claro)}
+:is(#pw-integridad-progreso,#pw-hash-progreso,#diag-progreso)::-webkit-progress-bar{background:var(--borde);border-radius:999px}
+:is(#pw-integridad-progreso,#pw-hash-progreso,#diag-progreso)::-webkit-progress-value{background:var(--azul-claro);border-radius:999px}
+:is(#pw-integridad-progreso,#pw-hash-progreso,#diag-progreso)::-moz-progress-bar{background:var(--azul-claro);border-radius:999px}
+/* Solo desplegables sin indicador propio. */
+details.pw-despliegue > summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;padding:.65rem .8rem;border:1px solid var(--borde);border-radius:10px;background:var(--panel-suave);color:var(--texto)}
+details.pw-despliegue > summary::-webkit-details-marker{display:none}
+details.pw-despliegue > summary::marker{content:""}
+details.pw-despliegue > summary::after{content:"";width:.55rem;height:.55rem;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:.2rem;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+details.pw-despliegue[open]:not(.pw-cerrando)>summary::after{transform:rotate(225deg)}
+details.pw-despliegue > summary:focus-visible{outline:2px solid var(--azul-claro);outline-offset:3px}
+.pw-despliegue-contenido{display:flow-root;min-width:0}
+@media(prefers-reduced-motion:no-preference){html[data-estilo="liquid"][data-movimiento="dinamico"] body[data-efectos="on"] :is(button:not(:disabled),.nav-desplegable-boton,.pwhub-combobox-trigger){transition:scale .24s cubic-bezier(.2,1.5,.45,1),background-color .18s,border-color .18s,box-shadow .18s}html[data-estilo="liquid"][data-movimiento="dinamico"] body[data-efectos="on"] :is(button:not(:disabled),.nav-desplegable-boton,.pwhub-combobox-trigger):active{scale:.94 1.06}}
+@media(prefers-reduced-motion:reduce){details.pw-despliegue > summary::after{transition:none}}
+html:not([data-movimiento="dinamico"]) details.pw-despliegue > summary::after,body:not([data-efectos="on"]) details.pw-despliegue > summary::after{transition:none}
+
+/* Beta.1: separación y respuesta de botones flotantes sin alterar su posición. */
+#pw-integridad-progreso{margin-block:.8rem .4rem!important}
+@media(prefers-reduced-motion:no-preference){
+html[data-estilo="liquid"][data-movimiento="dinamico"] body[data-efectos="on"] :is(#abrir-personalizacion,#pw-presentacion-flotante){transition:scale .24s cubic-bezier(.2,1.5,.45,1),background-color .18s,border-color .18s,box-shadow .18s!important;scale:1!important}
+html[data-estilo="liquid"][data-movimiento="dinamico"] body[data-efectos="on"] :is(#abrir-personalizacion,#pw-presentacion-flotante):active{scale:.94 1.06!important}
+}
+
+.pw-movimiento-panel{padding:.75rem;border:1px solid var(--borde);border-radius:12px;background:var(--panel-suave)}
+.pw-movimiento-tarjetas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.pw-movimiento-tarjetas button{display:grid!important;justify-items:center;gap:.4rem;padding:.65rem .35rem!important;min-width:0;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+.pw-movimiento-tarjetas small{font-size:.75rem;font-weight:400}
+.pw-mov-preview{display:grid;place-items:center;width:100%;height:3rem;border-radius:8px;background:var(--panel-suave);overflow:hidden}
+.pw-mov-preview i{display:block;width:45%;height:1.35rem;border:1px solid var(--azul-claro);border-radius:999px;background:var(--borde)}
+.pw-movimiento-panel .personalizacion-efectos-extra{margin-top:.75rem;border-top:1px solid var(--borde);padding-top:.5rem}
+.pw-movimiento-nota{font-size:.78rem;line-height:1.5;margin:.4rem 0;color:var(--texto)}
+/* No dividir palabras de etiquetas; permitir que los controles bajen de fila. */
+label,button,legend,.pwhub-combobox-trigger{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}
+.pw-etiqueta-selector{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:.6rem;min-width:0}
+.pw-etiqueta-selector>span{flex:none;white-space:nowrap}
+.pw-etiqueta-selector>:not(span){flex:1 1 8rem;min-width:0;max-width:100%}
+.pw-notif-filtros{flex-wrap:wrap!important}
+.pw-notif-filtros>label{min-width:0;flex-wrap:wrap}
+
+/* Beta.2: foco visible sin depender del hover ni del material. */
+.pw-movimiento-tarjetas button:focus-visible, .pw-doc-acciones button:focus-visible, .pw-doc-acciones input:focus-visible, #pw-integridad button:focus-visible, #pw-hash-resultados:focus-visible, .diag-panel summary:focus-visible { outline: 2px solid var(--azul-claro, currentColor) !important; outline-offset: 3px; }
+@media (forced-colors: active) { .pw-movimiento-tarjetas button:focus-visible, .pw-doc-acciones button:focus-visible, .diag-panel summary:focus-visible { outline-color: Highlight !important; } }
+
+/* Beta.3: indicadores consistentes también en árboles y vistas dinámicas. */
+details.pw-despliegue > summary {list-style:none!important;display:flex;align-items:center;gap:.65rem;min-width:0}
+details.pw-despliegue > summary::-webkit-details-marker{display:none!important}
+details.pw-despliegue > summary::marker{content:""!important}
+details.pw-despliegue.pw-indicador-propio > summary::after{content:none!important}
+details.pw-despliegue > summary::after{margin-left:auto;flex-shrink:0}
+#pw-codigo-archivos details.pw-despliegue > summary{padding:.45rem .55rem;border:0;background:transparent;overflow-wrap:anywhere}
+#pw-codigo-archivos .pw-despliegue-contenido{padding-left:.4rem}
+@media(prefers-reduced-motion:no-preference){html[data-movimiento="sutil"] body[data-efectos="on"] details.pw-despliegue > summary::after{transition:transform .16s ease-out}}

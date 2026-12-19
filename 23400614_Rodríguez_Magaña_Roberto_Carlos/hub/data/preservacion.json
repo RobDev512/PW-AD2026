@@ -1,0 +1,477 @@
+{
+  "esquema": 1,
+  "algoritmo": "SHA-256",
+  "generado": "2026-12-19T05:21:10.896953+00:00",
+  "archivos": [
+    {
+      "ruta": "Comandos_Git.md",
+      "bytes": 3870,
+      "sha256": "95c82b591191555b2bca25ce7388cbe856cea72339d8d7d67601935930a2317e"
+    },
+    {
+      "ruta": "Perfil.md",
+      "bytes": 522,
+      "sha256": "a2203ed6a0fbf600e09cab3684bc344e578659e305d0b7a8f16a50b2caaafcec"
+    },
+    {
+      "ruta": "U1/README.md",
+      "bytes": 88,
+      "sha256": "8911ab671482c7409efb7c446829a377450d4acafa99a390dab512e575c5c27a"
+    },
+    {
+      "ruta": "U1/catalogo-peliculas/README.md",
+      "bytes": 207,
+      "sha256": "910983fd68f4b94d4a14865b2dd7e1063f865ba941d36197345ed990ea71df0e"
+    },
+    {
+      "ruta": "U1/catalogo-peliculas/ciencia-ficcion.txt",
+      "bytes": 108,
+      "sha256": "a58021038512259770f61ccfe937c8381762d652b29dbae8915bf8faef344c73"
+    },
+    {
+      "ruta": "U1/catalogo-peliculas/comedia.txt",
+      "bytes": 111,
+      "sha256": "fcd761e13ac494f6716720a03981ddafe71af8d26cf3b46d9d11e213201007a8"
+    },
+    {
+      "ruta": "U1/test.txt",
+      "bytes": 19,
+      "sha256": "9c0c8dfaea60494b516a692d6a02d4aac7eaff9a68e3c45a23d94791412839e3"
+    },
+    {
+      "ruta": "U1/test2.txt",
+      "bytes": 19,
+      "sha256": "198718af3dc6550ed3e000fcec0ca520eac47fd797840a263e0f232b5b019bcf"
+    },
+    {
+      "ruta": "U1/test3.txt",
+      "bytes": 21,
+      "sha256": "5131fcd425c584a05bc748fa07a6298957ab5ea9946bdfa2411195fa59faf5dc"
+    },
+    {
+      "ruta": "U2/U2 Act 1 - Ejercicio1/Ejercicio1 - U2 Act 1.html",
+      "bytes": 2703,
+      "sha256": "38df3e894bf76108bcccf0b8b449a0cb4138a383fc5528022c564e9d93fb4b98"
+    },
+    {
+      "ruta": "U2/U2 Act 1 - Ejercicio1/pan-frances.png",
+      "bytes": 2259946,
+      "sha256": "ba5b3d522b381b8f31b096834db0271ba44396c9c7f12c651f649f58de0dde79"
+    },
+    {
+      "ruta": "U2/U2 Act 2 - Ejercicio2/Ejercicio2 - U2 Act 2.html",
+      "bytes": 6837,
+      "sha256": "b2f0b62937f3a5faf7b82eed4ae33241f641cf40e8d855e0e4421e55d384ab0f"
+    },
+    {
+      "ruta": "U2/U2 Act 2 - Ejercicio2/tears-for-fears.jpg",
+      "bytes": 156847,
+      "sha256": "282cb31af3d3983c52d9556f184a2c4bf10b0365e371d519af7e77361fd8ab27"
+    },
+    {
+      "ruta": "U2/U2 Act 5 - Ejercicio5/Ejercicio5 - U2 Act 5.html",
+      "bytes": 9292,
+      "sha256": "b7c4a8689dbe36149da69e1b88d3148599f2cea6ebeb5d26d28388062d49504e"
+    },
+    {
+      "ruta": "U2/U2 Act 5 - Ejercicio5/Michael.jpg",
+      "bytes": 36120,
+      "sha256": "500be7b842310839eb28a980103a59cbd97289e9b80df00f834f03d8c711f554"
+    },
+    {
+      "ruta": "U2/base.html",
+      "bytes": 4942,
+      "sha256": "d00bbec178cd782d0ea61a1ab10b1035c8f6386f87c42b3311a9ee9d4cd8d96f"
+    },
+    {
+      "ruta": "U3/Ej0CSS - U3A1.html",
+      "bytes": 671,
+      "sha256": "5bfd97d80557f2f166fd9ed05997c0e3a7b5c163b1ffa1747cc97cd9640b308c"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/Netflix2 - U3A10.html",
+      "bytes": 2789,
+      "sha256": "7db793fe1cc162c169cf6e671dab2dd181ef93c54168b521e93728505232aa20"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/css/styles.css",
+      "bytes": 2059,
+      "sha256": "4b4572ea022dd252d2a1276a4729287a8598656bccaae5b8957ad6906dd8a24a"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/Pelicula1.png",
+      "bytes": 57554,
+      "sha256": "7cf469a2688e720d12c66b7bbf90d23fe958c29a9e9b725ac1e443f9a3db7ddf"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/Pelicula2.png",
+      "bytes": 720794,
+      "sha256": "a4842d5a244d2d0498cdacee7ba62e6a5e0453bfa5d0eeedb6a8692dcc541c3e"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/Pelicula3.png",
+      "bytes": 178627,
+      "sha256": "abbaa0835ee4fdbe3a25a16d62dcd187f938109b5979ef08ad4de8a7c2e2bf85"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/Pelicula4.png",
+      "bytes": 370248,
+      "sha256": "3dbd57c1f7f398e9047aed280df587f2696f487f053f137f188957f6d2161f8b"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/Pelicula5.png",
+      "bytes": 206469,
+      "sha256": "03491de9c4e951743b0b45fdf9228cdbddc3c9d5302e5c6cf1f295271dac0770"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/Pelicula6.png",
+      "bytes": 257223,
+      "sha256": "f7bda8aeb31519b89e369df7c88e3f1108d7c78622eebd36bb88ebc5b6efc4a9"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/netflix-logo.png",
+      "bytes": 32265,
+      "sha256": "94e277b7fd0aa31c86e646c079a8e27507efd39375d08eea8bd9d8ae6543ffca"
+    },
+    {
+      "ruta": "U3/U3. A10 - Netflix 2/img/netflix-logo2.png",
+      "bytes": 25727,
+      "sha256": "4efcabbc20fadb044f6be865dc16aca054f56fffb270e038c77d3a5ee6e8412b"
+    },
+    {
+      "ruta": "U3/U3. A4 - Ej1/Ej1 - U3A4.html",
+      "bytes": 5663,
+      "sha256": "74340828d7f3d73d8f9449fe5c50c4963871965dfa92adfd64a32555099198a5"
+    },
+    {
+      "ruta": "U3/U3. A4 - Ej1/pan-frances.png",
+      "bytes": 2259946,
+      "sha256": "ba5b3d522b381b8f31b096834db0271ba44396c9c7f12c651f649f58de0dde79"
+    },
+    {
+      "ruta": "U3/U3. A5 - Ej2/Ej2 - U3A5.html",
+      "bytes": 10407,
+      "sha256": "0b29647b0a2d7588a476d0f2392cc41554f9462bcd47f2ce4f939a356490afad"
+    },
+    {
+      "ruta": "U3/U3. A5 - Ej2/tears-for-fears.jpg",
+      "bytes": 156847,
+      "sha256": "282cb31af3d3983c52d9556f184a2c4bf10b0365e371d519af7e77361fd8ab27"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/Perfil - U3A6.html",
+      "bytes": 12066,
+      "sha256": "f779026c85640b741955ae070df1c8a6daf110c7d1379184cb5066f6d9514628"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/css/styles.css",
+      "bytes": 3475,
+      "sha256": "67a24129943a13949bb9d8a090c493114f21189a051e2eeeca888c581baaec32"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/diseno/Perfil - U3A6.drawio",
+      "bytes": 61031,
+      "sha256": "093a40aedb805485b6d3ec96efbef6627aa7bd17ef5b37197bb5a51cfcd3ec69"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/diseno/Perfil - U3A6.png",
+      "bytes": 1267782,
+      "sha256": "d4155e97a2491297f7cb0959d5466e6da26abe4ddb6c5b82032509f17ae4b5d5"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/instagram-logo.png",
+      "bytes": 149940,
+      "sha256": "9819196c96d11f0a1d94f46a93e8d28f08ff2d8ce3efe84b03637d22faa4faa3"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/perfil/foto.jpg",
+      "bytes": 346747,
+      "sha256": "3097840497009e05a9593f1a06a9340d307c3690a8ef089fc517683f6daefe6f"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-01.png",
+      "bytes": 2747782,
+      "sha256": "57d42e8910c7f4ae780fed6677573f6b406d0b8432ed7d41cc84b9c952f72771"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-02.png",
+      "bytes": 2712376,
+      "sha256": "daa2fdc6bc46ec0a037e4a43894a3bd3b3f8ead3173dc89b43cf9d05668f9315"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-03.png",
+      "bytes": 3817058,
+      "sha256": "e508eba17d100c960850712ced6e0e3f9f8499ce0b9ab44fccc026c597ed7f96"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-04.png",
+      "bytes": 2375512,
+      "sha256": "5bd846e9ebde04b3483d2d08b4fa4d28fde756c0103ed31cf775bf4efc748e18"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-05.png",
+      "bytes": 3464137,
+      "sha256": "1c4033aebccea9b32a727a4ac4759992a7dc9ade35aae0cf76b549e38352c295"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-06.png",
+      "bytes": 3217269,
+      "sha256": "a350477fd4cdb4401c80b7ab95c9a97baa04373f1d6d8ce000aada749d5a7ef5"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-07.png",
+      "bytes": 3145114,
+      "sha256": "0366b4322323796963c51dd331c82a4b3531f6ea683301dd58d27d6159676669"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-08.png",
+      "bytes": 3149915,
+      "sha256": "ca50d6370ba86f14dba56a7e109ef309525aba0dc8572deb8aa32fbdf106cdc4"
+    },
+    {
+      "ruta": "U3/U3. A6 - Instagram/img/publicaciones/publicacion-09.png",
+      "bytes": 3296976,
+      "sha256": "f7de761b9a803ae6494f015e3c743ffac55ac1dd50f50e09a09edb7743581e03"
+    },
+    {
+      "ruta": "U3/U3. A7 - Netflix/Netflix - U3A7.html",
+      "bytes": 1587,
+      "sha256": "65121efe8db0707633dabc73c20247b5f34939806109c9e2bbfe79e816484ec0"
+    },
+    {
+      "ruta": "U3/U3. A7 - Netflix/css/styles.css",
+      "bytes": 3540,
+      "sha256": "3f036943833f5e5e61f1d057756e746a7c88150099ac16be2816e96b2dca5333"
+    },
+    {
+      "ruta": "U3/U3. A7 - Netflix/img/hero-background.jpg",
+      "bytes": 378007,
+      "sha256": "9dd7cc55507a44d86d4eabeb3c84962cfaf226924097ce7d6ce678bc8c9ed447"
+    },
+    {
+      "ruta": "U3/U3. A7 - Netflix/img/netflix-logo.png",
+      "bytes": 32265,
+      "sha256": "94e277b7fd0aa31c86e646c079a8e27507efd39375d08eea8bd9d8ae6543ffca"
+    },
+    {
+      "ruta": "U3/U3. A7 - Netflix/img/netflix-logo2.png",
+      "bytes": 25727,
+      "sha256": "4efcabbc20fadb044f6be865dc16aca054f56fffb270e038c77d3a5ee6e8412b"
+    },
+    {
+      "ruta": "U3/U3. A8 - Google/Google - U3A8.html",
+      "bytes": 1670,
+      "sha256": "59a0f1628a13666d9cf3a42997218c7609af759bc67761fb9a11d693d4293e99"
+    },
+    {
+      "ruta": "U3/U3. A8 - Google/css/styles.css",
+      "bytes": 3037,
+      "sha256": "75113bea8eda39175c50bb9a1150412936fbbf5e691dd7581eb41cd278ff0afc"
+    },
+    {
+      "ruta": "U3/U3. A8 - Google/img/Google_icon.png",
+      "bytes": 10054,
+      "sha256": "0b0ed928c671b182c0cef6b5f1e34fac32f3aafa1ef6c9d804ed480a31d08766"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/Nexo - U3A9.html",
+      "bytes": 2176,
+      "sha256": "97396b9888a6abab022278760d41929c99e2e182353f094aab6c8dc9af1855bb"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/css/styles.css",
+      "bytes": 4655,
+      "sha256": "781c39a6b5ffc4f517434355b0d35f85483e7b95fd15352a0167e10dc8c1fa26"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/img/LogoIttepic.png",
+      "bytes": 518126,
+      "sha256": "a1e6878b33e1101e8a624ac1cbdf9436df760cc7501eb8f33679af96762e9805"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/img/background.jpg",
+      "bytes": 305591,
+      "sha256": "92a9951ba599c14e2cb45bd8178df1e3b495aeeaf73a69d56e38c972c408e497"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/img/logoNexo.png",
+      "bytes": 79010,
+      "sha256": "527a66346856d30bb30d7507e83c86ed2dac76beb56129394274ff87bd3106bf"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/img/logosTec.png",
+      "bytes": 171707,
+      "sha256": "6f00387aafca3b5ec1f70b940ac7233f897592fb373d446d08b7aa388a265b34"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/svg/Contraseña.svg",
+      "bytes": 231,
+      "sha256": "a2863b427723de414b8aac1ada921e6023550cf650517957c55b296a2efae38d"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/svg/Correo.svg",
+      "bytes": 212,
+      "sha256": "6f48bbbbc75e6f7d1a1e7abe00d8ed5cdf96e48bd0556b372e11d05fe7a9c3a9"
+    },
+    {
+      "ruta": "U3/U3. A9 - Nexo/svg/Ingresar.svg",
+      "bytes": 368,
+      "sha256": "0cb4c2fb19c1ba0caa81f8e5d1bfb3a6e63a13789c52c2351aef19abdbcdfafd"
+    },
+    {
+      "ruta": "U3/flex - U3A2.html",
+      "bytes": 1146,
+      "sha256": "440630031ccc229c18bc0f9c1712553a38d39f75cd1cf91c07170feaf96bcded"
+    },
+    {
+      "ruta": "U3/grid - U3A3.html",
+      "bytes": 935,
+      "sha256": "4ce31622578dac2b06f1f6cb39f0a99bf52c659bdeae1814bd7a469b5bbe0960"
+    },
+    {
+      "ruta": "U4/U4 Examen Ej1.js",
+      "bytes": 708,
+      "sha256": "1d69e904549be7cb9ea549e87ec038449e077be93351361b4693f357dc4d8a2a"
+    },
+    {
+      "ruta": "U4/U4 Examen Ej2.js",
+      "bytes": 2182,
+      "sha256": "bbd34d15610fdbb36a7dde02c6c0c83e3ff78ef88c3197f9fe732c2fa402d90e"
+    },
+    {
+      "ruta": "U4/U4. A1. Tarea 1/U4. A1. Tarea 1.PNG",
+      "bytes": 1159558,
+      "sha256": "c53e590ad6a1d0f0fb7e3d695824271a6e4c5ebba2b695e2474a0dc0d8176699"
+    },
+    {
+      "ruta": "U4/U4. A1. Tarea 1/U4. A1. Tarea 1.pdf",
+      "bytes": 147373,
+      "sha256": "638c7567fc4dbf32a47b66b0b5b70bfcc95fa981c36c11072a507cc6be807e06"
+    },
+    {
+      "ruta": "U4/U4. A1. Tarea 1/U4. A1. Tarea 1.pptx",
+      "bytes": 64275,
+      "sha256": "b828493cdcedd5483c47d8ee01bbe475c141ff8de418337b6777f590c8d31040"
+    },
+    {
+      "ruta": "U4/U4. A2. Ejercicios.js",
+      "bytes": 2343,
+      "sha256": "8eb6e70022c80ad3c0c49ffc766c19e4cdc0dd034b546aab281419dad2bccbc7"
+    },
+    {
+      "ruta": "U4/U4. A3. Ejercicios.js",
+      "bytes": 1777,
+      "sha256": "3544a69ab69a76264a9fa5544a8d2916c321202d15eef8d7c9c450ed010b3a92"
+    },
+    {
+      "ruta": "U4/U4. A4. Ejercicio.js",
+      "bytes": 3207,
+      "sha256": "dad56a4f56c54bb98e8d335c0b728ad3402d1fed8362f478402de5f7912b46c0"
+    },
+    {
+      "ruta": "U4/U4. Ejemplos.js",
+      "bytes": 826,
+      "sha256": "308483de73614f7760d8dda992ca07971731edfda01ad57c637be5845e5c4ae9"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/index.js",
+      "bytes": 3375,
+      "sha256": "8a43a65ea7044843ee5be0926f4b3f31c7eb898c3c965249899c3228738633de"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/package-lock.json",
+      "bytes": 41431,
+      "sha256": "d982abe78dafdb41f304e9323437010a3fcbdde8c80b7b99705f33cefe2696b6"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/package.json",
+      "bytes": 297,
+      "sha256": "c5124593fb4656925a4812a76ad3924207a501c09416e6a5ab25bc0bf03aca54"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/postman/PW/-peliculas-.request.yaml",
+      "bytes": 388,
+      "sha256": "225ac3f52949676d91cd784cbafa5b28dad4a138828704bd1e1e78e935697dd1"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/postman/PW/-peliculas-id-1.request.yaml",
+      "bytes": 435,
+      "sha256": "792ce68f1b380be79400d4e7e21c2852e029d6869d9117243a3e1ade4e98ddb7"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/postman/PW/-peliculas-id-2.request.yaml",
+      "bytes": 180,
+      "sha256": "f885ccce50cc81f6e192d8f69a67fdc0600c14546b961e4864fac57ec2e0f868"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/postman/PW/-peliculas-id.request.yaml",
+      "bytes": 177,
+      "sha256": "4fea1fd84a007ffef53fea4bf254103a0dcf56173b729e8c10ddcffa78e3955d"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/postman/PW/-peliculas.request.yaml",
+      "bytes": 103,
+      "sha256": "ec8309c6117e85098dffd286d73f39a32c7fd8710870f5424ae4b4887c164a6e"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/postman/PW/.resources/definition.yaml",
+      "bytes": 19,
+      "sha256": "04f177bffddf3eac261fc86a2c730c5f96f6efacfe87b09f8f9b05b084d2bed6"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/public/catalogo.html",
+      "bytes": 3183,
+      "sha256": "1637e2265bb3f849c96790db854824fba3497d0202118d054acc58bbdc6fd1db"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/public/catalogo.js",
+      "bytes": 7337,
+      "sha256": "770b2ad547053dcba6f286e64750b1331f47e70bdaa2a222b075c0061957b6d3"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/public/estilos.css",
+      "bytes": 3228,
+      "sha256": "eb92704344bd8c96c5605166d85929140a891c5186cdfb97e0be64968187f902"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/public/img/inception.jpg",
+      "bytes": 113357,
+      "sha256": "dcf2c7d34203bb7372c9c97909631cc30e64a45516f03d92795c22afd55d0e8f"
+    },
+    {
+      "ruta": "U5/ApiPeliculas/public/img/interestelar.jpg",
+      "bytes": 105718,
+      "sha256": "a62ad121c07d39cbfd78db48fbec00b9ea61254db872da6c9d40cf0f4619f255"
+    },
+    {
+      "ruta": "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pdf",
+      "bytes": 1312805,
+      "sha256": "9295a19834b58eba7bed9a3942dcd569699f7a984ebf1566c488bcec453781d9"
+    },
+    {
+      "ruta": "U5/CinePass/Entrega final/01 - Presentación/5_CinePass.pptx",
+      "bytes": 1616948,
+      "sha256": "c13ecd5279ca3ce4d0a302ecdda2903241973c9cfcbff71f4c465e6ff898ddea"
+    },
+    {
+      "ruta": "U5/CinePass/Entrega final/02 - Video/5_CinePass-web.mp4",
+      "bytes": 95626007,
+      "sha256": "c7adaf15df2b4b73375a33f17d42bf00fce9d5753bb25692e9d95e43866618f3"
+    },
+    {
+      "ruta": "U5/proyectoBase/index.js",
+      "bytes": 764,
+      "sha256": "98f62b0f336d7a5ae28b030d6233dc855f7b449b0dcf270656c41a029c7d6f7b"
+    },
+    {
+      "ruta": "U5/proyectoBase/package-lock.json",
+      "bytes": 41431,
+      "sha256": "256ce2f2b6b559933b17c24b33e5f2da46ee11b0fea6e4f40aff4b00496ee549"
+    },
+    {
+      "ruta": "U5/proyectoBase/package.json",
+      "bytes": 297,
+      "sha256": "7c75a324d4e8048da9e9ec641a71b7f34a0c165bf369a341b8de8a1f19dfdad3"
+    }
+  ]
+}

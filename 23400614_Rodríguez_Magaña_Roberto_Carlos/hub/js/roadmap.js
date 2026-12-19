@@ -4,22 +4,22 @@ let configuracionRoadmap = null;
 let filtroRoadmapActual = "todos";
 const generacionesRoadmap = [
     { id: 1, titulo: "Construcción y consolidación", rango: "v1.0.0–v2.0.0", descripcion: "Primera gran meta: PW Hub instalable." },
-    { id: 2, titulo: "Perfeccionamiento y preservación digital", rango: "v2.1.0–v3.0.0", descripcion: "Propuestas opcionales; no implican un compromiso de desarrollo." },
-    { id: 3, titulo: "Mantenimiento y evolución eventual", rango: "v3.1.0 en adelante", descripcion: "Una revisión programada; después, mantenimiento según necesidad." }
+    { id: 2, titulo: "Perfeccionamiento y preservación digital", rango: "v2.1.0–v3.0.0", descripcion: "Última etapa de desarrollo técnico." },
+    { id: 3, titulo: "Mantenimiento continuo", rango: "3.x.y según necesidad", descripcion: "Sin versiones comprometidas; excluido del avance técnico." }
 ];
 const estadoGeneracionesRoadmap = new Map([[1, true], [2, false], [3, false]]);
 
 function generacionDeVersionRoadmap(version) {
     const [, mayor, menor] = /^v(\d+)\.(\d+)\.\d+$/.exec(version) || [];
     if (Number(mayor) < 2 || (Number(mayor) === 2 && Number(menor) === 0)) return 1;
-    if (Number(mayor) < 3 || (Number(mayor) === 3 && Number(menor) === 0)) return 2;
+    if (Number(mayor) < 3 || version === "v3.0.0") return 2;
     return 3;
 }
 
 function resumenGeneracionRoadmap(actualizaciones, id) {
     const versiones = actualizaciones.filter(a => generacionDeVersionRoadmap(a.version) === id);
     const publicadas = versiones.filter(a => a.estado === "completada").length;
-    return { total: versiones.length, publicadas, porcentaje: versiones.length ? Math.round(publicadas * 100 / versiones.length) : null };
+    return { total: versiones.length, publicadas, porcentaje: versiones.length ? Number((publicadas * 100 / versiones.length).toFixed(2)) : null };
 }
 
 let controlesRoadmapConfigurados = false;
@@ -619,7 +619,7 @@ function actualizarEtiquetasRoadmap() {
 
     if (etiquetaProgreso) {
         etiquetaProgreso.textContent =
-            "Progreso de versiones enumeradas";
+            "Progreso del desarrollo técnico";
     }
 
     const textosFiltros = {
@@ -812,22 +812,23 @@ function seleccionarFiltroRoadmap(filtro) {
 }
 
 function actualizarResumenRoadmap() {
+    const desarrolloPlanificado = actualizacionesRoadmap.filter(a => generacionDeVersionRoadmap(a.version) !== 3);
     const publicadas =
-        actualizacionesRoadmap.filter(
+        desarrolloPlanificado.filter(
             (actualizacion) =>
                 actualizacion.estado ===
                 "completada"
         ).length;
 
     const desarrollo =
-        actualizacionesRoadmap.filter(
+        desarrolloPlanificado.filter(
             (actualizacion) =>
                 actualizacion.estado ===
                 "desarrollo"
         ).length;
 
     const futuras =
-        actualizacionesRoadmap.filter(
+        desarrolloPlanificado.filter(
             (actualizacion) =>
                 [
                     "planeada",
@@ -838,17 +839,17 @@ function actualizarResumenRoadmap() {
         ).length;
 
     const porcentaje =
-        actualizacionesRoadmap.length
-            ? Math.round(
+        desarrolloPlanificado.length
+            ? Number((
                 publicadas /
-                actualizacionesRoadmap.length *
+                desarrolloPlanificado.length *
                 100
-            )
+            ).toFixed(2))
             : 0;
 
     asignarRoadmap(
         "roadmap-total",
-        actualizacionesRoadmap.length
+        desarrolloPlanificado.length
     );
 
     asignarRoadmap(
@@ -940,7 +941,7 @@ function renderizarMapaRoadmapEn(contenedor, actualizaciones, opciones = {}) {
         grupo.open = filtrado || (opciones.documento ? generacion.id === 1 : estadoGeneracionesRoadmap.get(generacion.id));
         const cabecera = document.createElement("summary");
         cabecera.className = "roadmap-generacion-cabecera";
-        const progreso = resumen.total
+        const progreso = generacion.id === 3 ? `<span class="roadmap-generacion-cifra">Mantenimiento · fuera del progreso técnico</span>` : resumen.total
             ? `<span class="roadmap-generacion-cifra">${resumen.publicadas}/${resumen.total} publicadas · ${resumen.porcentaje}%</span>
                <progress max="${resumen.total}" value="${resumen.publicadas}" aria-label="Versiones publicadas de generación ${generacion.id}"></progress>`
             : '<span class="roadmap-generacion-cifra">Sin versiones comprometidas</span>';

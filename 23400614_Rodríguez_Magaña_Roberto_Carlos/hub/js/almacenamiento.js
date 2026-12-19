@@ -3,7 +3,7 @@
     "use strict";
     const $ = id => document.getElementById(id), panel = $("pw-config-almacenamiento");
     if (!panel) return;
-    const version = "2.5.0", raiz = new URL("../",document.baseURI);
+    const version = "3.0.0", raiz = new URL("../",document.baseURI);
     let ocupado=false, rutas={}, inventario=null, catalogoDisponible=false;
     const estadoTexto = () => $("pw-alm-estado").textContent;
     const estado = texto => $("pw-alm-estado").textContent=texto;

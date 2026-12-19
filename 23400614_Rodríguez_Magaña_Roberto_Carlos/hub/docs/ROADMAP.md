@@ -1,4 +1,20 @@
-**v2.5.0 (v160), paquete estable:** Beta.1 aprobada por el autor tras las pruebas de regresión. Se conserva el comportamiento validado. Publicación pendiente; avance publicado 17/20 (85 %), objetivo tras despliegue 18/20 (90 %).
+**v3.0.0 (v169) — Preservación digital, 19 de diciembre de 2026:** versión estable preparada tras la aceptación funcional local de Beta.3 por el autor. Conserva el manifiesto SHA-256, búsqueda PDF indexada, exportaciones, personalización y microinteracciones, y optimización del shell. Roadmap de desarrollo: 19/19 (100 %) al publicar; mantenimiento continuo 3.x fuera del porcentaje. No se certifican mejoras temporales comparativas ni accesibilidad formal. El video excluido por tamaño no se considera verificado.
+
+**v3.0.0-beta.3 (v168):** Beta.2 aceptada funcionalmente por el autor. Se amplía el tratamiento de desplegables a contenido dinámico, incluido el árbol de código. Validación funcional local aceptada por el autor el 19 de diciembre de 2026; avance histórico 18/19.
+
+**v3.0.0-beta.2 (v167):** Beta.1.1 aceptada por el autor. Consolidación de 15 alias estáticos del shell, instalación por lotes de ocho y foco visible en controles de diagnóstico y movimiento. Beta.2 aceptada funcionalmente; sin medición temporal comparativa acreditada.
+
+**v3.0.0-beta.1 (v165):** separación del progreso de inventario, elasticidad de botones flotantes y explicación dinámica con muestra de movimiento. Validación local pendiente.
+
+**v3.0.0-alpha.4 (v164):** desplegables con cheurón y transición reversible, indicadores de progreso pasivos y respuesta elástica de controles Liquid Glass. Respeta movimiento reducido y efectos desactivados. Validación visual local aceptada por el autor, con tres ajustes trasladados a Beta.1.
+
+**v3.0.0-alpha.3 (v163):** búsqueda PDF mediante índice local por página, exportación JSON de resultados e informe CSV de integridad; estilos de preservación. Alpha.3 aceptada funcionalmente; 93 coincidencias, un video sin verificar por tamaño. No OCR.
+
+**v3.0.0-alpha.2 (v162):** manifiesto SHA-256 generado localmente a partir de archivos académicos registrados en Git, verificación bajo demanda y exportación JSON. Alpha.1 aceptada. Plan: cuatro Alphas como máximo, Beta.1 personalización, Beta.2 rendimiento y accesibilidad, Beta.3 regresión integral. Validación local pendiente.
+
+**v3.0.0-alpha.1 (v161):** reestructuración del roadmap: 18/19 versiones de desarrollo publicadas (94,74 %); v3.0.0 será la última gran actualización. Mantenimiento continuo 3.x excluido del progreso. Validación local aprobada por el autor.
+
+**v2.5.0 (v160), estable publicada:** pruebas aprobadas por el autor; commit `039ae1e210907c761b6ea57437976fe7d4dc2135`, [GitHub Actions 50369639255](https://github.com/RobDev512/PW-AD2026/actions/runs/50369639255) exitoso. Avance histórico al publicar: 18/20 (90 %).
 
 **v2.5.0-beta.1 (v159):** Alpha.3 aceptada localmente por el autor el 18 de diciembre de 2026. Beta de regresión sin cambios funcionales; el autor confirmó la totalidad de las pruebas propuestas el 18 de diciembre de 2026. No se acreditan hashes de evidencias ni mejoras de rendimiento medidas.
 
@@ -42,7 +58,7 @@
 
 ## Estado general
 
-**Versión de este paquete: 2.5.0 - Integridad y rendimiento · caché v160**
+**Versión de este paquete: 3.0.0 - Preservación digital · caché v169**
 
 **v2.2.0 — paquete estable (v139), 17 de diciembre de 2026:** Beta.2 aprobada por el autor, quien confirmó ambas modalidades de avisos. Se conserva el comportamiento aprobado; únicamente se consolida el versionado y la documentación. Publicada en `91ff60f`, despliegue exitoso en GitHub Actions 50230428247. Progreso publicado: 15/20 (75 %), segunda generación 2/6. Las pruebas específicas de preparación, liberación y reapertura offline no fueron comunicadas individualmente; Web Push queda fuera del alcance.
 
@@ -69,14 +85,14 @@ El proyecto utiliza un versionado simple inspirado en SemVer:
 - `v1.2.0` a `v1.8.0`: actualizaciones de la primera generación estable; se omite v1.9.0 por agrupación;
 - `v2.0.0`: primera gran meta del Hub;
 - `v2.1.0` a `v2.5.0` y `v3.0.0`: propuestas de segunda generación, opcionales y revisables;
-- `v3.1.0`: única revisión programada de mantenimiento; después, evolución eventual sin versiones planeadas;
+- `v3.x.y`: mantenimiento según necesidad, sin versiones comprometidas ni v4.0.0 prevista;
 - `vX.Y.Z-alpha.N`: prueba de desarrollo local, agrupando cambios relacionados en una o dos alphas cuando sea viable;
 - `vX.Y.Z-beta.N`: validación previa al lanzamiento; si hay correcciones se incrementa N;
 - `vX.Y.Z`: el último número queda reservado para correcciones puntuales.
 
-Por convención de PW Hub, una serie principal llega como máximo a `.9`; después continúa con la siguiente versión mayor. La única fecha de revisión programada es la de v3.1.0; es orientativa y depende de la publicación previa de v3.0.0. Pueden implementarse, reordenarse, combinarse o descartarse según el tiempo disponible y las necesidades reales del portafolio.
+Desde v3.0.0 se permiten versiones menores 3.x sin límite de nueve; las correcciones 3.x.y se publican según necesidad. No se contempla v4.0.0.
 
-Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas. Nueva planificación: 20 versiones enumeradas (13 + 6 + 1). El cambio de denominador redujo el progreso de 68.42 % a 65 % antes de publicar v2.1.0. Con la publicación confirmada de v2.1.0, el avance es 14/20 (70 %), con 1/6 de la segunda generación.
+**Criterio vigente:** 19 versiones de desarrollo (13 + 6), 19 al publicar esta versión estable (100 %); mantenimiento excluido. Los porcentajes históricos siguientes conservan su denominador original. Los candidatos históricos conservan sus nombres originales. Las alphas y betas no cuentan como versiones publicadas. El progreso se calcula sobre las versiones enumeradas, no sobre tareas internas ni generaciones abiertas. Reorganización del 16 de diciembre de 2026: 13 versiones en generación 1 y 6 en generación 2 (19 en total); 11 publicadas antes de v1.8.0 y 12 con su publicación estable y 13 al publicar v2.0.0 (primera generación 100 %, progreso general 68.42 %). Los porcentajes cambian por el nuevo denominador, no por trabajo adicional. Se conservan los nombres de las versiones históricas ya publicadas. Nueva planificación: 20 versiones enumeradas (13 + 6 + 1). El cambio de denominador redujo el progreso de 68.42 % a 65 % antes de publicar v2.1.0. Con la publicación confirmada de v2.1.0, el avance es 14/20 (70 %), con 1/6 de la segunda generación.
 
 ---
 
@@ -658,7 +674,7 @@ Consultar y explicar el código del semestre sin convertir el Hub en un IDE.
 
 # v2.4.0 - Personalización y exploración avanzada
 
-**Estado:** Publicada · actual
+**Estado:** Publicada
 
 ## Objetivo
 
@@ -686,9 +702,9 @@ Localizar evidencias por su contenido y apariencia sin alterar los archivos.
 
 # v2.5.0 - Integridad y rendimiento
 
-**Estado:** Estable · pendiente de publicación
+**Estado:** Publicada
 
-## Implementado y aceptado
+## Implementado
 
 - [x] Tema claro, oscuro y sistema; variantes de las 20 paletas y adaptación de materiales;
 - [x] alineación del historial de avisos y correcciones de contraste;
@@ -701,46 +717,36 @@ Localizar evidencias por su contenido y apariencia sin alterar los archivos.
 
 # v3.0.0 - Preservación digital
 
-**Estado:** Visión futura · propuesta
+**Estado:** Publicada · actual
 
 ## Objetivo
 
-Culminar la segunda generación con un archivo académico digital autónomo y duradero.
+Culminar el desarrollo técnico del portafolio académico y pasar a mantenimiento continuo.
 
-## Planeado
+## Implementado
 
-- [ ] exportar una copia navegable con recursos locales compatibles;
-- [ ] incorporar un modo archivo histórico de la materia concluida;
-- [ ] generar un manifiesto de integridad con hashes y verificar los archivos respaldados;
-- [ ] medir rendimiento comparativo y revisar enlaces, accesibilidad y dependencias externas;
-- [ ] permitir respaldar y recuperar documentación y configuración seleccionada;
-- [ ] reducir la dependencia de GitHub y otros servicios para consultar la copia;
-- [ ] documentar límites de funcionamiento de servicios externos y la restauración;
-
-## Resultado esperado
-
-Conservar el portafolio de Programación Web sin convertirlo en un Hub multipropósito. Los servicios externos no se vuelven autónomos por la exportación.
-
----
-
-# Generación 3 - Mantenimiento y evolución eventual
-
-**Alcance:** una revisión programada en v3.1.0 y mantenimiento posterior abierto. No se enumeran más versiones futuras; las que se realicen se incorporarán cuando existan. No se añaden otros portafolios ni proyectos de otras materias.
-
-# v3.1.0 - Mantenimiento programado
-
-**Estado:** Planeada · 16 de junio de 2027
-
-## Objetivo
-
-Realizar una revisión preventiva única de PW Hub después de v3.0.0, sin introducir nuevas funciones por obligación.
-
-## Planeado
-
-- [ ] revisar enlaces, dependencias externas, GitHub Pages y compatibilidad de instalación;
-- [ ] comprobar la integridad de la copia histórica, cachés y restauración de preferencias;
-- [ ] corregir únicamente problemas reproducibles y documentar el resultado.
+- [x] manifiesto SHA-256 de evidencias registradas en Git, verificación bajo demanda y exportaciones JSON y CSV;
+- [x] búsqueda PDF por página con texto extraíble y exportación de resultados;
+- [x] personalización visual, movimiento sutil y dinámico, efectos interactivos y microinteracciones Liquid Glass;
+- [x] cheurones y transiciones en desplegables estáticos y dinámicos;
+- [x] consolidación de alias del shell, instalación por lotes y ajustes de foco;
+- [x] aceptación funcional local de Beta.3 por el autor y cierre del alcance implementado.
 
 ## Notas
 
-Fecha propuesta: 16 de junio de 2027, seis meses después de v2.0.0, condicionada a la publicación previa de v3.0.0. Si esta aún no se publica, se reprogramará la revisión. No es una actualización recurrente ni garantiza que existan cambios de código. Si no hay incidencias, se documentará la revisión sin fabricar una versión publicada. Las actualizaciones posteriores solo se añadirán al roadmap cuando se realicen.
+El cierre del alcance implementado no acredita una copia autónoma exportable, un modo archivo independiente, una auditoría formal ni mediciones comparativas. El mantenimiento continuo permite atender necesidades reales sin reabrir versiones cerradas. La verificación SHA-256 no autentica el manifiesto y excluye el video por tamaño.
+
+## Resultado esperado
+
+Portafolio conservado, con 19/19 versiones de desarrollo al publicar y mantenimiento 3.x según necesidad.
+
+---
+
+# Generación 3 - Mantenimiento continuo
+
+Sin versiones comprometidas ni porcentaje de desarrollo. Las versiones 3.x.y se registrarán cuando se publiquen; no se contempla v4.0.0. Se conservan las revisiones preventivas de enlaces, integridad, compatibilidad y restauración según necesidad.
+
+
+### v3.0.0-beta.1.1 — Ajustes visuales
+
+Caché v166. Selector visual de dos niveles, efectos integrados, etiquetas sin división de palabras y elasticidad anisotrópica. Aceptada por el autor antes de Beta.2.
